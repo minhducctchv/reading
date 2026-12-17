@@ -12,18 +12,18 @@ When annotating a book part (`<part_id>`), write a UTF-8 JSON file at `annotatio
       {
         "ks": "ks-1",
         "chunks": [
-          "“WHERE/adv’S/v PApa/n GOing/v",
-          "with/prep that/adj {AX}/n?”",
-          "SAID/v FERN/n to/prep her/pro MOTHer/n",
-          "as/conj they/pro were/v {SETting/v the/art TAble/n}",
-          "for/prep BREAKfast/n."
+          "“**Where**’s **Pa**pa **go**ing",
+          "with that {**ax**}?”",
+          "**said** **Fern** to her **moth**er",
+          "as they were {**set**ting the **ta**ble}",
+          "for **break**fast."
         ]
       },
       {
         "ks": null,
         "chunks": [
-          "“OUT/adv to/prep the/art {HOGhouse}/n,”",
-          "{rePLIED}/v MRS./n ARable/n."
+          "“**Out** to the {**hog**house},”",
+          "{re**plied**} **Mrs.** **Ar**able."
         ]
       }
     ]
@@ -62,45 +62,28 @@ When annotating a book part (`<part_id>`), write a UTF-8 JSON file at `annotatio
 
 ---
 
-## 2. Strict Chunk & Token DSL Rules
+## 2. Strict Chunk & Stress DSL Rules
 
-### 2.1. 100% Text & Punctuation Fidelity
-- Never omit, insert, or alter any word or punctuation mark from `inputs.paragraphs[i].text`.
+### 2.1. 100% Text, Casing & Punctuation Fidelity
+- Never omit, insert, or alter any word, original capitalization, or punctuation mark from `inputs.paragraphs[i].text`.
+- Do **not** add part-of-speech tags (`/n`, `/v`, etc.) or uppercase syllables for stress.
 - Split each sentence into natural beginner-friendly **breath/thought groups (`chunks`)** of ~2–7 words:
-  - Keep articles/determiners/adjectives attached to their noun (`a/art {magNIFicent/adj} {PICture/n}`).
-  - Keep prepositions attached to short noun phrases (`in/prep the/art BARN/n`).
-  - Keep subject pronouns attached to auxiliaries/short verbs (`I/pro DON’T/v SEE/v`).
-  - **Never** let an underlined `{...}` span cross from one chunk string into the next chunk string.
+  - Keep articles/determiners/adjectives attached to their noun (`a {mag**nif**icent} {**pic**ture}`).
+  - Keep prepositions attached to short noun phrases (`in the **barn**`).
+  - Keep subject pronouns attached to auxiliaries/short verbs (`I **don’t** **see**`).
+  - **Never** let an underlined `{...}` span or bold `**...**` marker cross from one chunk string into the next chunk string.
 
-### 2.2. 10 Allowed Part-of-Speech Tags (`/pos`)
-Every word token must carry one of these 10 tags after `/`:
-- `/n` — **Danh từ**: common & proper nouns, titles (`MR./n`, `MRS./n`, `DR./n`), possessive nouns (`FERN’S/n`, `ZUCKermans’/n`).
-- `/pro` — **Đại từ**: personal (`I, you, he, she, it, we, they, me, him, her, us, them`), possessive (`my, your, his, her, its, our, their, mine, yours`), reflexive (`mySELF, himSELF`), relative/interrogative pronouns (`who, whom, which, what, that`), indefinite pronouns (`ANything, SOMEthing, NObody, EVerybody, OTHers, ONE`).
-- `/v` — **Động từ**: main verbs, auxiliaries/modals (`is, was, were, have, had, will, would, can, could, should, may, might, must`), negative contractions (`DON’T/v, DIDn’t/v, COULDn’t/v, WON’T/v`), and **infinitive marker `to/v`** before a verb (note: `to` before a noun phrase is `to/prep`).
-- `/adj` — **Tính từ**: descriptive adjectives, demonstratives/quantifiers modifying a noun (`this/adj, that/adj, some/adj, any/adj, all/adj, no/adj, every/adj, other/adj`), adjectival participles.
-- `/adv` — **Trạng từ**: adverbs of manner/time/place/degree, `NOT/adv`, existential `THERE/adv`, phrasal-verb particles (`UP/adv, OUT/adv, DOWN/adv, aWAY/adv, BACK/adv, ON/adv`), interrogative adverbs (`WHERE/adv, WHEN/adv, WHY/adv, HOW/adv`).
-- `/num` — **Số từ**: cardinal & ordinal numbers (`ONE/num, TWO/num, EIGHT/num, FIRST/num, SECond/num, HUNdreds/num`).
-- `/prep` — **Giới từ**: `in, on, at, of, from, with, by, for, about, into, over, under, through, between, without, to` (before NP).
-- `/conj` — **Liên từ**: `and, but, or, nor, so, for, yet, as, if, when, while, because, since, although, though, than, that, whether, until`.
-- `/art` — **Mạo từ**: strictly `a/art`, `an/art`, `the/art`.
-- `/int` — **Thán từ**: `OH/int, WELL/int, PLEASE/int, HURray/int, OUCH/int, YES/int, NO/int` (interjection), `saluTAtions/int, good-BYE/int`.
-
-### 2.3. Contractions & Standalone Punctuation
-- **Pronoun/Adverb + Verb Clitics** (`’s, ’re, ’ve, ’ll, ’d, ’m`): split into two tags on one token:
-  `It/pro’s/v`, `I/pro’ll/v`, `You/pro’re/v`, `WHERE/adv’S/v`, `There/adv’s/v`, `LET/v’S/pro`.
-- **Negative Verb Contractions**: single `/v` tag: `DON’T/v`, `DIDn’t/v`, `COULDn’t/v`, `ISn’t/v`, `CAN’T/v`.
-- **Possessive Nouns**: single `/n` tag: `WILbur’s/n`, `ARables’/n`.
-- **Standalone Punctuation Tokens**: standalone em-dash `—` or spaced ellipsis dots `. . .` (separated by spaces) must be left untagged (`—`, `. . .”`).
-
-### 2.4. Primary Stressed Syllable Capitalization
+### 2.2. Bold Primary Stressed Syllables (`**...**`)
 Check `reference_stress_hints` in `inputs/<part_id>.json` first for project-wide consistency.
-- **Content words** (nouns, main verbs, adjectives, adverbs, numbers, interjections, negative contractions `DON’T, DIDn’t`, question words `WHERE, WHAT, WHY, HOW`):
-  - **1-syllable content words** (including `-ed` verbs where `-ed` is pronounced `/t/` or `/d/`, such as `WALKED`, `LOOKED`, `STOPPED`, `CLIMBED`, `SMELLED`): **ALL CAPS**.
-  - **Multi-syllable content words**: uppercase **ONLY the primary stressed syllable**, keeping all other syllables lowercase: `MORning/n`, `BREAKfast/n`, `inJUStice/n`, `magNIFicent/adj`, `terRIFic/adj`, `conTINued/v`, `rePLIED/v`, `underSTAND/v`, `imMEdiately/adv`. Never insert extra hyphens!
-- **Unstressed function words** (`a, an, the`; prepositions; conjunctions; unstressed pronouns `I, you, he, she, it, we, they, me, him, her, us, them, my, your, his, its, our, their, who, which`; unstressed auxiliaries/modals `is, am, are, was, were, be, been, have, has, had, do, did, will, would, can, could, should, may, might, must`; infinitive `to`): keep lowercase (capitalize initial letter only at sentence start, or `I`).
+- **Content words** (nouns, main verbs, adjectives, adverbs, numbers, interjections, negative contractions `**don’t**, **did**n’t`, question words `**Where**, **What**, **Why**, **How**`):
+  - **1-syllable content words** (including `-ed` verbs where `-ed` is pronounced `/t/` or `/d/`, such as `**walked**`, `**looked**`, `**stopped**`, `**climbed**`, `**smelled**`): wrap the whole word in `**...**`: `**Once**`, `**ax**`, `**said**`, `**Fern**`, `**night**`.
+  - **Multi-syllable content words**: wrap **ONLY the primary stressed syllable** in `**...**`, keeping original English capitalization intact and never inserting extra hyphens: `**mor**ning`, `**break**fast`, `in**jus**tice`, `mag**nif**icent`, `ter**rif**ic`, `con**tin**ued`, `re**plied**`, `under**stand**`, `im**me**diately`, `**A**very`, `**E**dith`.
+  - **Clitics** (`**Where**’s`, `**Wil**bur’s`, `**Fern**’s`): never bold an unstressed verb clitic (`’s`, `’re`, `’ve`, `’ll`, `’d`, `’m`).
+  - **No spaces or `{`/`}` inside `**...**`**: bold markers must wrap only the stressed syllable/word, never multiple words at once.
+- **Unstressed function words** (`a, an, the`; prepositions; conjunctions; unstressed pronouns `I, you, he, she, it, we, they, me, him, her, us, them, my, your, his, its, our, their, who, which`; unstressed auxiliaries/modals `is, am, are, was, were, be, been, have, has, had, do, did, will, would, can, could, should, may, might, must`; infinitive `to`): leave unbolded.
 
-### 2.5. Underlined Keywords `{...}`
+### 2.3. Underlined Keywords `{...}`
 - Wrap **45 to 75** high-value words, phrasal verbs, collocations, or idioms per part in `{...}`:
-  - Single word: `{RUNT}/n` or `{RUNT/n}`
-  - Multi-word phrase within one chunk: `{DO/v aWAY/adv with/prep}`, `{CAUGHT/v UP/adv with/prep}`, `{a/art MATter/n of/prep LIFE/n and/conj DEATH/n}`
-- Do not include commas, periods, or semicolons inside `{...}`.
+  - Single word: `{**runt**}`
+  - Multi-word phrase within one chunk: `{**do** a**way** with}`, `{**caught** **up** with}`, `{a **mat**ter of **life** and **death**}`
+- Do not include commas, periods, or semicolons inside `{...}` (place outer punctuation outside `}`, e.g. `{**ax**}?”` or `{**hog**house},”`).

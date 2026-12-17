@@ -11,12 +11,16 @@ import os
 import re
 import sys
 
-VALID_POS = {"n", "pro", "v", "adj", "adv", "num", "prep", "conj", "art", "int"}
+LEFTOVER_POS_RE = re.compile(r"[A-Za-z]/(n|pro|v|adj|adv|num|prep|conj|art|int)(?:[^A-Za-z]|$)")
 ABBREVS_WITH_DOT = {
     "mr.", "mrs.", "ms.", "dr.", "st.", "jr.", "sr.", "prof.", "rev.",
     "gen.", "col.", "capt.", "lt.", "sgt.", "no.", "vs.", "etc.", "a.m.", "p.m."
 }
-SPECIAL_TRAILING_APOS = {"ol’", "ma’am"}
+
+
+def is_abbrev_with_dot(word_str):
+    lw = word_str.lower()
+    return lw in ABBREVS_WITH_DOT or bool(re.match(r"^[a-z]\.$", lw))
 
 
 def default_repo_root():
@@ -42,178 +46,101 @@ def normalize_plain_for_compare(s):
     return s.lower()
 
 
-def is_abbrev_with_dot(word_str):
-    lw = word_str.lower()
-    if lw in ABBREVS_WITH_DOT:
-        return True
-    # Single-letter middle initials like A., E., B.
-    if re.match(r"^[a-z]\.$", lw):
-        return True
-    return False
+def render_stress_and_escape(text_segment):
+    """Convert **syllable** markers to <strong>syllable</strong> and escape HTML."""
+    if "*" not in text_segment:
+        return html.escape(text_segment)
+
+    out = []
+    pos = 0
+    while pos < len(text_segment):
+        start = text_segment.find("**", pos)
+        if start == -1:
+            rem = text_segment[pos:]
+            if "*" in rem:
+                raise ValueError(f"Stray '*' in text segment: {text_segment!r}")
+            out.append(html.escape(rem))
+            break
+        before = text_segment[pos:start]
+        if "*" in before:
+            raise ValueError(f"Stray '*' before '**' in text segment: {text_segment!r}")
+        out.append(html.escape(before))
+
+        end = text_segment.find("**", start + 2)
+        if end == -1:
+            raise ValueError(f"Unclosed '**' in text segment: {text_segment!r}")
+        inner = text_segment[start + 2 : end]
+        if not inner:
+            raise ValueError(f"Empty '****' in text segment: {text_segment!r}")
+        if "*" in inner or re.search(r"\s", inner) or "{" in inner or "}" in inner:
+            raise ValueError(
+                f"Invalid content inside '**...**' (must be single-word syllable, no spaces/braces): {inner!r}"
+            )
+        out.append(f"<strong>{html.escape(inner)}</strong>")
+        pos = end + 2
+    return "".join(out)
 
 
-def parse_chunk_dsl(chunk_str, single_quote_state):
-    tokens = chunk_str.strip().split()
-    if not tokens:
+def parse_chunk_dsl(chunk_str):
+    text = chunk_str.strip()
+    if not text:
         raise ValueError("Empty chunk found")
 
+    if LEFTOVER_POS_RE.search(text):
+        raise ValueError(f"Deprecated /pos tag found in chunk (POS colors were removed): {chunk_str!r}")
+
     html_parts = []
-    plain_parts = []
-    underlined_accum = []
     completed_underlines = []
-    in_u = False
+    pos = 0
+    n = len(text)
 
-    for raw_tok in tokens:
-        tok = raw_tok
+    while pos < n:
+        open_idx = text.find("{", pos)
+        close_idx = text.find("}", pos)
 
-        if "/" not in tok:
-            stripped_braces = tok.replace("{", "").replace("}", "")
-            if re.search(r"[A-Za-z0-9]", stripped_braces):
-                raise ValueError(f"Word token missing /pos tag: {raw_tok!r} in chunk {chunk_str!r}")
-            if "{" in tok or "}" in tok:
-                raise ValueError(f"Braces around pure punctuation token {raw_tok!r}")
-            html_parts.append(html.escape(tok))
-            plain_parts.append(tok)
-            if in_u:
-                underlined_accum.append(tok)
-            continue
+        if close_idx != -1 and (open_idx == -1 or close_idx < open_idx):
+            raise ValueError(f"Unmatched '}}' in chunk: {chunk_str!r}")
 
-        lead_before_u = ""
-        opens_u = False
-        idx = 0
-        while idx < len(tok):
-            ch = tok[idx]
-            if ch == "{":
-                if in_u or opens_u:
-                    raise ValueError(f"Nested '{{' in token {raw_tok!r}")
-                opens_u = True
-                idx += 1
-            elif ch in '“"‘\'(—':
-                if ch in "‘'":
-                    single_quote_state["open"] = True
-                    ch = "‘"
-                elif ch == '"':
-                    ch = "“"
-                lead_before_u += ch
-                idx += 1
-            else:
-                break
+        if open_idx == -1:
+            html_parts.append(render_stress_and_escape(text[pos:]))
+            break
 
-        rem = tok[idx:]
-        closes_u = False
-        if "}" in rem:
-            if rem.count("}") > 1:
-                raise ValueError(f"Multiple '}}' in token {raw_tok!r}")
-            closes_u = True
-            rem = rem.replace("}", "")
+        if open_idx > pos:
+            html_parts.append(render_stress_and_escape(text[pos:open_idx]))
 
-        m_end_pos = re.match(
-            r"^(.*?/(?:n|pro|v|adj|adv|num|prep|conj|art|int))([^A-Za-z0-9]*)$",
-            rem,
-        )
-        if not m_end_pos:
-            raise ValueError(f"Invalid /pos syntax in token {raw_tok!r} (remainder: {rem!r})")
+        next_open = text.find("{", open_idx + 1)
+        end_brace = text.find("}", open_idx + 1)
+        if end_brace == -1:
+            raise ValueError(f"Unclosed '{{' inside chunk (underlines must not cross chunks): {chunk_str!r}")
+        if next_open != -1 and next_open < end_brace:
+            raise ValueError(f"Nested '{{' in chunk: {chunk_str!r}")
 
-        tagged_core = m_end_pos.group(1)
-        trail_after = m_end_pos.group(2).replace('"', "”")
+        u_raw = text[open_idx + 1 : end_brace]
+        u_plain = u_raw.replace("**", "")
+        if not u_plain.strip() or not re.search(r"[A-Za-z0-9]", u_plain):
+            raise ValueError(f"Empty or punctuation-only '{{...}}' in chunk: {chunk_str!r}")
+        if u_plain[0] in ",.;:" or (u_plain[-1] in ",;:") or (u_plain[-1] == "." and not is_abbrev_with_dot(u_plain.split()[-1])):
+            raise ValueError(f"Do not include outer ,.;: inside '{{...}}': {u_raw!r}")
 
-        seg_pattern = re.compile(
-            r"^(.+?)/(n|pro|v|adj|adv|num|prep|conj|art|int)"
-            r"(?:([’'][A-Za-z]+)/(n|pro|v|adj|adv|num|prep|conj|art|int))?$"
-        )
-        m_seg = seg_pattern.match(tagged_core)
-        if not m_seg:
-            raise ValueError(f"Cannot parse word/pos segments in {raw_tok!r} -> {tagged_core!r}")
+        html_parts.append(f"<u>{render_stress_and_escape(u_raw)}</u>")
+        completed_underlines.append(re.sub(r"\s+", " ", u_plain).strip())
+        pos = end_brace + 1
 
-        w1, pos1, w2, pos2 = m_seg.group(1), m_seg.group(2), m_seg.group(3), m_seg.group(4)
-
-        target_w = w2 if w2 is not None else w1
-        peeled_inner_trail = ""
-        while target_w:
-            last_ch = target_w[-1]
-            if last_ch in ',!?;:”)—"':
-                if last_ch == '"':
-                    last_ch = "”"
-                peeled_inner_trail = last_ch + peeled_inner_trail
-                target_w = target_w[:-1]
-            elif last_ch == ".":
-                if is_abbrev_with_dot(target_w):
-                    break
-                peeled_inner_trail = last_ch + peeled_inner_trail
-                target_w = target_w[:-1]
-            elif last_ch in "’'":
-                lw_norm = target_w.lower().replace("'", "’")
-                is_plural_poss = lw_norm.endswith("s’") or lw_norm in SPECIAL_TRAILING_APOS
-                if is_plural_poss and not single_quote_state["open"]:
-                    break
-                if single_quote_state["open"]:
-                    single_quote_state["open"] = False
-                    peeled_inner_trail = "’" + peeled_inner_trail
-                    target_w = target_w[:-1]
-                else:
-                    peeled_inner_trail = "’" + peeled_inner_trail
-                    target_w = target_w[:-1]
-            else:
-                break
-
-        if w2 is not None:
-            w2 = target_w
-        else:
-            w1 = target_w
-
-        for ch in trail_after:
-            if ch in "’'" and single_quote_state["open"]:
-                single_quote_state["open"] = False
-
-        full_trail = peeled_inner_trail + trail_after
-        if not w1:
-            raise ValueError(f"Empty word before /{pos1} in {raw_tok!r}")
-
-        if w2 is not None:
-            spans_html = (
-                f'<span class="{pos1}">{html.escape(w1)}</span>'
-                f'<span class="{pos2}">{html.escape(w2)}</span>'
-            )
-            word_plain = w1 + w2
-        else:
-            spans_html = f'<span class="{pos1}">{html.escape(w1)}</span>'
-            word_plain = w1
-
-        piece_html = ""
-        if lead_before_u:
-            piece_html += html.escape(lead_before_u)
-        if opens_u:
-            in_u = True
-            underlined_accum = []
-            piece_html += "<u>"
-
-        piece_html += spans_html
-        if in_u:
-            underlined_accum.append(word_plain)
-
-        if closes_u:
-            if not in_u:
-                raise ValueError(f"Closing '}}' without matching '{{' at {raw_tok!r} in chunk {chunk_str!r}")
-            in_u = False
-            piece_html += "</u>"
-            completed_underlines.append(" ".join(underlined_accum))
-            underlined_accum = []
-
-        if full_trail:
-            piece_html += html.escape(full_trail)
-
-        html_parts.append(piece_html)
-        plain_parts.append(lead_before_u + word_plain + full_trail)
-
-    if in_u:
-        raise ValueError(f"Unclosed '{{' inside chunk (underlines must not cross chunks): {chunk_str!r}")
-
-    return " ".join(html_parts), " ".join(plain_parts), completed_underlines
+    plain_text = re.sub(r"\s+", " ", text.replace("**", "").replace("{", "").replace("}", "")).strip()
+    return "".join(html_parts), plain_text, completed_underlines
 
 
 def load_reference_sections(template_path):
     ref = open(template_path, encoding="utf-8").read()
     style_block = re.search(r"(<style>.*?</style>)", ref, re.S).group(1)
+
+    if ".story strong" not in style_block:
+        strong_css = "\n    .story strong {\n      font-weight: 700;\n      color: var(--heading);\n    }\n"
+        style_block = style_block.replace(
+            "    /* Keyword underlines */",
+            strong_css + "\n    /* Keyword underlines */",
+        )
+
     if ".chapter-nav" not in style_block:
         nav_css = """
     .chapter-nav {
@@ -255,10 +182,10 @@ def load_reference_sections(template_path):
             "    @media (max-width: 640px) {",
             nav_css + "\n    @media (max-width: 640px) {",
         )
-    legend_block = re.search(r'(<section class="legend".*?</section>)', ref, re.S).group(1)
+
     overlays_block = re.search(r"(<!-- Keyword Popover -->.*?aside>)", ref, re.S).group(1)
     js_tail = ref.split("/* ==================== Keyword Popover ==================== */")[1]
-    return style_block, legend_block, overlays_block, js_tail
+    return style_block, overlays_block, js_tail
 
 
 def locate_parts_file(work_dir):
@@ -313,7 +240,6 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
         if not isinstance(sentences, list) or len(sentences) == 0:
             raise ValueError(f"Paragraph {pi} must be a non-empty list of sentence objects")
 
-        sq_state = {"open": False}
         sent_html_list = []
         reconstructed_sents = []
 
@@ -328,7 +254,7 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
             chunk_plain_list = []
             for ci, ch_str in enumerate(chunks):
                 is_last_chunk = ci == len(chunks) - 1
-                ch_html, ch_plain, u_list = parse_chunk_dsl(ch_str, sq_state)
+                ch_html, ch_plain, u_list = parse_chunk_dsl(ch_str)
                 all_u_occurrences.extend((pi, u_phrase) for u_phrase in u_list)
                 chunk_plain_list.append(ch_plain)
 
@@ -412,7 +338,7 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
         raise ValueError(f"Key sentence IDs must be sequential {expected_ks_seq}, got {seen_ks_ids}")
 
     ordered_ks = {kid: key_sentences[kid] for kid in expected_ks_seq}
-    style_block, legend_block, overlays_block, js_tail = template_sections
+    style_block, overlays_block, js_tail = template_sections
     js_tail = re.sub(
         r'const HIGHLIGHT_STORAGE_KEY = "[^"]+";',
         f'const HIGHLIGHT_STORAGE_KEY = "{part_meta["storage_key"]}";',
@@ -460,10 +386,8 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
   <main>
     <header>
       <h1>{html.escape(part_meta["h1_title"])}</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, IN HOA âm tiết trọng âm, tô màu 10 loại từ, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
     </header>
-
-    {legend_block}
 
     <article class="story">
 {story_joined}
@@ -487,6 +411,12 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
         f.write(full_html)
 
     story_check = re.search(r'<article class="story">(.*?)</article>', full_html, re.S).group(1)
+    for tag in ("p", "span", "u", "button", "strong"):
+        opens = len(re.findall(fr"<{tag}\b", story_check))
+        closes = len(re.findall(fr"</{tag}>", story_check))
+        if opens != closes:
+            raise AssertionError(f"Post-compile check failed: unbalanced <{tag}> ({opens} vs {closes})")
+
     u_tags = re.findall(r"<u>(.*?)</u>", story_check, re.S)
     for u_inner in u_tags:
         raw_u = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(u_inner))).strip().lower()

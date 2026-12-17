@@ -120,7 +120,7 @@ def verify_all(repo_root, catalog, parts):
             assert os.path.exists(resolved), f"Broken nav link {nav_href} in {pt['href']}"
 
         story = re.search(r'<article class="story">(.*?)</article>', txt, re.S).group(1)
-        for tag in ("p", "span", "u", "button"):
+        for tag in ("p", "span", "u", "button", "strong"):
             opens = len(re.findall(fr"<{tag}\b", story))
             closes = len(re.findall(fr"</{tag}>", story))
             assert opens == closes, f"Unbalanced <{tag}> in {pt['href']}: {opens} vs {closes}"

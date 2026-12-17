@@ -16,6 +16,8 @@ def default_repo_root():
 
 
 def harvest_repo_stress_hints(repo_root):
+    import html as html_lib
+
     stress_counts = {}
     pattern = os.path.join(repo_root, "*", "chapter_*.html")
     for fpath in sorted(glob.glob(pattern)):
@@ -27,21 +29,20 @@ def harvest_repo_stress_hints(repo_root):
         if not m:
             continue
         story = m.group(1)
-        for pos, word in re.findall(
-            r'<span class="(n|pro|v|adj|adv|num|prep|conj|art|int)">([^<]+)</span>',
-            story,
-        ):
-            w_clean = word.strip()
+        story = re.sub(r'<span class="sep"[^>]*>·</span>', " ", story)
+        story = re.sub(r"<button[^>]*>.*?</button>", " ", story)
+        story = re.sub(r"<strong>(.*?)</strong>", r"**\1**", story, flags=re.S)
+        plain_marked = html_lib.unescape(re.sub(r"<[^>]+>", "", story))
+        for tok in re.findall(r"[A-Za-z0-9*’'-]+", plain_marked):
+            if "**" not in tok:
+                continue
+            w_clean = tok.replace("**", "").strip(".,!?;:\"'“”‘’()-")
             if not w_clean or w_clean[0] in "'’":
                 continue
             lw = w_clean.lower().replace("’", "'")
-            has_stress_caps = (sum(1 for c in w_clean if c.isupper()) >= 2) or any(
-                c.isupper() for c in w_clean[1:]
-            )
-            if has_stress_caps:
-                bucket = stress_counts.setdefault(lw, {})
-                key = f"{w_clean}/{pos}"
-                bucket[key] = bucket.get(key, 0) + 1
+            dsl_form = tok.strip(".,!?;:\"'“”‘’()-").lower()
+            bucket = stress_counts.setdefault(lw, {})
+            bucket[dsl_form] = bucket.get(dsl_form, 0) + 1
 
     return {
         lw: max(forms.items(), key=lambda kv: kv[1])[0]

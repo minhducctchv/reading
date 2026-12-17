@@ -2,11 +2,11 @@
 name: interactive-reading-book
 description: >-
   Convert raw English books (.txt, .pdf, or chapters) into moderate-length
-  interactive HTML reading files with breath-group chunks, primary stressed
-  syllable capitalization, 10 part-of-speech colors, clickable Vietnamese
-  vocabulary popovers, and key-sentence grammar drawers, then register them in
-  index.html. Use whenever the user asks to add, convert, or generate reading
-  files for a new book or chapter in this repository.
+  interactive HTML reading files with breath-group chunks, bold primary stressed
+  syllables, clickable Vietnamese vocabulary popovers, and key-sentence grammar
+  drawers, then register them in index.html. Use whenever the user asks to add,
+  convert, or generate reading files for a new book or chapter in this
+  repository.
 ---
 
 # Interactive Reading Book Builder
@@ -85,7 +85,7 @@ Read the `run-workflow` skill and write a workflow script in `<scratch>/` that:
 - Instructs each worker agent (`type_name="self"`) to:
   1. Read `.agents/skills/interactive-reading-book/references/annotation_dsl.md` and its assigned `inputs/<part_id>.json` (and optionally lines 1–100 of `annotations/<first_part_id>.json`).
   2. Write `annotations/<part_id>.json` with `45–75` underlined `{...}` keyword occurrences and `8–12` sequential `ks-1..ks-N` key sentences.
-  3. Run `compile_part.py` on `<part_id>` via `run_command`, fix any reported word/POS/keyword/key-sentence error with `edit_file`, and only call `finish` after `compile_part.py` exits with code `0` (`SUCCESS:`).
+  3. Run `compile_part.py` on `<part_id>` via `run_command`, fix any reported word/stress/keyword/key-sentence error with `edit_file`, and only call `finish` after `compile_part.py` exits with code `0` (`SUCCESS:`).
 
 ### Step 5: Compile All Parts, Update `index.html` & Verify
 
