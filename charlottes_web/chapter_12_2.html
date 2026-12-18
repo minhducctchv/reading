@@ -69,18 +69,65 @@
 
     .chunk {
       display: inline;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.16s ease;
+    }
+
+    .chunk.is-copy-hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.18);
     }
 
     .sep {
-      display: inline;
-      color: #cbd5e1;
-      margin: 0 0.36em 0 0.48em;
-      font-weight: 600;
+      display: inline-block;
+      min-width: 1.15em;
+      text-align: center;
+      color: #94a3b8;
+      margin: 0 0.08em 0 0.12em;
+      padding: 0 0.1em;
+      line-height: 1.35;
+      border-radius: 5px;
+      font-weight: 700;
       user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sep:hover,
+    .sep:focus-visible {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .sep:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .sep:active {
+      transform: scale(0.92);
+    }
+
+    .sep.is-copied {
+      background-color: #dcfce7;
+      color: #15803d;
     }
 
     .sent-end {
       margin-right: 0.75em;
+    }
+
+    .sep.sent-end {
+      margin-right: 0.65em;
+    }
+
+    .sep + .ks-btn {
+      margin-left: 0.18em;
     }
 
     .story strong {
@@ -579,6 +626,47 @@
       min-width: 1px;
     }
 
+    /* Copy Chunk Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 1200;
+      max-width: min(460px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast-title {
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .copy-toast-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1.25rem 0.85rem 3rem;
@@ -624,95 +712,95 @@
   <main>
     <header>
       <h1>Charlotte’s Web — Chapter 12: A Meeting (Part 2)</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
     </header>
 
     <article class="story">
       <p>
-        <span class="chunk"><strong>Then</strong> the <strong>old</strong>est <strong>sheep</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>spoke</strong> <strong>up</strong></u>.</span>
-        <span class="ks sent-end" data-ks="ks-1"><span class="chunk">“I <u>a<strong>gree</strong></u> that</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>there</strong> should be <strong>some</strong>thing <strong>new</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>writ</strong>ten</u> in the <strong>web</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">if <strong>Wil</strong>bur’s <strong>life</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>is to be <strong>saved</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">And if <strong>Char</strong>lotte <strong>needs</strong> <strong>help</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">in <strong>find</strong>ing <strong>words</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">I <strong>think</strong> she can <strong>get</strong> it</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">from our <strong>friend</strong> <strong>Tem</strong>pleton.</span>
-        <span class="ks sent-end" data-ks="ks-2"><span class="chunk">The <strong>rat</strong> <strong>vis</strong>its the <u><strong>dump</strong></u> <u><strong>reg</strong>ularly</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>has</strong> <u><strong>ac</strong>cess to</u> <strong>old</strong> <u><strong>mag</strong>azines</u>.</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="ks" data-ks="ks-3"><span class="chunk">He can <u><strong>tear</strong> <strong>out</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>bits</strong></u> of <u>adver<strong>tise</strong>ments</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>bring</strong> them <strong>up</strong> <strong>here</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to the <u><strong>barn</strong> <strong>cel</strong>lar</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">so that <strong>Char</strong>lotte can <strong>have</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>some</strong>thing to <u><strong>cop</strong>y</u>.”</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Rồi con cừu già nhất"><strong>Then</strong> the <strong>old</strong>est <strong>sheep</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lên tiếng."><u><strong>spoke</strong> <strong>up</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-1"><span class="chunk" data-vi="“Tôi đồng ý rằng">“I <u>a<strong>gree</strong></u> that</span><span class="sep">·</span> <span class="chunk" data-vi="cần phải có điều gì đó mới mẻ"><strong>there</strong> should be <strong>some</strong>thing <strong>new</strong></span><span class="sep">·</span> <span class="chunk" data-vi="được viết trên mạng nhện"><u><strong>writ</strong>ten</u> in the <strong>web</strong></span><span class="sep">·</span> <span class="chunk" data-vi="nếu mạng sống của Wilbur">if <strong>Wil</strong>bur’s <strong>life</strong></span><span class="sep">·</span> <span class="chunk" data-vi="cần được cứu."><u>is to be <strong>saved</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Và nếu Charlotte cần giúp đỡ">And if <strong>Char</strong>lotte <strong>needs</strong> <strong>help</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trong việc tìm chữ,">in <strong>find</strong>ing <strong>words</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="tôi nghĩ cô ấy có thể nhận được điều đó">I <strong>think</strong> she can <strong>get</strong> it</span><span class="sep">·</span> <span class="chunk" data-vi="từ người bạn Templeton của chúng ta.">from our <strong>friend</strong> <strong>Tem</strong>pleton.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-2"><span class="chunk" data-vi="Con chuột ấy thường xuyên lui tới bãi rác">The <strong>rat</strong> <strong>vis</strong>its the <u><strong>dump</strong></u> <u><strong>reg</strong>ularly</u></span><span class="sep">·</span> <span class="chunk" data-vi="và có thể tiếp cận đống tạp chí cũ.">and <strong>has</strong> <u><strong>ac</strong>cess to</u> <strong>old</strong> <u><strong>mag</strong>azines</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-3"><span class="chunk" data-vi="Nó có thể xé ra">He can <u><strong>tear</strong> <strong>out</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="những mẩu quảng cáo"><u><strong>bits</strong></u> of <u>adver<strong>tise</strong>ments</u></span><span class="sep">·</span> <span class="chunk" data-vi="rồi mang chúng lên đây">and <strong>bring</strong> them <strong>up</strong> <strong>here</strong></span><span class="sep">·</span> <span class="chunk" data-vi="tới hầm chuồng trại,">to the <u><strong>barn</strong> <strong>cel</strong>lar</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="để Charlotte có thể có">so that <strong>Char</strong>lotte can <strong>have</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thứ để chép theo.”"><strong>some</strong>thing to <u><strong>cop</strong>y</u>.”</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“<strong>Good</strong> i<strong>dea</strong>,” <strong>said</strong> <strong>Char</strong>lotte.</span>
-        <span class="chunk">“But I’m <strong>not</strong> <strong>sure</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>Tem</strong>pleton will be <u><strong>wil</strong>ling</u> to <strong>help</strong>.</span>
-        <span class="ks" data-ks="ks-4"><span class="chunk">You <strong>know</strong> <strong>how</strong> he is —</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>al</strong>ways <u><strong>look</strong>ing <strong>out</strong> for</u> him<strong>self</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>nev</strong>er <strong>think</strong>ing of the <strong>oth</strong>er <u><strong>fel</strong>low</u>.”</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Ý hay đấy,” Charlotte nói.">“<strong>Good</strong> i<strong>dea</strong>,” <strong>said</strong> <strong>Char</strong>lotte.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Nhưng tôi không chắc">“But I’m <strong>not</strong> <strong>sure</strong></span><span class="sep">·</span> <span class="chunk" data-vi="Templeton sẽ sẵn lòng giúp đỡ đâu."><strong>Tem</strong>pleton will be <u><strong>wil</strong>ling</u> to <strong>help</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-4"><span class="chunk" data-vi="Mọi người biết tính cậu ta rồi đấy —">You <strong>know</strong> <strong>how</strong> he is —</span><span class="sep">·</span> <span class="chunk" data-vi="lúc nào cũng chỉ lo cho bản thân,"><strong>al</strong>ways <u><strong>look</strong>ing <strong>out</strong> for</u> him<strong>self</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="chẳng bao giờ nghĩ đến kẻ khác.”"><strong>nev</strong>er <strong>think</strong>ing of the <strong>oth</strong>er <u><strong>fel</strong>low</u>.”</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“I <u><strong>bet</strong></u> I can <strong>get</strong> him to <strong>help</strong>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>said</strong> the <strong>old</strong> <strong>sheep</strong>.</span>
-        <span class="ks sent-end" data-ks="ks-5"><span class="chunk">“I’ll <u>ap<strong>peal</strong> to</u> his <u><strong>bas</strong>er</u> <u><strong>in</strong>stincts</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of which he <strong>has</strong> <u><strong>plen</strong>ty</u>.</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk sent-end"><strong>Here</strong> he <strong>comes</strong> <strong>now</strong>.</span>
-        <span class="chunk"><strong>Ev</strong>erybody <u><strong>keep</strong> <strong>qui</strong>et</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">while I <u><strong>put</strong> the <strong>mat</strong>ter <strong>up</strong> to</u> him!”</span>
+        <span class="chunk" data-vi="“Tôi cá là tôi có thể khiến nó giúp,”">“I <u><strong>bet</strong></u> I can <strong>get</strong> him to <strong>help</strong>,”</span><span class="sep">·</span> <span class="chunk" data-vi="con cừu già nói."><strong>said</strong> the <strong>old</strong> <strong>sheep</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-5"><span class="chunk" data-vi="“Tôi sẽ đánh vào bản năng thấp hèn của nó,">“I’ll <u>ap<strong>peal</strong> to</u> his <u><strong>bas</strong>er</u> <u><strong>in</strong>stincts</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="thứ mà nó có thừa.">of which he <strong>has</strong> <u><strong>plen</strong>ty</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Kìa nó đang tới rồi."><strong>Here</strong> he <strong>comes</strong> <strong>now</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Mọi người giữ im lặng nhé"><strong>Ev</strong>erybody <u><strong>keep</strong> <strong>qui</strong>et</u></span><span class="sep">·</span> <span class="chunk" data-vi="trong lúc tôi đặt vấn đề với nó!”">while I <u><strong>put</strong> the <strong>mat</strong>ter <strong>up</strong> to</u> him!”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks" data-ks="ks-6"><span class="chunk">The <strong>rat</strong> <u><strong>en</strong>tered</u> the <strong>barn</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>way</strong> he <strong>al</strong>ways <strong>did</strong> —</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>creep</strong>ing a<strong>long</strong></u> <u><strong>close</strong> to</u> the <strong>wall</strong>.</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-6"><span class="chunk" data-vi="Con chuột bước vào chuồng trại">The <strong>rat</strong> <u><strong>en</strong>tered</u> the <strong>barn</strong></span><span class="sep">·</span> <span class="chunk" data-vi="theo đúng cách nó vẫn làm —">the <strong>way</strong> he <strong>al</strong>ways <strong>did</strong> —</span><span class="sep">·</span> <span class="chunk" data-vi="bò rón rén sát theo chân tường."><u><strong>creep</strong>ing a<strong>long</strong></u> <u><strong>close</strong> to</u> the <strong>wall</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“<u><strong>What</strong>’s <strong>up</strong></u>?” he <strong>asked</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>see</strong>ing the <strong>an</strong>imals <u>as<strong>sem</strong>bled</u>.</span>
+        <span class="chunk" data-vi="“Có chuyện gì thế?” nó hỏi,">“<u><strong>What</strong>’s <strong>up</strong></u>?” he <strong>asked</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="khi thấy các con vật đang tụ họp."><strong>see</strong>ing the <strong>an</strong>imals <u>as<strong>sem</strong>bled</u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“We’re <u><strong>hold</strong>ing</u> a <u>di<strong>rec</strong>tors’ <strong>meet</strong>ing</u>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">re<strong>plied</strong> the <strong>old</strong> <strong>sheep</strong>.</span>
+        <span class="chunk" data-vi="“Chúng tôi đang tổ chức cuộc họp ban giám đốc,”">“We’re <u><strong>hold</strong>ing</u> a <u>di<strong>rec</strong>tors’ <strong>meet</strong>ing</u>,”</span><span class="sep">·</span> <span class="chunk" data-vi="con cừu già đáp.">re<strong>plied</strong> the <strong>old</strong> <strong>sheep</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“<strong>Well</strong>, <u><strong>break</strong> it <strong>up</strong></u>!”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>said</strong> <strong>Tem</strong>pleton.</span>
-        <span class="chunk sent-end">“<strong>Meet</strong>ings <u><strong>bore</strong></u> me.”</span>
-        <span class="chunk">And the <strong>rat</strong> be<strong>gan</strong> to <u><strong>climb</strong></u> a <u><strong>rope</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that <u><strong>hung</strong></u> against the <strong>wall</strong>.</span>
+        <span class="chunk" data-vi="“Thôi, giải tán đi!”">“<strong>Well</strong>, <u><strong>break</strong> it <strong>up</strong></u>!”</span><span class="sep">·</span> <span class="chunk" data-vi="Templeton nói."><strong>said</strong> <strong>Tem</strong>pleton.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Họp hành chán ngắt.”">“<strong>Meet</strong>ings <u><strong>bore</strong></u> me.”</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi con chuột bắt đầu trèo lên một sợi dây thừng">And the <strong>rat</strong> be<strong>gan</strong> to <u><strong>climb</strong></u> a <u><strong>rope</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="đang treo áp vào vách tường.">that <u><strong>hung</strong></u> against the <strong>wall</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-7"><span class="chunk">“<strong>Look</strong>,” <strong>said</strong> the <strong>old</strong> <strong>sheep</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">“<strong>next</strong> <strong>time</strong> you <strong>go</strong> to the <strong>dump</strong>, <strong>Tem</strong>pleton,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>bring</strong> <strong>back</strong></u> a <u><strong>clip</strong>ping</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">from a <strong>mag</strong>azine.</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk"><strong>Char</strong>lotte <strong>needs</strong> <strong>new</strong> i<strong>deas</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">so she can <strong>write</strong> <u><strong>mes</strong>sages</u> in her <strong>web</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <u><strong>save</strong></u> <strong>Wil</strong>bur’s <strong>life</strong>.”</span>
+        <span class="ks sent-end" data-ks="ks-7"><span class="chunk" data-vi="“Này,” con cừu già nói,">“<strong>Look</strong>,” <strong>said</strong> the <strong>old</strong> <strong>sheep</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="“lần tới khi ra bãi rác, Templeton à,">“<strong>next</strong> <strong>time</strong> you <strong>go</strong> to the <strong>dump</strong>, <strong>Tem</strong>pleton,</span><span class="sep">·</span> <span class="chunk" data-vi="hãy mang về một mẩu cắt"><u><strong>bring</strong> <strong>back</strong></u> a <u><strong>clip</strong>ping</u></span><span class="sep">·</span> <span class="chunk" data-vi="từ một cuốn tạp chí.">from a <strong>mag</strong>azine.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Charlotte cần những ý tưởng mới"><strong>Char</strong>lotte <strong>needs</strong> <strong>new</strong> i<strong>deas</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để cô ấy có thể viết thông điệp lên mạng nhện">so she can <strong>write</strong> <u><strong>mes</strong>sages</u> in her <strong>web</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và cứu mạng sống của Wilbur.”">and <u><strong>save</strong></u> <strong>Wil</strong>bur’s <strong>life</strong>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“<strong>Let</strong> him <strong>die</strong>,” <strong>said</strong> the <strong>rat</strong>.</span>
-        <span class="chunk">“<u>I should <strong>wor</strong>ry</u>.”</span>
+        <span class="chunk" data-vi="“Mặc xác nó chết đi,” con chuột nói.">“<strong>Let</strong> him <strong>die</strong>,” <strong>said</strong> the <strong>rat</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Tôi việc gì phải lo.”">“<u>I should <strong>wor</strong>ry</u>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“You’ll <strong>wor</strong>ry <u><strong>all</strong> <strong>right</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">when <strong>next</strong> <strong>win</strong>ter <strong>comes</strong>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>said</strong> the <strong>sheep</strong>.</span>
-        <span class="ks sent-end" data-ks="ks-8"><span class="chunk">“You’ll <strong>wor</strong>ry <strong>all</strong> <strong>right</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">on a <u><strong>ze</strong>ro</u> <strong>morn</strong>ing <strong>next</strong> <strong>Jan</strong>uary</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">when <strong>Wil</strong>bur is <strong>dead</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>no</strong>body <strong>comes</strong> <strong>down</strong> <strong>here</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">with a <strong>nice</strong> <u><strong>pail</strong></u> of <strong>warm</strong> <u><strong>slops</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to <u><strong>pour</strong></u> into the <u><strong>trough</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk"><strong>Wil</strong>bur’s <u><strong>left</strong>over</u> <strong>food</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">is your <u><strong>chief</strong></u> <u><strong>source</strong> of sup<strong>ply</strong></u>, <strong>Tem</strong>pleton.</span>
-        <span class="chunk sent-end">You <strong>know</strong> <strong>that</strong>.</span>
-        <span class="ks sent-end" data-ks="ks-9"><span class="chunk"><strong>Wil</strong>bur’s <strong>food</strong> is your <strong>food</strong>;</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>there</strong>fore</u> <strong>Wil</strong>bur’s <u><strong>des</strong>tiny</u> and your <strong>des</strong>tiny</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">are <u><strong>close</strong>ly</u> <u><strong>linked</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="ks" data-ks="ks-10"><span class="chunk">If <strong>Wil</strong>bur is <strong>killed</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and his <strong>trough</strong> <strong>stands</strong> <u><strong>emp</strong>ty</u> <u><strong>day</strong> after <strong>day</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">you’ll <strong>grow</strong> <strong>so</strong> <strong>thin</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">we can <strong>look</strong> <strong>right</strong> through your <u><strong>stom</strong>ach</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>see</strong> <u><strong>ob</strong>jects</u> on the <strong>oth</strong>er <strong>side</strong>.”</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Rồi cậu sẽ phải lo đấy">“You’ll <strong>wor</strong>ry <u><strong>all</strong> <strong>right</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="khi mùa đông năm sau tới,”">when <strong>next</strong> <strong>win</strong>ter <strong>comes</strong>,”</span><span class="sep">·</span> <span class="chunk" data-vi="con cừu nói."><strong>said</strong> the <strong>sheep</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-8"><span class="chunk" data-vi="“Rồi cậu sẽ phải lo đấy">“You’ll <strong>wor</strong>ry <strong>all</strong> <strong>right</strong></span><span class="sep">·</span> <span class="chunk" data-vi="vào một buổi sáng âm độ tháng Giêng tới">on a <u><strong>ze</strong>ro</u> <strong>morn</strong>ing <strong>next</strong> <strong>Jan</strong>uary</span><span class="sep">·</span> <span class="chunk" data-vi="khi Wilbur đã chết">when <strong>Wil</strong>bur is <strong>dead</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và chẳng còn ai xuống đây">and <strong>no</strong>body <strong>comes</strong> <strong>down</strong> <strong>here</strong></span><span class="sep">·</span> <span class="chunk" data-vi="với một xô cám ấm ngon lành">with a <strong>nice</strong> <u><strong>pail</strong></u> of <strong>warm</strong> <u><strong>slops</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="để đổ vào máng ăn nữa.">to <u><strong>pour</strong></u> into the <u><strong>trough</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Thức ăn thừa của Wilbur"><strong>Wil</strong>bur’s <u><strong>left</strong>over</u> <strong>food</strong></span><span class="sep">·</span> <span class="chunk" data-vi="là nguồn cung cấp chính của cậu đấy, Templeton.">is your <u><strong>chief</strong></u> <u><strong>source</strong> of sup<strong>ply</strong></u>, <strong>Tem</strong>pleton.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Cậu biết rõ điều đó mà.">You <strong>know</strong> <strong>that</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-9"><span class="chunk" data-vi="Thức ăn của Wilbur chính là thức ăn của cậu;"><strong>Wil</strong>bur’s <strong>food</strong> is your <strong>food</strong>;</span><span class="sep">·</span> <span class="chunk" data-vi="vì thế số phận của Wilbur và số phận của cậu"><u><strong>there</strong>fore</u> <strong>Wil</strong>bur’s <u><strong>des</strong>tiny</u> and your <strong>des</strong>tiny</span><span class="sep">·</span> <span class="chunk" data-vi="gắn liền mật thiết với nhau.">are <u><strong>close</strong>ly</u> <u><strong>linked</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-10"><span class="chunk" data-vi="Nếu Wilbur bị giết">If <strong>Wil</strong>bur is <strong>killed</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và máng ăn của nó cứ trống không ngày này qua ngày khác,">and his <strong>trough</strong> <strong>stands</strong> <u><strong>emp</strong>ty</u> <u><strong>day</strong> after <strong>day</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="cậu sẽ gầy rộc đi đến mức">you’ll <strong>grow</strong> <strong>so</strong> <strong>thin</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chúng tôi có thể nhìn xuyên thẳng qua bụng cậu">we can <strong>look</strong> <strong>right</strong> through your <u><strong>stom</strong>ach</u></span><span class="sep">·</span> <span class="chunk" data-vi="mà thấy cả mọi vật ở phía bên kia.”">and <strong>see</strong> <u><strong>ob</strong>jects</u> on the <strong>oth</strong>er <strong>side</strong>.”</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk"><strong>Tem</strong>pleton’s <u><strong>whis</strong>kers</u> <u><strong>quiv</strong>ered</u>.</span>
+        <span class="chunk" data-vi="Râu mép của Templeton khẽ rung lên."><strong>Tem</strong>pleton’s <u><strong>whis</strong>kers</u> <u><strong>quiv</strong>ered</u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“<strong>May</strong>be you’re <strong>right</strong>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">he <strong>said</strong> <u><strong>gruff</strong>ly</u>.</span>
-        <span class="chunk">“I’m <u><strong>mak</strong>ing a <strong>trip</strong></u> to the <strong>dump</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">to<strong>mor</strong>row after<strong>noon</strong>.</span>
-        <span class="chunk">I’ll <strong>bring</strong> <strong>back</strong> a <strong>mag</strong>azine <strong>clip</strong>ping</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">if I can <strong>find</strong> <strong>one</strong>.”</span>
+        <span class="chunk" data-vi="“Có lẽ bác nói đúng,”">“<strong>May</strong>be you’re <strong>right</strong>,”</span><span class="sep">·</span> <span class="chunk" data-vi="nó cộc lốc nói.">he <strong>said</strong> <u><strong>gruff</strong>ly</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Tôi sẽ làm một chuyến ra bãi rác">“I’m <u><strong>mak</strong>ing a <strong>trip</strong></u> to the <strong>dump</strong></span><span class="sep">·</span> <span class="chunk" data-vi="vào chiều mai.">to<strong>mor</strong>row after<strong>noon</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Tôi sẽ mang về một mẩu cắt tạp chí">I’ll <strong>bring</strong> <strong>back</strong> a <strong>mag</strong>azine <strong>clip</strong>ping</span><span class="sep">·</span> <span class="chunk" data-vi="nếu tìm được.”">if I can <strong>find</strong> <strong>one</strong>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“<strong>Thanks</strong>,” <strong>said</strong> <strong>Char</strong>lotte.</span>
-        <span class="chunk sent-end">“The <strong>meet</strong>ing is <strong>now</strong> <u>ad<strong>journed</strong></u>.</span>
-        <span class="chunk">I <strong>have</strong> a <strong>bus</strong>y <strong>eve</strong>ning</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u>a<strong>head</strong> of</u> me.</span>
-        <span class="ks" data-ks="ks-11"><span class="chunk">I’ve <strong>got</strong> to <strong>tear</strong> my <strong>web</strong> <u>a<strong>part</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>write</strong> ‘<u>Ter<strong>rif</strong>ic</u>.’ ”</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Cảm ơn nhé,” Charlotte nói.">“<strong>Thanks</strong>,” <strong>said</strong> <strong>Char</strong>lotte.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Cuộc họp đến đây xin bế mạc.">“The <strong>meet</strong>ing is <strong>now</strong> <u>ad<strong>journed</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Tôi có một buổi tối bận rộn">I <strong>have</strong> a <strong>bus</strong>y <strong>eve</strong>ning</span><span class="sep">·</span> <span class="chunk" data-vi="đang chờ phía trước."><u>a<strong>head</strong> of</u> me.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-11"><span class="chunk" data-vi="Tôi phải xé bỏ mạng nhện của mình">I’ve <strong>got</strong> to <strong>tear</strong> my <strong>web</strong> <u>a<strong>part</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="và viết chữ ‘Tuyệt vời.’ ”">and <strong>write</strong> ‘<u>Ter<strong>rif</strong>ic</u>.’ ”</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk sent-end"><strong>Wil</strong>bur <u><strong>blushed</strong></u>.</span>
-        <span class="chunk sent-end">“But I’m <strong>not</strong> ter<strong>rif</strong>ic, <strong>Char</strong>lotte.</span>
-        <span class="chunk">I’m <u><strong>just</strong> a<strong>bout</strong></u> <u><strong>av</strong>erage</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">for a <strong>pig</strong>.”</span>
+        <span class="chunk" data-vi="Wilbur đỏ mặt."><strong>Wil</strong>bur <u><strong>blushed</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Nhưng tớ đâu có tuyệt vời, Charlotte.">“But I’m <strong>not</strong> ter<strong>rif</strong>ic, <strong>Char</strong>lotte.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Tớ chỉ vào loại bình thường thôi">I’m <u><strong>just</strong> a<strong>bout</strong></u> <u><strong>av</strong>erage</u></span><span class="sep">·</span> <span class="chunk" data-vi="đối với một chú lợn.”">for a <strong>pig</strong>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-12"><span class="chunk">“You’re ter<strong>rif</strong>ic</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>as <strong>far</strong> as I’m con<strong>cerned</strong></u>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">re<strong>plied</strong> <strong>Char</strong>lotte, <u><strong>sweet</strong>ly</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">“and <strong>that</strong>’s what <u><strong>counts</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-12" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">You’re my <strong>best</strong> <strong>friend</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">and I <strong>think</strong> you’re <u>sen<strong>sa</strong>tional</u>.</span>
-        <span class="chunk"><strong>Now</strong> <strong>stop</strong> <u><strong>ar</strong>guing</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <strong>go</strong> <strong>get</strong> some <strong>sleep</strong>!”</span>
+        <span class="ks sent-end" data-ks="ks-12"><span class="chunk" data-vi="“Cậu rất tuyệt vời">“You’re ter<strong>rif</strong>ic</span><span class="sep">·</span> <span class="chunk" data-vi="theo như tớ thấy,”"><u>as <strong>far</strong> as I’m con<strong>cerned</strong></u>,”</span><span class="sep">·</span> <span class="chunk" data-vi="Charlotte đáp, giọng dịu dàng,">re<strong>plied</strong> <strong>Char</strong>lotte, <u><strong>sweet</strong>ly</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="“và điều đó mới là quan trọng.">“and <strong>that</strong>’s what <u><strong>counts</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-12" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Cậu là người bạn thân nhất của tớ,">You’re my <strong>best</strong> <strong>friend</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="và tớ nghĩ cậu thật phi thường.">and I <strong>think</strong> you’re <u>sen<strong>sa</strong>tional</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Giờ thì đừng cãi nữa"><strong>Now</strong> <strong>stop</strong> <u><strong>ar</strong>guing</u></span><span class="sep">·</span> <span class="chunk" data-vi="và đi ngủ một giấc đi!”">and <strong>go</strong> <strong>get</strong> some <strong>sleep</strong>!”</span><span class="sep">·</span>
       </p>
     </article>
 
@@ -786,6 +874,12 @@
       </section>
     </div>
   </aside>
+
+  <!-- Copy Chunk Toast -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+    <div class="copy-toast-title">✓ Đã copy chunk</div>
+    <pre id="copy-toast-preview" class="copy-toast-preview"></pre>
+  </div>
 
   <script>
     const KEYWORDS = {
@@ -1696,6 +1790,106 @@
 
     window.addEventListener("resize", () => {
       if (activeTarget && !popover.hidden) positionPopover(activeTarget);
+    });
+
+    /* ==================== Chunk Separator Copy ==================== */
+    const copyToast = document.getElementById("copy-toast");
+    const copyToastPreview = document.getElementById("copy-toast-preview");
+    let copyToastTimer = null;
+    let copyToastHideTimer = null;
+    const sepResetTimers = new WeakMap();
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopyToast(previewText) {
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      if (copyToastHideTimer) clearTimeout(copyToastHideTimer);
+
+      copyToastPreview.textContent = previewText;
+      copyToast.hidden = false;
+      requestAnimationFrame(() => copyToast.classList.add("is-visible"));
+
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        copyToastHideTimer = setTimeout(() => {
+          copyToast.hidden = true;
+        }, 200);
+      }, 2200);
+    }
+
+    document.querySelectorAll(".story .sep").forEach((sepEl) => {
+      const chunkEl = sepEl.previousElementSibling;
+      if (!chunkEl || !chunkEl.classList.contains("chunk")) return;
+
+      sepEl.setAttribute("role", "button");
+      sepEl.setAttribute("tabindex", "0");
+      sepEl.setAttribute("title", "Copy cụm trước đó kèm nghĩa tiếng Việt");
+      sepEl.setAttribute("aria-label", `Copy cụm: ${normalizeKw(chunkEl.textContent)}`);
+
+      const setHover = (active) => chunkEl.classList.toggle("is-copy-hover", active);
+      sepEl.addEventListener("mouseenter", () => setHover(true));
+      sepEl.addEventListener("mouseleave", () => setHover(false));
+      sepEl.addEventListener("focus", () => setHover(true));
+      sepEl.addEventListener("blur", () => setHover(false));
+
+      const handleCopy = async (e) => {
+        e.stopPropagation();
+        closePopover();
+
+        const enText = normalizeKw(chunkEl.textContent);
+        const viText = normalizeKw(chunkEl.dataset.vi || "");
+        const payload = `<slow>\n${enText}\n<slow>\n${viText}`;
+
+        const copied = await copyTextToClipboard(payload);
+        if (!copied) return;
+
+        const existingTimer = sepResetTimers.get(sepEl);
+        if (existingTimer) clearTimeout(existingTimer);
+
+        sepEl.textContent = "✓";
+        sepEl.classList.add("is-copied");
+        chunkEl.classList.add("is-copied");
+
+        sepResetTimers.set(sepEl, setTimeout(() => {
+          sepEl.textContent = "·";
+          sepEl.classList.remove("is-copied");
+          chunkEl.classList.remove("is-copied");
+          sepResetTimers.delete(sepEl);
+        }, 1100));
+
+        showCopyToast(payload);
+      };
+
+      sepEl.addEventListener("click", handleCopy);
+      sepEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleCopy(e);
+        }
+      });
     });
   </script>
 </body>

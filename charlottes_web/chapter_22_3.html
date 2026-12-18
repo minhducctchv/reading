@@ -69,18 +69,65 @@
 
     .chunk {
       display: inline;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.16s ease;
+    }
+
+    .chunk.is-copy-hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.18);
     }
 
     .sep {
-      display: inline;
-      color: #cbd5e1;
-      margin: 0 0.36em 0 0.48em;
-      font-weight: 600;
+      display: inline-block;
+      min-width: 1.15em;
+      text-align: center;
+      color: #94a3b8;
+      margin: 0 0.08em 0 0.12em;
+      padding: 0 0.1em;
+      line-height: 1.35;
+      border-radius: 5px;
+      font-weight: 700;
       user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sep:hover,
+    .sep:focus-visible {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .sep:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .sep:active {
+      transform: scale(0.92);
+    }
+
+    .sep.is-copied {
+      background-color: #dcfce7;
+      color: #15803d;
     }
 
     .sent-end {
       margin-right: 0.75em;
+    }
+
+    .sep.sent-end {
+      margin-right: 0.65em;
+    }
+
+    .sep + .ks-btn {
+      margin-left: 0.18em;
     }
 
     .story strong {
@@ -579,6 +626,47 @@
       min-width: 1px;
     }
 
+    /* Copy Chunk Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 1200;
+      max-width: min(460px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast-title {
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .copy-toast-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1.25rem 0.85rem 3rem;
@@ -624,144 +712,144 @@
   <main>
     <header>
       <h1>Charlotte’s Web — Chapter 22: A Warm Wind (Part 3)</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
     </header>
 
     <article class="story">
       <p>
-        <span class="ks" data-ks="ks-1"><span class="chunk">The <strong>first</strong> <strong>spi</strong>der <strong>said</strong> hel<strong>lo</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">but its <strong>voice</strong> was <strong>so</strong> <strong>small</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>Wil</strong>bur <strong>could</strong>n’t <strong>hear</strong> it.</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-1"><span class="chunk" data-vi="Chú nhện đầu tiên cất lời chào,">The <strong>first</strong> <strong>spi</strong>der <strong>said</strong> hel<strong>lo</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="nhưng giọng chú nhỏ quá">but its <strong>voice</strong> was <strong>so</strong> <strong>small</strong></span><span class="sep">·</span> <span class="chunk" data-vi="nên Wilbur không nghe thấy."><strong>Wil</strong>bur <strong>could</strong>n’t <strong>hear</strong> it.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“I am an <strong>old</strong> <strong>friend</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of your <strong>moth</strong>er’s,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>said</strong> <strong>Wil</strong>bur.</span>
-        <span class="chunk sent-end">“I’m <strong>glad</strong> to <strong>see</strong> you.</span>
-        <span class="chunk sent-end">Are you <u><strong>all</strong> <strong>right</strong></u>?</span>
-        <span class="chunk">Is <strong>ev</strong>erything <strong>all</strong> <strong>right</strong>?”</span>
+        <span class="chunk" data-vi="“Bác là bạn cũ">“I am an <strong>old</strong> <strong>friend</strong></span><span class="sep">·</span> <span class="chunk" data-vi="của mẹ các cháu đấy,”">of your <strong>moth</strong>er’s,”</span><span class="sep">·</span> <span class="chunk" data-vi="Wilbur nói."><strong>said</strong> <strong>Wil</strong>bur.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Bác rất vui được gặp các cháu.">“I’m <strong>glad</strong> to <strong>see</strong> you.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Các cháu có khỏe không?">Are you <u><strong>all</strong> <strong>right</strong></u>?</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Mọi thứ đều ổn cả chứ?”">Is <strong>ev</strong>erything <strong>all</strong> <strong>right</strong>?”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">The <strong>lit</strong>tle <strong>spi</strong>ders</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>waved</strong> their <u><strong>fore</strong>legs</u> at him.</span>
-        <span class="ks" data-ks="ks-2"><span class="chunk"><strong>Wil</strong>bur could <strong>see</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">by the <strong>way</strong> they <u><strong>act</strong>ed</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that they were <strong>glad</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to <strong>see</strong> him.</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Đám nhện con">The <strong>lit</strong>tle <strong>spi</strong>ders</span><span class="sep">·</span> <span class="chunk" data-vi="vẫy đôi chân trước về phía chú."><strong>waved</strong> their <u><strong>fore</strong>legs</u> at him.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-2"><span class="chunk" data-vi="Wilbur có thể thấy"><strong>Wil</strong>bur could <strong>see</strong></span><span class="sep">·</span> <span class="chunk" data-vi="qua cử chỉ của chúng">by the <strong>way</strong> they <u><strong>act</strong>ed</u></span><span class="sep">·</span> <span class="chunk" data-vi="rằng chúng rất vui">that they were <strong>glad</strong></span><span class="sep">·</span> <span class="chunk" data-vi="khi được gặp chú.">to <strong>see</strong> him.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“Is there <strong>an</strong>ything</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">I can <strong>get</strong> you?</span>
-        <span class="chunk">Is there <strong>an</strong>ything</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">you <strong>need</strong>?”</span>
+        <span class="chunk" data-vi="“Có thứ gì">“Is there <strong>an</strong>ything</span><span class="sep">·</span> <span class="chunk" data-vi="bác có thể lấy cho các cháu không?">I can <strong>get</strong> you?</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Có thứ gì">Is there <strong>an</strong>ything</span><span class="sep">·</span> <span class="chunk" data-vi="các cháu cần không?”">you <strong>need</strong>?”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">The <strong>young</strong> <strong>spi</strong>ders <strong>just</strong> <strong>waved</strong>.</span>
-        <span class="ks sent-end" data-ks="ks-3"><span class="chunk">For <strong>sev</strong>eral <strong>days</strong> and <strong>sev</strong>eral <strong>nights</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">they <u><strong>crawled</strong></u> <u><strong>here</strong> and <strong>there</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>up</strong> and <strong>down</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>a<strong>round</strong> and a<strong>bout</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>wav</strong>ing at <strong>Wil</strong>bur,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>trail</strong>ing</u> <strong>ti</strong>ny <u><strong>drag</strong>lines</u> behind them,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <u>ex<strong>plor</strong>ing</u> their <strong>home</strong>.</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk sent-end">There were <u><strong>doz</strong>ens</u> and <strong>doz</strong>ens of them.</span>
-        <span class="chunk"><strong>Wil</strong>bur <strong>could</strong>n’t <strong>count</strong> them,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">but he <strong>knew</strong> that he <strong>had</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u>a <strong>great</strong> <strong>man</strong>y</u> <strong>new</strong> <strong>friends</strong>.</span>
-        <span class="chunk sent-end">They <strong>grew</strong> <strong>quite</strong> <u><strong>rap</strong>idly</u>.</span>
-        <span class="chunk"><strong>Soon</strong> <strong>each</strong> was as <strong>big</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">as a <u>BB <strong>shot</strong></u>.</span>
-        <span class="chunk">They <strong>made</strong> <strong>ti</strong>ny <strong>webs</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">near the <u><strong>sac</strong></u>.</span>
+        <span class="chunk" data-vi="Lũ nhện non chỉ vẫy chân.">The <strong>young</strong> <strong>spi</strong>ders <strong>just</strong> <strong>waved</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-3"><span class="chunk" data-vi="Trong suốt mấy ngày mấy đêm,">For <strong>sev</strong>eral <strong>days</strong> and <strong>sev</strong>eral <strong>nights</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chúng bò chỗ này chỗ nọ,">they <u><strong>crawled</strong></u> <u><strong>here</strong> and <strong>there</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="lên trên xuống dưới,"><strong>up</strong> and <strong>down</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="quanh quẩn khắp nơi,"><u>a<strong>round</strong> and a<strong>bout</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="vẫy chào Wilbur,"><strong>wav</strong>ing at <strong>Wil</strong>bur,</span><span class="sep">·</span> <span class="chunk" data-vi="kéo theo những sợi tơ mảnh phía sau,"><u><strong>trail</strong>ing</u> <strong>ti</strong>ny <u><strong>drag</strong>lines</u> behind them,</span><span class="sep">·</span> <span class="chunk" data-vi="và khám phá ngôi nhà của mình.">and <u>ex<strong>plor</strong>ing</u> their <strong>home</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Có hàng tá hàng tá nhện con.">There were <u><strong>doz</strong>ens</u> and <strong>doz</strong>ens of them.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Wilbur không tài nào đếm xuể,"><strong>Wil</strong>bur <strong>could</strong>n’t <strong>count</strong> them,</span><span class="sep">·</span> <span class="chunk" data-vi="nhưng chú biết mình đã có">but he <strong>knew</strong> that he <strong>had</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thật nhiều người bạn mới."><u>a <strong>great</strong> <strong>man</strong>y</u> <strong>new</strong> <strong>friends</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chúng lớn rất nhanh.">They <strong>grew</strong> <strong>quite</strong> <u><strong>rap</strong>idly</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chẳng mấy chốc mỗi con đã to"><strong>Soon</strong> <strong>each</strong> was as <strong>big</strong></span><span class="sep">·</span> <span class="chunk" data-vi="bằng một viên đạn bi.">as a <u>BB <strong>shot</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chúng giăng những tấm mạng nhỏ xíu">They <strong>made</strong> <strong>ti</strong>ny <strong>webs</strong></span><span class="sep">·</span> <span class="chunk" data-vi="gần túi trứng.">near the <u><strong>sac</strong></u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk"><strong>Then</strong> <strong>came</strong> a <strong>qui</strong>et <strong>morn</strong>ing</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">when <strong>Mr.</strong> <strong>Zuck</strong>erman <strong>op</strong>ened a <strong>door</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">on the <strong>north</strong> <strong>side</strong>.</span>
-        <span class="chunk">A <strong>warm</strong> <u><strong>draft</strong></u> of <u><strong>ris</strong>ing</u> <strong>air</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>blew</strong> <strong>soft</strong>ly</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">through the <u><strong>barn</strong> <strong>cel</strong>lar</u>.</span>
-        <span class="ks sent-end" data-ks="ks-4"><span class="chunk">The <strong>air</strong> <u><strong>smelled</strong> of</u> the <u><strong>damp</strong></u> <strong>earth</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of the <u><strong>spruce</strong></u> <strong>woods</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of the <strong>sweet</strong> <u><strong>spring</strong>time</u>.</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">The <strong>ba</strong>by <strong>spi</strong>ders <strong>felt</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">the <strong>warm</strong> <u><strong>up</strong>draft</u>.</span>
-        <span class="chunk"><strong>One</strong> <strong>spi</strong>der <strong>climbed</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">to the <strong>top</strong> of the <u><strong>fence</strong></u>.</span>
-        <span class="chunk"><strong>Then</strong> it <strong>did</strong> <strong>some</strong>thing</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that <u><strong>came</strong> as a <strong>great</strong> sur<strong>prise</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">to <strong>Wil</strong>bur.</span>
-        <span class="ks sent-end" data-ks="ks-5"><span class="chunk">The <strong>spi</strong>der <u><strong>stood</strong> on its <strong>head</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>point</strong>ed its <u>spinne<strong>rets</strong></u> in the <strong>air</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <u><strong>let</strong> <strong>loose</strong></u> a <strong>cloud</strong> of <u><strong>fine</strong></u> <u><strong>silk</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk sent-end">The <strong>silk</strong> <strong>formed</strong> a <u>bal<strong>loon</strong></u>.</span>
-        <span class="chunk">As <strong>Wil</strong>bur <strong>watched</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>spi</strong>der <u><strong>let</strong> <strong>go</strong> of</u> the <strong>fence</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and <u><strong>rose</strong></u> into the <strong>air</strong>.</span>
+        <span class="chunk" data-vi="Rồi một buổi sáng yên tĩnh kia,"><strong>Then</strong> <strong>came</strong> a <strong>qui</strong>et <strong>morn</strong>ing</span><span class="sep">·</span> <span class="chunk" data-vi="khi ông Zuckerman mở cánh cửa">when <strong>Mr.</strong> <strong>Zuck</strong>erman <strong>op</strong>ened a <strong>door</strong></span><span class="sep">·</span> <span class="chunk" data-vi="ở phía bắc.">on the <strong>north</strong> <strong>side</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Một luồng khí ấm bốc lên">A <strong>warm</strong> <u><strong>draft</strong></u> of <u><strong>ris</strong>ing</u> <strong>air</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thổi nhè nhẹ"><strong>blew</strong> <strong>soft</strong>ly</span><span class="sep">·</span> <span class="chunk" data-vi="qua hầm chuồng.">through the <u><strong>barn</strong> <strong>cel</strong>lar</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-4"><span class="chunk" data-vi="Không khí thoảng mùi đất ẩm,">The <strong>air</strong> <u><strong>smelled</strong> of</u> the <u><strong>damp</strong></u> <strong>earth</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="mùi rừng vân sam,">of the <u><strong>spruce</strong></u> <strong>woods</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="mùi mùa xuân ngọt ngào.">of the <strong>sweet</strong> <u><strong>spring</strong>time</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Lũ nhện con cảm nhận được">The <strong>ba</strong>by <strong>spi</strong>ders <strong>felt</strong></span><span class="sep">·</span> <span class="chunk" data-vi="luồng khí ấm đang dâng lên.">the <strong>warm</strong> <u><strong>up</strong>draft</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Một chú nhện trèo"><strong>One</strong> <strong>spi</strong>der <strong>climbed</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lên đỉnh hàng rào.">to the <strong>top</strong> of the <u><strong>fence</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi nó làm một việc"><strong>Then</strong> it <strong>did</strong> <strong>some</strong>thing</span><span class="sep">·</span> <span class="chunk" data-vi="khiến Wilbur hết sức">that <u><strong>came</strong> as a <strong>great</strong> sur<strong>prise</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="ngạc nhiên.">to <strong>Wil</strong>bur.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-5"><span class="chunk" data-vi="Chú nhện đứng chúc đầu xuống,">The <strong>spi</strong>der <u><strong>stood</strong> on its <strong>head</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="chĩa tuyến nhả tơ lên không trung,"><strong>point</strong>ed its <u>spinne<strong>rets</strong></u> in the <strong>air</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="rồi buông ra một đám tơ mảnh.">and <u><strong>let</strong> <strong>loose</strong></u> a <strong>cloud</strong> of <u><strong>fine</strong></u> <u><strong>silk</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Đám tơ kết thành một quả khinh khí cầu.">The <strong>silk</strong> <strong>formed</strong> a <u>bal<strong>loon</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Trước ánh mắt của Wilbur,">As <strong>Wil</strong>bur <strong>watched</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="chú nhện buông khỏi hàng rào">the <strong>spi</strong>der <u><strong>let</strong> <strong>go</strong> of</u> the <strong>fence</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và bay lên không trung.">and <u><strong>rose</strong></u> into the <strong>air</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“Good-<strong>bye</strong>!” it <strong>said</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">as it <u><strong>sailed</strong></u> through the <u><strong>door</strong>way</u>.</span>
+        <span class="chunk" data-vi="“Tạm biệt nhé!” chú nói,">“Good-<strong>bye</strong>!” it <strong>said</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="khi lướt qua khung cửa.">as it <u><strong>sailed</strong></u> through the <u><strong>door</strong>way</u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“<u><strong>Wait</strong> a <strong>min</strong>ute</u>!”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>screamed</strong></u> <strong>Wil</strong>bur.</span>
-        <span class="chunk">“<strong>Where</strong> do you <strong>think</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">you’re <strong>go</strong>ing?”</span>
+        <span class="chunk" data-vi="“Khoan đã!”">“<u><strong>Wait</strong> a <strong>min</strong>ute</u>!”</span><span class="sep">·</span> <span class="chunk" data-vi="Wilbur thét lên."><u><strong>screamed</strong></u> <strong>Wil</strong>bur.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Các cháu định đi đâu">“<strong>Where</strong> do you <strong>think</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thế hả?”">you’re <strong>go</strong>ing?”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">But the <strong>spi</strong>der was al<strong>read</strong>y</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>out</strong> of <strong>sight</strong></u>.</span>
-        <span class="chunk"><strong>Then</strong> a<strong>noth</strong>er <strong>ba</strong>by <strong>spi</strong>der</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>crawled</strong> to the <strong>top</strong> of the <strong>fence</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>stood</strong> on its <strong>head</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>made</strong> a bal<strong>loon</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">and <u><strong>sailed</strong> a<strong>way</strong></u>.</span>
-        <span class="chunk sent-end"><strong>Then</strong> a<strong>noth</strong>er <strong>spi</strong>der.</span>
-        <span class="chunk sent-end"><strong>Then</strong> a<strong>noth</strong>er.</span>
-        <span class="ks" data-ks="ks-6"><span class="chunk">The <strong>air</strong> was <strong>soon</strong> <u><strong>filled</strong> with</u> <strong>ti</strong>ny bal<strong>loons</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>each</strong> bal<strong>loon</strong> <strong>car</strong>rying a <strong>spi</strong>der.</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Nhưng chú nhện đã">But the <strong>spi</strong>der was al<strong>read</strong>y</span><span class="sep">·</span> <span class="chunk" data-vi="khuất dạng rồi."><u><strong>out</strong> of <strong>sight</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi một chú nhện con khác"><strong>Then</strong> a<strong>noth</strong>er <strong>ba</strong>by <strong>spi</strong>der</span><span class="sep">·</span> <span class="chunk" data-vi="bò lên đỉnh hàng rào,"><strong>crawled</strong> to the <strong>top</strong> of the <strong>fence</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="đứng chúc đầu xuống,"><strong>stood</strong> on its <strong>head</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="làm một quả khinh khí cầu,"><strong>made</strong> a bal<strong>loon</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="rồi bay đi mất.">and <u><strong>sailed</strong> a<strong>way</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi một chú nữa."><strong>Then</strong> a<strong>noth</strong>er <strong>spi</strong>der.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi một chú nữa."><strong>Then</strong> a<strong>noth</strong>er.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-6"><span class="chunk" data-vi="Không trung chẳng mấy chốc ngập tràn những quả bóng tơ bé xíu,">The <strong>air</strong> was <strong>soon</strong> <u><strong>filled</strong> with</u> <strong>ti</strong>ny bal<strong>loons</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="mỗi quả bóng chở theo một chú nhện."><strong>each</strong> bal<strong>loon</strong> <strong>car</strong>rying a <strong>spi</strong>der.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk sent-end"><strong>Wil</strong>bur was <u><strong>fran</strong>tic</u>.</span>
-        <span class="chunk"><strong>Char</strong>lotte’s <strong>ba</strong>bies were <u>disap<strong>pear</strong>ing</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>at a <strong>great</strong> <strong>rate</strong></u>.</span>
+        <span class="chunk" data-vi="Wilbur cuống cuồng lên."><strong>Wil</strong>bur was <u><strong>fran</strong>tic</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Các con của Charlotte đang biến mất"><strong>Char</strong>lotte’s <strong>ba</strong>bies were <u>disap<strong>pear</strong>ing</u></span><span class="sep">·</span> <span class="chunk" data-vi="nhanh đến chóng mặt."><u>at a <strong>great</strong> <strong>rate</strong></u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“<strong>Come</strong> <strong>back</strong>, <strong>chil</strong>dren!” he <strong>cried</strong>.</span>
+        <span class="chunk" data-vi="“Quay lại đi, các cháu ơi!” chú kêu lên.">“<strong>Come</strong> <strong>back</strong>, <strong>chil</strong>dren!” he <strong>cried</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“Good-<strong>bye</strong>!” they <strong>called</strong>.</span>
-        <span class="chunk sent-end">“Good-<strong>bye</strong>, good-<strong>bye</strong>!”</span>
-        <span class="ks" data-ks="ks-7"><span class="chunk"><u>At <strong>last</strong></u> <strong>one</strong> <strong>lit</strong>tle <strong>spi</strong>der</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>took</strong> <strong>time</strong> e<strong>nough</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to <strong>stop</strong> and <strong>talk</strong> to <strong>Wil</strong>bur</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">before <strong>mak</strong>ing its bal<strong>loon</strong>.</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Tạm biệt nhé!” chúng gọi với lại.">“Good-<strong>bye</strong>!” they <strong>called</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Tạm biệt, tạm biệt!”">“Good-<strong>bye</strong>, good-<strong>bye</strong>!”</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-7"><span class="chunk" data-vi="Cuối cùng có một chú nhện nhỏ"><u>At <strong>last</strong></u> <strong>one</strong> <strong>lit</strong>tle <strong>spi</strong>der</span><span class="sep">·</span> <span class="chunk" data-vi="nán lại đủ lâu"><strong>took</strong> <strong>time</strong> e<strong>nough</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để dừng chân nói chuyện với Wilbur">to <strong>stop</strong> and <strong>talk</strong> to <strong>Wil</strong>bur</span><span class="sep">·</span> <span class="chunk" data-vi="trước khi làm khinh khí cầu.">before <strong>mak</strong>ing its bal<strong>loon</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“We’re <strong>leav</strong>ing <strong>here</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">on the <strong>warm</strong> <strong>up</strong>draft.</span>
-        <span class="chunk">This is our <strong>mo</strong>ment</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">for <u><strong>set</strong>ting <strong>forth</strong></u>.</span>
-        <span class="ks" data-ks="ks-8"><span class="chunk">We are <u><strong>aer</strong>onauts</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and we are <strong>go</strong>ing <strong>out</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">into the <strong>world</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to <strong>make</strong> <strong>webs</strong> for our<strong>selves</strong>.”</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Chúng cháu rời khỏi đây">“We’re <strong>leav</strong>ing <strong>here</strong></span><span class="sep">·</span> <span class="chunk" data-vi="theo luồng khí ấm đang dâng lên.">on the <strong>warm</strong> <strong>up</strong>draft.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Đây là thời khắc">This is our <strong>mo</strong>ment</span><span class="sep">·</span> <span class="chunk" data-vi="để chúng cháu lên đường.">for <u><strong>set</strong>ting <strong>forth</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-8"><span class="chunk" data-vi="Chúng cháu là những nhà du hành trên không">We are <u><strong>aer</strong>onauts</u></span><span class="sep">·</span> <span class="chunk" data-vi="và chúng cháu sẽ đi ra">and we are <strong>go</strong>ing <strong>out</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thế giới bên ngoài">into the <strong>world</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để tự giăng mạng cho riêng mình.”">to <strong>make</strong> <strong>webs</strong> for our<strong>selves</strong>.”</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">“But <strong>where</strong>?” <strong>asked</strong> <strong>Wil</strong>bur.</span>
+        <span class="chunk" data-vi="“Nhưng đi đâu cơ chứ?” Wilbur hỏi.">“But <strong>where</strong>?” <strong>asked</strong> <strong>Wil</strong>bur.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“<u>Wher<strong>ev</strong>er</u> the <strong>wind</strong> <strong>takes</strong> us.</span>
-        <span class="chunk sent-end"><strong>High</strong>, <strong>low</strong>.</span>
-        <span class="chunk sent-end"><strong>Near</strong>, <strong>far</strong>.</span>
-        <span class="chunk sent-end"><strong>East</strong>, <strong>west</strong>.</span>
-        <span class="chunk sent-end"><strong>North</strong>, <strong>south</strong>.</span>
-        <span class="chunk">We <u><strong>take</strong> to</u> the <u><strong>breeze</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">we <strong>go</strong> <u>as we <strong>please</strong></u>.”</span>
+        <span class="chunk" data-vi="“Bất cứ nơi nào ngọn gió đưa chúng cháu tới.">“<u>Wher<strong>ev</strong>er</u> the <strong>wind</strong> <strong>takes</strong> us.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Cao, thấp."><strong>High</strong>, <strong>low</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Gần, xa."><strong>Near</strong>, <strong>far</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Đông, tây."><strong>East</strong>, <strong>west</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Bắc, nam."><strong>North</strong>, <strong>south</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chúng cháu nương theo làn gió,">We <u><strong>take</strong> to</u> the <u><strong>breeze</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="đi bất cứ đâu mình thích.”">we <strong>go</strong> <u>as we <strong>please</strong></u>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“Are <strong>all</strong> of you <strong>go</strong>ing?”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>asked</strong> <strong>Wil</strong>bur.</span>
-        <span class="chunk sent-end">“You <strong>can’t</strong> <strong>all</strong> <strong>go</strong>.</span>
-        <span class="chunk">I would be <u><strong>left</strong> a<strong>lone</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">with <strong>no</strong> <strong>friends</strong>.</span>
-        <span class="chunk">Your <strong>moth</strong>er <strong>would</strong>n’t <strong>want</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that to <strong>hap</strong>pen,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">I’m <strong>sure</strong>.”</span>
+        <span class="chunk" data-vi="“Tất cả các cháu đều đi sao?”">“Are <strong>all</strong> of you <strong>go</strong>ing?”</span><span class="sep">·</span> <span class="chunk" data-vi="Wilbur hỏi."><strong>asked</strong> <strong>Wil</strong>bur.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Các cháu không thể đi hết được.">“You <strong>can’t</strong> <strong>all</strong> <strong>go</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Bác sẽ bị bỏ lại một mình,">I would be <u><strong>left</strong> a<strong>lone</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="chẳng còn ai làm bạn.">with <strong>no</strong> <strong>friends</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Mẹ các cháu hẳn sẽ không muốn">Your <strong>moth</strong>er <strong>would</strong>n’t <strong>want</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chuyện đó xảy ra đâu,">that to <strong>hap</strong>pen,</span><span class="sep">·</span> <span class="chunk" data-vi="bác chắc chắn đấy.”">I’m <strong>sure</strong>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-9"><span class="chunk">The <strong>air</strong> was <strong>now</strong> <strong>so</strong> <strong>full</strong> of <u>bal<strong>loon</strong>ists</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that the <strong>barn</strong> <strong>cel</strong>lar <strong>looked</strong> <strong>al</strong>most</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>as though</u> a <u><strong>mist</strong></u> had <u><strong>gath</strong>ered</u>.</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">Bal<strong>loons</strong> <u>by the <strong>doz</strong>en</u> were <strong>ris</strong>ing,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>cir</strong>cling</u>, and <u><strong>drift</strong>ing a<strong>way</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">through the <strong>door</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>sail</strong>ing <strong>off</strong></u> on the <u><strong>gen</strong>tle</u> <strong>wind</strong>.</span>
-        <span class="chunk"><strong>Cries</strong> of “Good-<strong>bye</strong>, good-<strong>bye</strong>, good-<strong>bye</strong>!”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>came</strong> <u><strong>weak</strong>ly</u> to <strong>Wil</strong>bur’s <strong>ears</strong>.</span>
-        <span class="chunk">He <u><strong>could</strong>n’t <strong>bear</strong></u> to <strong>watch</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>an</strong>y <strong>more</strong>.</span>
-        <span class="chunk">In <u><strong>sor</strong>row</u> he <u><strong>sank</strong></u> to the <strong>ground</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">and <strong>closed</strong> his <strong>eyes</strong>.</span>
-        <span class="ks sent-end" data-ks="ks-10"><span class="chunk">This <strong>seemed</strong> like <u>the <strong>end</strong> of the <strong>world</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">to be <u>de<strong>sert</strong>ed</u> by <strong>Char</strong>lotte’s <strong>chil</strong>dren.</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk"><strong>Wil</strong>bur <u><strong>cried</strong> him<strong>self</strong> to <strong>sleep</strong></u>.</span>
+        <span class="ks sent-end" data-ks="ks-9"><span class="chunk" data-vi="Không trung lúc này dày đặc những tay bay khinh khí cầu">The <strong>air</strong> was <strong>now</strong> <strong>so</strong> <strong>full</strong> of <u>bal<strong>loon</strong>ists</u></span><span class="sep">·</span> <span class="chunk" data-vi="đến nỗi hầm chuồng trông cứ như thể">that the <strong>barn</strong> <strong>cel</strong>lar <strong>looked</strong> <strong>al</strong>most</span><span class="sep">·</span> <span class="chunk" data-vi="có một làn sương mù vừa tụ lại."><u>as though</u> a <u><strong>mist</strong></u> had <u><strong>gath</strong>ered</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Hàng tá bóng tơ bay lên,">Bal<strong>loons</strong> <u>by the <strong>doz</strong>en</u> were <strong>ris</strong>ing,</span><span class="sep">·</span> <span class="chunk" data-vi="xoay tròn, rồi trôi dạt đi"><u><strong>cir</strong>cling</u>, and <u><strong>drift</strong>ing a<strong>way</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="qua khung cửa,">through the <strong>door</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="lướt đi trên ngọn gió dịu dàng."><u><strong>sail</strong>ing <strong>off</strong></u> on the <u><strong>gen</strong>tle</u> <strong>wind</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Những tiếng kêu “Tạm biệt, tạm biệt, tạm biệt!”"><strong>Cries</strong> of “Good-<strong>bye</strong>, good-<strong>bye</strong>, good-<strong>bye</strong>!”</span><span class="sep">·</span> <span class="chunk" data-vi="vọng lại yếu ớt bên tai Wilbur."><strong>came</strong> <u><strong>weak</strong>ly</u> to <strong>Wil</strong>bur’s <strong>ears</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chú không đành lòng nhìn thêm">He <u><strong>could</strong>n’t <strong>bear</strong></u> to <strong>watch</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chút nào nữa."><strong>an</strong>y <strong>more</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Trong nỗi sầu muộn, chú gục xuống đất">In <u><strong>sor</strong>row</u> he <u><strong>sank</strong></u> to the <strong>ground</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và nhắm nghiền mắt lại.">and <strong>closed</strong> his <strong>eyes</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-10"><span class="chunk" data-vi="Thế này chẳng khác nào tận thế,">This <strong>seemed</strong> like <u>the <strong>end</strong> of the <strong>world</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="khi bị những đứa con của Charlotte bỏ rơi.">to be <u>de<strong>sert</strong>ed</u> by <strong>Char</strong>lotte’s <strong>chil</strong>dren.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Wilbur khóc cho đến khi thiếp đi."><strong>Wil</strong>bur <u><strong>cried</strong> him<strong>self</strong> to <strong>sleep</strong></u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">When he <strong>woke</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">it was <strong>late</strong> after<strong>noon</strong>.</span>
-        <span class="chunk sent-end">He <strong>looked</strong> at the <u><strong>egg</strong> <strong>sac</strong></u>.</span>
-        <span class="chunk sent-end">It was <strong>emp</strong>ty.</span>
-        <span class="chunk sent-end">He <strong>looked</strong> into the <strong>air</strong>.</span>
-        <span class="chunk sent-end">The bal<strong>loon</strong>ists were <strong>gone</strong>.</span>
-        <span class="chunk"><strong>Then</strong> he <strong>walked</strong> <u><strong>drear</strong>ily</u> to the <strong>door</strong>way,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>where</strong> <strong>Char</strong>lotte’s <strong>web</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>used</strong> to</u> <strong>be</strong>.</span>
-        <span class="ks" data-ks="ks-11"><span class="chunk">He was <strong>stand</strong>ing <strong>there</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>think</strong>ing of her,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">when he <strong>heard</strong> a <strong>small</strong> <strong>voice</strong>.</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Khi chú tỉnh dậy">When he <strong>woke</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trời đã về chiều muộn.">it was <strong>late</strong> after<strong>noon</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chú nhìn lên túi trứng.">He <strong>looked</strong> at the <u><strong>egg</strong> <strong>sac</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Túi đã trống rỗng.">It was <strong>emp</strong>ty.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chú nhìn lên khoảng không.">He <strong>looked</strong> into the <strong>air</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Những tay bay khinh khí cầu đã đi hết rồi.">The bal<strong>loon</strong>ists were <strong>gone</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Rồi chú lê bước buồn bã ra chỗ khung cửa,"><strong>Then</strong> he <strong>walked</strong> <u><strong>drear</strong>ily</u> to the <strong>door</strong>way,</span><span class="sep">·</span> <span class="chunk" data-vi="nơi mạng nhện của Charlotte"><strong>where</strong> <strong>Char</strong>lotte’s <strong>web</strong></span><span class="sep">·</span> <span class="chunk" data-vi="từng giăng mắc."><u><strong>used</strong> to</u> <strong>be</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-11"><span class="chunk" data-vi="Chú đang đứng đó,">He was <strong>stand</strong>ing <strong>there</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="nghĩ về cô ấy,"><strong>think</strong>ing of her,</span><span class="sep">·</span> <span class="chunk" data-vi="thì bỗng nghe thấy một giọng nói nhỏ nhẹ.">when he <strong>heard</strong> a <strong>small</strong> <strong>voice</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk sent-end">“<u>Salu<strong>ta</strong>tions</u>!” it <strong>said</strong>.</span>
-        <span class="chunk">“I’m <strong>up</strong> <strong>here</strong>.”</span>
+        <span class="chunk" data-vi="“Kính chào!” giọng nói ấy cất lên.">“<u>Salu<strong>ta</strong>tions</u>!” it <strong>said</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="“Cháu ở trên này cơ.”">“I’m <strong>up</strong> <strong>here</strong>.”</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">“<strong>So</strong> am I,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>said</strong> a<strong>noth</strong>er <strong>ti</strong>ny <strong>voice</strong>.</span>
+        <span class="chunk" data-vi="“Cháu cũng thế,”">“<strong>So</strong> am I,”</span><span class="sep">·</span> <span class="chunk" data-vi="một giọng nhỏ xíu khác lên tiếng."><strong>said</strong> a<strong>noth</strong>er <strong>ti</strong>ny <strong>voice</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-12"><span class="chunk">“<u><strong>So</strong> am I</u>,”</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>said</strong> a <strong>third</strong> <strong>voice</strong>.</span><button type="button" class="ks-btn" data-ks="ks-12" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk sent-end">“<strong>Three</strong> of us are <u><strong>stay</strong>ing</u>.</span>
-        <span class="chunk">We <strong>like</strong> this <strong>place</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and we <strong>like</strong> you.”</span>
+        <span class="ks sent-end" data-ks="ks-12"><span class="chunk" data-vi="“Cháu cũng thế,”">“<u><strong>So</strong> am I</u>,”</span><span class="sep">·</span> <span class="chunk" data-vi="giọng nói thứ ba cất lên."><strong>said</strong> a <strong>third</strong> <strong>voice</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-12" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="“Ba đứa chúng cháu ở lại đây.">“<strong>Three</strong> of us are <u><strong>stay</strong>ing</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chúng cháu thích nơi này,">We <strong>like</strong> this <strong>place</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="và chúng cháu quý bác.”">and we <strong>like</strong> you.”</span><span class="sep">·</span>
       </p>
     </article>
 
@@ -835,6 +923,12 @@
       </section>
     </div>
   </aside>
+
+  <!-- Copy Chunk Toast -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+    <div class="copy-toast-title">✓ Đã copy chunk</div>
+    <pre id="copy-toast-preview" class="copy-toast-preview"></pre>
+  </div>
 
   <script>
     const KEYWORDS = {
@@ -1727,6 +1821,106 @@
 
     window.addEventListener("resize", () => {
       if (activeTarget && !popover.hidden) positionPopover(activeTarget);
+    });
+
+    /* ==================== Chunk Separator Copy ==================== */
+    const copyToast = document.getElementById("copy-toast");
+    const copyToastPreview = document.getElementById("copy-toast-preview");
+    let copyToastTimer = null;
+    let copyToastHideTimer = null;
+    const sepResetTimers = new WeakMap();
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopyToast(previewText) {
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      if (copyToastHideTimer) clearTimeout(copyToastHideTimer);
+
+      copyToastPreview.textContent = previewText;
+      copyToast.hidden = false;
+      requestAnimationFrame(() => copyToast.classList.add("is-visible"));
+
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        copyToastHideTimer = setTimeout(() => {
+          copyToast.hidden = true;
+        }, 200);
+      }, 2200);
+    }
+
+    document.querySelectorAll(".story .sep").forEach((sepEl) => {
+      const chunkEl = sepEl.previousElementSibling;
+      if (!chunkEl || !chunkEl.classList.contains("chunk")) return;
+
+      sepEl.setAttribute("role", "button");
+      sepEl.setAttribute("tabindex", "0");
+      sepEl.setAttribute("title", "Copy cụm trước đó kèm nghĩa tiếng Việt");
+      sepEl.setAttribute("aria-label", `Copy cụm: ${normalizeKw(chunkEl.textContent)}`);
+
+      const setHover = (active) => chunkEl.classList.toggle("is-copy-hover", active);
+      sepEl.addEventListener("mouseenter", () => setHover(true));
+      sepEl.addEventListener("mouseleave", () => setHover(false));
+      sepEl.addEventListener("focus", () => setHover(true));
+      sepEl.addEventListener("blur", () => setHover(false));
+
+      const handleCopy = async (e) => {
+        e.stopPropagation();
+        closePopover();
+
+        const enText = normalizeKw(chunkEl.textContent);
+        const viText = normalizeKw(chunkEl.dataset.vi || "");
+        const payload = `<slow>\n${enText}\n<slow>\n${viText}`;
+
+        const copied = await copyTextToClipboard(payload);
+        if (!copied) return;
+
+        const existingTimer = sepResetTimers.get(sepEl);
+        if (existingTimer) clearTimeout(existingTimer);
+
+        sepEl.textContent = "✓";
+        sepEl.classList.add("is-copied");
+        chunkEl.classList.add("is-copied");
+
+        sepResetTimers.set(sepEl, setTimeout(() => {
+          sepEl.textContent = "·";
+          sepEl.classList.remove("is-copied");
+          chunkEl.classList.remove("is-copied");
+          sepResetTimers.delete(sepEl);
+        }, 1100));
+
+        showCopyToast(payload);
+      };
+
+      sepEl.addEventListener("click", handleCopy);
+      sepEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleCopy(e);
+        }
+      });
     });
   </script>
 </body>

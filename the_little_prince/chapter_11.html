@@ -69,18 +69,65 @@
 
     .chunk {
       display: inline;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.16s ease;
+    }
+
+    .chunk.is-copy-hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.18);
     }
 
     .sep {
-      display: inline;
-      color: #cbd5e1;
-      margin: 0 0.36em 0 0.48em;
-      font-weight: 600;
+      display: inline-block;
+      min-width: 1.15em;
+      text-align: center;
+      color: #94a3b8;
+      margin: 0 0.08em 0 0.12em;
+      padding: 0 0.1em;
+      line-height: 1.35;
+      border-radius: 5px;
+      font-weight: 700;
       user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sep:hover,
+    .sep:focus-visible {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .sep:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .sep:active {
+      transform: scale(0.92);
+    }
+
+    .sep.is-copied {
+      background-color: #dcfce7;
+      color: #15803d;
     }
 
     .sent-end {
       margin-right: 0.75em;
+    }
+
+    .sep.sent-end {
+      margin-right: 0.65em;
+    }
+
+    .sep + .ks-btn {
+      margin-left: 0.18em;
     }
 
     .story strong {
@@ -543,6 +590,47 @@
       font-weight: 600;
     }
 
+    /* Copy Chunk Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 1200;
+      max-width: min(460px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast-title {
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .copy-toast-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1.25rem 0.85rem 3rem;
@@ -588,86 +676,86 @@
   <main>
     <header>
       <h1>The Little Prince — Chapter 11</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
     </header>
 
     <article class="story">
       <p>
-        <span class="ks" data-ks="ks-1"><span class="chunk">The <strong>sec</strong>ond <u><strong>plan</strong>et</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">was <u>in<strong>hab</strong>ited</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">by a <strong>ver</strong>y <u><strong>vain</strong></u> <strong>man</strong>.</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-1"><span class="chunk" data-vi="Hành tinh thứ hai">The <strong>sec</strong>ond <u><strong>plan</strong>et</u></span><span class="sep">·</span> <span class="chunk" data-vi="là nơi sinh sống">was <u>in<strong>hab</strong>ited</u></span><span class="sep">·</span> <span class="chunk" data-vi="của một gã hết sức hợm hĩnh.">by a <strong>ver</strong>y <u><strong>vain</strong></u> <strong>man</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk sent-end">"<strong>Ah</strong>!</span>
-        <span class="chunk">A <u><strong>vis</strong>it</u> from an <u>ad<strong>mir</strong>er</u>!"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">he <u>ex<strong>claimed</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">when he <u><strong>caught</strong> <strong>sight</strong> of</u> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>still</strong> at some <u><strong>dis</strong>tance</u>.</span>
-        <span class="ks" data-ks="ks-2"><span class="chunk">To <u><strong>vain</strong></u> <strong>men</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>oth</strong>er <strong>peo</strong>ple are <u>ad<strong>mir</strong>ers</u>.</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="&quot;À!">"<strong>Ah</strong>!</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Có một người ngưỡng mộ đến thăm kìa!&quot;">A <u><strong>vis</strong>it</u> from an <u>ad<strong>mir</strong>er</u>!"</span><span class="sep">·</span> <span class="chunk" data-vi="gã kêu lên">he <u>ex<strong>claimed</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="khi vừa trông thấy hoàng tử bé,">when he <u><strong>caught</strong> <strong>sight</strong> of</u> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="lúc cậu vẫn còn ở đằng xa."><strong>still</strong> at some <u><strong>dis</strong>tance</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-2"><span class="chunk" data-vi="Đối với những kẻ hợm hĩnh,">To <u><strong>vain</strong></u> <strong>men</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="tất cả những người khác đều là người ngưỡng mộ mình."><strong>oth</strong>er <strong>peo</strong>ple are <u>ad<strong>mir</strong>ers</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">"Hel<strong>lo</strong>,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>.</span>
-        <span class="chunk">"That&#x27;s a <u><strong>fun</strong>ny</u> <strong>hat</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">you&#x27;re <u><strong>wear</strong>ing</u>."</span>
+        <span class="chunk" data-vi="&quot;Chào ông,&quot;">"Hel<strong>lo</strong>,"</span><span class="sep">·</span> <span class="chunk" data-vi="hoàng tử bé nói."><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="&quot;Chiếc mũ ngộ thật đấy,">"That&#x27;s a <u><strong>fun</strong>ny</u> <strong>hat</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chiếc mũ ông đang đội ấy.&quot;">you&#x27;re <u><strong>wear</strong>ing</u>."</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-3"><span class="chunk">"It&#x27;s for <strong>an</strong>swering <u>accla<strong>ma</strong>tions</u>,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>ver</strong>y <strong>vain</strong> <strong>man</strong> <u>re<strong>plied</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">"<u>Un<strong>for</strong>tunately</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>no</strong> one <strong>ev</strong>er <strong>comes</strong> this <strong>way</strong>."</span>
+        <span class="ks sent-end" data-ks="ks-3"><span class="chunk" data-vi="&quot;Cái mũ này dùng để đáp lại những tiếng tung hô đấy,&quot;">"It&#x27;s for <strong>an</strong>swering <u>accla<strong>ma</strong>tions</u>,"</span><span class="sep">·</span> <span class="chunk" data-vi="gã cực kỳ hợm hĩnh đáp.">the <strong>ver</strong>y <strong>vain</strong> <strong>man</strong> <u>re<strong>plied</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="&quot;Tiếc thay,">"<u>Un<strong>for</strong>tunately</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="chẳng bao giờ có ai đi qua lối này cả.&quot;"><strong>no</strong> one <strong>ev</strong>er <strong>comes</strong> this <strong>way</strong>."</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks" data-ks="ks-4"><span class="chunk">"Is that <strong>so</strong>?"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">who did <strong>not</strong> <u>under<strong>stand</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>what</strong> the <strong>vain</strong> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">was <strong>talk</strong>ing about.</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-4"><span class="chunk" data-vi="&quot;Thật vậy sao?&quot;">"Is that <strong>so</strong>?"</span><span class="sep">·</span> <span class="chunk" data-vi="hoàng tử bé nói,"><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="cậu chẳng hiểu">who did <strong>not</strong> <u>under<strong>stand</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="gã hợm hĩnh"><strong>what</strong> the <strong>vain</strong> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="đang nói về chuyện gì.">was <strong>talk</strong>ing about.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">"<u><strong>Clap</strong></u> your <strong>hands</strong>,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>di<strong>rect</strong>ed</u> the <strong>man</strong>.</span>
+        <span class="chunk" data-vi="&quot;Hãy vỗ tay đi,&quot;">"<u><strong>Clap</strong></u> your <strong>hands</strong>,"</span><span class="sep">·</span> <span class="chunk" data-vi="gã bảo."><u>di<strong>rect</strong>ed</u> the <strong>man</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks" data-ks="ks-5"><span class="chunk">The <strong>lit</strong>tle <strong>prince</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>clapped</strong> his <strong>hands</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and the <strong>vain</strong> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>tipped</strong> his <strong>hat</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">in <u><strong>mod</strong>est</u> <u>ac<strong>knowl</strong>edgment</u>.</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-5"><span class="chunk" data-vi="Hoàng tử bé">The <strong>lit</strong>tle <strong>prince</strong></span><span class="sep">·</span> <span class="chunk" data-vi="vỗ tay,"><strong>clapped</strong> his <strong>hands</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="và gã hợm hĩnh">and the <strong>vain</strong> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="khẽ nghiêng mũ chào"><u><strong>tipped</strong> his <strong>hat</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="đáp lễ đầy vẻ khiêm nhường.">in <u><strong>mod</strong>est</u> <u>ac<strong>knowl</strong>edgment</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-6"><span class="chunk">"This is <strong>more</strong> <u>enter<strong>tain</strong>ing</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">than the <strong>vis</strong>it to the <strong>king</strong>,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>lit</strong>tle <strong>prince</strong> <strong>said</strong> to him<strong>self</strong>.</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk sent-end">And he <u>con<strong>tin</strong>ued</u> <strong>clap</strong>ping.</span>
-        <span class="chunk">The <strong>ver</strong>y <strong>vain</strong> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">con<strong>tin</strong>ued <strong>tip</strong>ping his <strong>hat</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">in <u>ac<strong>knowl</strong>edgment</u>.</span>
+        <span class="ks sent-end" data-ks="ks-6"><span class="chunk" data-vi="&quot;Trò này thú vị hơn">"This is <strong>more</strong> <u>enter<strong>tain</strong>ing</u></span><span class="sep">·</span> <span class="chunk" data-vi="chuyến thăm nhà vua nhiều,&quot;">than the <strong>vis</strong>it to the <strong>king</strong>,"</span><span class="sep">·</span> <span class="chunk" data-vi="hoàng tử bé tự nhủ.">the <strong>lit</strong>tle <strong>prince</strong> <strong>said</strong> to him<strong>self</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Và cậu tiếp tục vỗ tay.">And he <u>con<strong>tin</strong>ued</u> <strong>clap</strong>ping.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Gã hết sức hợm hĩnh">The <strong>ver</strong>y <strong>vain</strong> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lại tiếp tục nghiêng mũ">con<strong>tin</strong>ued <strong>tip</strong>ping his <strong>hat</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chào đáp lễ.">in <u>ac<strong>knowl</strong>edgment</u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">After <strong>five</strong> <strong>min</strong>utes</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of this <u><strong>ex</strong>ercise</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>lit</strong>tle <strong>prince</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end"><u><strong>tired</strong> of</u> the <strong>game&#x27;s</strong> <u>mo<strong>not</strong>ony</u>.</span>
-        <span class="ks" data-ks="ks-7"><span class="chunk">"And <strong>what</strong> would <strong>make</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <strong>hat</strong> <u><strong>fall</strong> <strong>off</strong></u>?"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">he <strong>asked</strong>.</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Sau năm phút">After <strong>five</strong> <strong>min</strong>utes</span><span class="sep">·</span> <span class="chunk" data-vi="làm cái động tác ấy,">of this <u><strong>ex</strong>ercise</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="hoàng tử bé">the <strong>lit</strong>tle <strong>prince</strong></span><span class="sep">·</span> <span class="chunk" data-vi="đâm chán sự đơn điệu của trò chơi."><u><strong>tired</strong> of</u> the <strong>game&#x27;s</strong> <u>mo<strong>not</strong>ony</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-7"><span class="chunk" data-vi="&quot;Thế làm sao thì">"And <strong>what</strong> would <strong>make</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chiếc mũ mới rơi xuống được ạ?&quot;">the <strong>hat</strong> <u><strong>fall</strong> <strong>off</strong></u>?"</span><span class="sep">·</span> <span class="chunk" data-vi="cậu hỏi.">he <strong>asked</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">But the <strong>vain</strong> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk sent-end">did <strong>not</strong> <strong>hear</strong> him.</span>
-        <span class="ks" data-ks="ks-8"><span class="chunk"><u><strong>Vain</strong></u> <strong>men</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>nev</strong>er <strong>hear</strong> <strong>an</strong>ything but <u><strong>praise</strong></u>.</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Nhưng gã hợm hĩnh">But the <strong>vain</strong> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="không nghe thấy cậu nói.">did <strong>not</strong> <strong>hear</strong> him.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-8"><span class="chunk" data-vi="Những kẻ hợm hĩnh"><u><strong>Vain</strong></u> <strong>men</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chẳng bao giờ nghe lọt tai bất cứ điều gì ngoài lời khen ngợi."><strong>nev</strong>er <strong>hear</strong> <strong>an</strong>ything but <u><strong>praise</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">"Do you <strong>real</strong>ly <u>ad<strong>mire</strong></u> me</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u>a <strong>great</strong> <strong>deal</strong></u>?"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">he <strong>asked</strong> the <strong>lit</strong>tle <strong>prince</strong>.</span>
+        <span class="chunk" data-vi="&quot;Cậu có thực sự ngưỡng mộ ta">"Do you <strong>real</strong>ly <u>ad<strong>mire</strong></u> me</span><span class="sep">·</span> <span class="chunk" data-vi="rất nhiều không?&quot;"><u>a <strong>great</strong> <strong>deal</strong></u>?"</span><span class="sep">·</span> <span class="chunk" data-vi="gã hỏi hoàng tử bé.">he <strong>asked</strong> the <strong>lit</strong>tle <strong>prince</strong>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk">"<strong>What</strong> does that <u><strong>mean</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">-<u>ad<strong>mire</strong></u>?"</span>
+        <span class="chunk" data-vi="&quot;Thế nghĩa là sao ạ">"<strong>What</strong> does that <u><strong>mean</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="— ngưỡng mộ ấy ạ?&quot;">-<u>ad<strong>mire</strong></u>?"</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks" data-ks="ks-9"><span class="chunk">"To <u>ad<strong>mire</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>means</strong> to <u>ac<strong>knowl</strong>edge</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that I am the <u><strong>hand</strong>somest</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <u>best- <strong>dressed</strong></u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">the <u><strong>rich</strong>est</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">and the <strong>most</strong> <u>in<strong>tel</strong>ligent</u> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">on the <strong>plan</strong>et."</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-9"><span class="chunk" data-vi="&quot;Ngưỡng mộ">"To <u>ad<strong>mire</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="có nghĩa là công nhận"><strong>means</strong> to <u>ac<strong>knowl</strong>edge</u></span><span class="sep">·</span> <span class="chunk" data-vi="rằng ta là người đẹp trai nhất,">that I am the <u><strong>hand</strong>somest</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="ăn mặc bảnh bao nhất,">the <u>best- <strong>dressed</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="giàu có nhất,">the <u><strong>rich</strong>est</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="và thông minh nhất">and the <strong>most</strong> <u>in<strong>tel</strong>ligent</u> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trên hành tinh này.&quot;">on the <strong>plan</strong>et."</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
 
       <p>
-        <span class="chunk">"But you&#x27;re the <u><strong>on</strong>ly</u> <strong>man</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">on your <strong>plan</strong>et!"</span>
+        <span class="chunk" data-vi="&quot;Nhưng ông là người đàn ông duy nhất">"But you&#x27;re the <u><strong>on</strong>ly</u> <strong>man</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trên hành tinh của ông mà!&quot;">on your <strong>plan</strong>et!"</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="chunk sent-end">"<strong>Do</strong> me this <u><strong>fa</strong>vor</u>.</span>
-        <span class="chunk"><u>Ad<strong>mire</strong></u> me <u><strong>all</strong> the <strong>same</strong></u>."</span>
+        <span class="chunk" data-vi="&quot;Hãy làm ơn giúp ta việc này đi.">"<strong>Do</strong> me this <u><strong>fa</strong>vor</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Hãy cứ ngưỡng mộ ta đi.&quot;"><u>Ad<strong>mire</strong></u> me <u><strong>all</strong> the <strong>same</strong></u>."</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks sent-end" data-ks="ks-10"><span class="chunk">"I ad<strong>mire</strong> you,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">with a <strong>lit</strong>tle <u><strong>shrug</strong></u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">of his <u><strong>shoul</strong>ders</u>,</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">"but <strong>what</strong> is there</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">about my <u>admi<strong>ra</strong>tion</u></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">that <u><strong>in</strong>terests</u> you <strong>so</strong> <strong>much</strong>?"</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
-        <span class="chunk">And the <strong>lit</strong>tle <strong>prince</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk"><u><strong>went</strong> on his <strong>way</strong></u>.</span>
+        <span class="ks sent-end" data-ks="ks-10"><span class="chunk" data-vi="&quot;Cháu ngưỡng mộ ông,&quot;">"I ad<strong>mire</strong> you,"</span><span class="sep">·</span> <span class="chunk" data-vi="hoàng tử bé nói,"><strong>said</strong> the <strong>lit</strong>tle <strong>prince</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="với một cái nhún">with a <strong>lit</strong>tle <u><strong>shrug</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="vai khe khẽ,">of his <u><strong>shoul</strong>ders</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="&quot;nhưng có điều gì">"but <strong>what</strong> is there</span><span class="sep">·</span> <span class="chunk" data-vi="ở sự ngưỡng mộ của cháu">about my <u>admi<strong>ra</strong>tion</u></span><span class="sep">·</span> <span class="chunk" data-vi="lại khiến ông thích thú đến thế?&quot;">that <u><strong>in</strong>terests</u> you <strong>so</strong> <strong>much</strong>?"</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Và hoàng tử bé">And the <strong>lit</strong>tle <strong>prince</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lại tiếp tục lên đường."><u><strong>went</strong> on his <strong>way</strong></u>.</span><span class="sep">·</span>
       </p>
 
       <p>
-        <span class="ks" data-ks="ks-11"><span class="chunk">"<u><strong>Grown</strong>-ups</u> are <u><strong>cer</strong>tainly</u> <strong>ver</strong>y <u><strong>strange</strong></u>,"</span><span class="sep" aria-hidden="true">·</span> <span class="chunk">he <strong>said</strong> to him<strong>self</strong></span><span class="sep" aria-hidden="true">·</span> <span class="chunk">as he con<strong>tin</strong>ued on his <u><strong>jour</strong>ney</u>.</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks" data-ks="ks-11"><span class="chunk" data-vi="&quot;Người lớn quả thật là kỳ lạ hết sức,&quot;">"<u><strong>Grown</strong>-ups</u> are <u><strong>cer</strong>tainly</u> <strong>ver</strong>y <u><strong>strange</strong></u>,"</span><span class="sep">·</span> <span class="chunk" data-vi="cậu tự nhủ">he <strong>said</strong> to him<strong>self</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trong lúc tiếp tục cuộc hành trình.">as he con<strong>tin</strong>ued on his <u><strong>jour</strong>ney</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-11" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
       </p>
     </article>
   </main>
@@ -735,6 +823,12 @@
       </section>
     </div>
   </aside>
+
+  <!-- Copy Chunk Toast -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+    <div class="copy-toast-title">✓ Đã copy chunk</div>
+    <pre id="copy-toast-preview" class="copy-toast-preview"></pre>
+  </div>
 
   <script>
     const KEYWORDS = {
@@ -1466,6 +1560,106 @@
 
     window.addEventListener("resize", () => {
       if (activeTarget && !popover.hidden) positionPopover(activeTarget);
+    });
+
+    /* ==================== Chunk Separator Copy ==================== */
+    const copyToast = document.getElementById("copy-toast");
+    const copyToastPreview = document.getElementById("copy-toast-preview");
+    let copyToastTimer = null;
+    let copyToastHideTimer = null;
+    const sepResetTimers = new WeakMap();
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopyToast(previewText) {
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      if (copyToastHideTimer) clearTimeout(copyToastHideTimer);
+
+      copyToastPreview.textContent = previewText;
+      copyToast.hidden = false;
+      requestAnimationFrame(() => copyToast.classList.add("is-visible"));
+
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        copyToastHideTimer = setTimeout(() => {
+          copyToast.hidden = true;
+        }, 200);
+      }, 2200);
+    }
+
+    document.querySelectorAll(".story .sep").forEach((sepEl) => {
+      const chunkEl = sepEl.previousElementSibling;
+      if (!chunkEl || !chunkEl.classList.contains("chunk")) return;
+
+      sepEl.setAttribute("role", "button");
+      sepEl.setAttribute("tabindex", "0");
+      sepEl.setAttribute("title", "Copy cụm trước đó kèm nghĩa tiếng Việt");
+      sepEl.setAttribute("aria-label", `Copy cụm: ${normalizeKw(chunkEl.textContent)}`);
+
+      const setHover = (active) => chunkEl.classList.toggle("is-copy-hover", active);
+      sepEl.addEventListener("mouseenter", () => setHover(true));
+      sepEl.addEventListener("mouseleave", () => setHover(false));
+      sepEl.addEventListener("focus", () => setHover(true));
+      sepEl.addEventListener("blur", () => setHover(false));
+
+      const handleCopy = async (e) => {
+        e.stopPropagation();
+        closePopover();
+
+        const enText = normalizeKw(chunkEl.textContent);
+        const viText = normalizeKw(chunkEl.dataset.vi || "");
+        const payload = `<slow>\n${enText}\n<slow>\n${viText}`;
+
+        const copied = await copyTextToClipboard(payload);
+        if (!copied) return;
+
+        const existingTimer = sepResetTimers.get(sepEl);
+        if (existingTimer) clearTimeout(existingTimer);
+
+        sepEl.textContent = "✓";
+        sepEl.classList.add("is-copied");
+        chunkEl.classList.add("is-copied");
+
+        sepResetTimers.set(sepEl, setTimeout(() => {
+          sepEl.textContent = "·";
+          sepEl.classList.remove("is-copied");
+          chunkEl.classList.remove("is-copied");
+          sepResetTimers.delete(sepEl);
+        }, 1100));
+
+        showCopyToast(payload);
+      };
+
+      sepEl.addEventListener("click", handleCopy);
+      sepEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleCopy(e);
+        }
+      });
     });
   </script>
 </body>

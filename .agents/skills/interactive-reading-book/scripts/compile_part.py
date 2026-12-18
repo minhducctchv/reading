@@ -183,7 +183,7 @@ def load_reference_sections(template_path):
             nav_css + "\n    @media (max-width: 640px) {",
         )
 
-    overlays_block = re.search(r"(<!-- Keyword Popover -->.*?aside>)", ref, re.S).group(1)
+    overlays_block = re.search(r"(<!-- Keyword Popover -->.*?)(?=\s*<script>)", ref, re.S).group(1).rstrip()
     js_tail = ref.split("/* ==================== Keyword Popover ==================== */")[1]
     return style_block, overlays_block, js_tail
 
@@ -250,6 +250,17 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
             if not isinstance(chunks, list) or len(chunks) == 0:
                 raise ValueError(f"Paragraph {pi}, sentence {si}: 'chunks' must be a non-empty list")
 
+            chunk_vi = sent_obj.get("chunk_vi")
+            if chunk_vi is not None:
+                if (
+                    not isinstance(chunk_vi, list)
+                    or len(chunk_vi) != len(chunks)
+                    or not all(isinstance(v, str) and v.strip() for v in chunk_vi)
+                ):
+                    raise ValueError(
+                        f"Paragraph {pi}, sentence {si}: 'chunk_vi' must be a list of {len(chunks)} non-empty strings"
+                    )
+
             chunk_html_list = []
             chunk_plain_list = []
             for ci, ch_str in enumerate(chunks):
@@ -258,10 +269,13 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
                 all_u_occurrences.extend((pi, u_phrase) for u_phrase in u_list)
                 chunk_plain_list.append(ch_plain)
 
-                chunk_cls = "chunk sent-end" if (not ks_id and not is_last_sent and is_last_chunk) else "chunk"
-                chunk_html_list.append(f'<span class="{chunk_cls}">{ch_html}</span>')
+                vi_attr = f' data-vi="{html.escape(chunk_vi[ci].strip(), quote=True)}"' if chunk_vi else ""
+                sep_cls = "sep sent-end" if (not ks_id and not is_last_sent and is_last_chunk) else "sep"
+                chunk_html_list.append(
+                    f'<span class="chunk"{vi_attr}>{ch_html}</span><span class="{sep_cls}">·</span>'
+                )
 
-            joined_chunks_html = '<span class="sep" aria-hidden="true">·</span> '.join(chunk_html_list)
+            joined_chunks_html = " ".join(chunk_html_list)
             sent_plain = " ".join(chunk_plain_list)
             reconstructed_sents.append(sent_plain)
 
@@ -386,7 +400,7 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
   <main>
     <header>
       <h1>{html.escape(part_meta["h1_title"])}</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa &amp; giải thích câu trọng tâm</p>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
     </header>
 
     <article class="story">

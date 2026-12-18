@@ -17,6 +17,13 @@ When annotating a book part (`<part_id>`), write a UTF-8 JSON file at `annotatio
           "**said** **Fern** to her **moth**er",
           "as they were {**set**ting the **ta**ble}",
           "for **break**fast."
+        ],
+        "chunk_vi": [
+          "“Ba đang đi đâu vậy",
+          "với chiếc rìu đó?”",
+          "Fern hỏi mẹ",
+          "khi hai mẹ con đang dọn bàn",
+          "ăn sáng."
         ]
       },
       {
@@ -24,6 +31,10 @@ When annotating a book part (`<part_id>`), write a UTF-8 JSON file at `annotatio
         "chunks": [
           "“**Out** to the {**hog**house},”",
           "{re**plied**} **Mrs.** **Ar**able."
+        ],
+        "chunk_vi": [
+          "“Ra ngoài chuồng lợn,”",
+          "bà Arable đáp."
         ]
       }
     ]
@@ -49,7 +60,7 @@ When annotating a book part (`<part_id>`), write a UTF-8 JSON file at `annotatio
 
 ### Field Requirements
 1. **`"vi_title"`** *(string)*: Concise, vivid Vietnamese topic summary for this specific part in `index.html` (6–16 words).
-2. **`"paragraphs"`** *(array)*: Must have the **EXACT same length and order** as `"paragraphs"` in `inputs/<part_id>.json`. Each element `paragraphs[i]` is a list of sentence objects `{"ks": "ks-N" | null, "chunks": [...]}` reconstructing `inputs.paragraphs[i].text`.
+2. **`"paragraphs"`** *(array)*: Must have the **EXACT same length and order** as `"paragraphs"` in `inputs/<part_id>.json`. Each element `paragraphs[i]` is a list of sentence objects `{"ks": "ks-N" | null, "chunks": [...], "chunk_vi": [...]}` reconstructing `inputs.paragraphs[i].text`. `"chunk_vi"` is a parallel list of natural Vietnamese translations matching each chunk in `"chunks"` (rendered as `data-vi` so clicking the trailing `·` copies `<slow>\n{{chunk}}\n<slow>\n{{chunk_vi}}`).
 3. **`"keywords"`** *(object)*: Maps **every** underlined `{...}` word or phrase (lowercased, single-spaced, stripped of outer punctuation) to `[pos_vi, meaning_vi, ipa, vi_phonetic]`:
    - `pos_vi`: Vietnamese part-of-speech / phrase label in context (`"danh từ"`, `"danh từ (số nhiều)"`, `"động từ"`, `"động từ (V-ing)"`, `"tính từ"`, `"trạng từ"`, `"cụm động từ"`, `"cụm danh từ"`, `"cụm trạng từ"`, `"cụm giới từ"`, `"thành ngữ"`, `"thán từ"`).
    - `meaning_vi`: Natural, contextually accurate Vietnamese meaning in the story.
