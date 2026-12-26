@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web &amp; Server Technologies: The Complete Principles Guide — Chapter 1: How the Web and Servers Work: The Foundational Architecture (Part 2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #334155;
+      --muted: #64748b;
+      --heading: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.75rem;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Story & beginner-friendly chunk layout */
+    .story p {
+      margin: 0 0 1.65rem;
+      font-size: 1.135rem;
+      line-height: 2.3;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chunk {
+      display: inline;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.16s ease;
+    }
+
+    .chunk.is-copy-hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.18);
+    }
+
+    .sep {
+      display: inline-block;
+      min-width: 1.15em;
+      text-align: center;
+      color: #94a3b8;
+      margin: 0 0.08em 0 0.12em;
+      padding: 0 0.1em;
+      line-height: 1.35;
+      border-radius: 5px;
+      font-weight: 700;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sep:hover,
+    .sep:focus-visible {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .sep:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .sep:active {
+      transform: scale(0.92);
+    }
+
+    .sep.is-copied {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .sent-end {
+      margin-right: 0.75em;
+    }
+
+    .sep.sent-end {
+      margin-right: 0.65em;
+    }
+
+    .sep + .ks-btn {
+      margin-left: 0.18em;
+    }
+
+    .story strong {
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    /* Keyword underlines */
+    u {
+      text-decoration: underline;
+      text-decoration-color: rgba(71, 85, 105, 0.55);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .story u {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      margin: 0 -2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .story u:hover,
+    .story u:focus-visible,
+    .story u.is-active {
+      background-color: rgba(15, 23, 42, 0.08);
+      text-decoration-color: var(--heading);
+      outline: none;
+    }
+
+    .story u.is-highlighted {
+      background-color: #fef08a;
+      text-decoration-color: #854d0e;
+    }
+
+    .story u.is-highlighted:hover,
+    .story u.is-highlighted:focus-visible,
+    .story u.is-highlighted.is-active {
+      background-color: #fde047;
+    }
+
+    .story u:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    /* Key Sentences & end-of-sentence trigger icon */
+    .ks {
+      border-radius: 6px;
+      padding: 2px 0;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ks.is-hover,
+    .ks.is-open {
+      background-color: rgba(29, 78, 216, 0.065);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.065);
+    }
+
+    .ks-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      margin-left: 0.34em;
+      padding: 0;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      cursor: pointer;
+      vertical-align: -0.18em;
+      user-select: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ks-btn:hover,
+    .ks-btn:focus-visible,
+    .ks.is-open .ks-btn {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+      outline: none;
+    }
+
+    .ks-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Keyword Popover */
+    .popover {
+      position: absolute;
+      z-index: 1000;
+      width: min(360px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem 1rem 0.9rem;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.12);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .popover.is-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .popover-arrow {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #0f172a;
+      transform: rotate(45deg);
+    }
+
+    .popover[data-placement="bottom"] .popover-arrow {
+      top: -5px;
+    }
+
+    .popover[data-placement="top"] .popover-arrow {
+      bottom: -5px;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.14);
+    }
+
+    .popover-word {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fde68a;
+    }
+
+    .popover-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .popover-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .popover-btn:hover {
+      background-color: rgba(248, 250, 252, 0.12);
+      color: #ffffff;
+    }
+
+    .popover-highlight.is-active {
+      background-color: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+    }
+
+    .popover-highlight.is-active:hover {
+      background-color: rgba(250, 204, 21, 0.34);
+      color: #fef08a;
+    }
+
+    .popover-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .popover-pos {
+      color: #93c5fd;
+    }
+
+    .popover-meaning {
+      color: #f8fafc;
+    }
+
+    .popover-ipa {
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+    }
+
+    .popover-vi {
+      color: #fed7aa;
+      font-weight: 500;
+    }
+
+    /* Key Sentence Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background-color: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1110;
+      width: min(460px, 94vw);
+      height: 100dvh;
+      background-color: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer[hidden],
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .drawer-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .drawer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-nav-btn,
+    .drawer-close {
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: #475569;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .drawer-nav-btn:hover:not(:disabled),
+    .drawer-close:hover {
+      background-color: #f1f5f9;
+      color: var(--heading);
+      border-color: #cbd5e1;
+    }
+
+    .drawer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .drawer-close {
+      margin-left: 0.25rem;
+      font-size: 1.25rem;
+    }
+
+    .drawer-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 3.1rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      flex: 1;
+    }
+
+    .drawer-quote-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .drawer-quote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .drawer-quote-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .drawer-speak-btn {
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-speak-btn:hover {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .drawer-quote {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--heading);
+      font-weight: 500;
+    }
+
+    .drawer-section {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1rem 1.1rem;
+      background-color: #ffffff;
+    }
+
+    .drawer-section-vi {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .drawer-section-grammar {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .drawer-section-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .drawer-vi-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .drawer-grammar-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: #334155;
+    }
+
+    .drawer-grammar-list code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Copy Chunk Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 1200;
+      max-width: min(460px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast-title {
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .copy-toast-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    /* Top-right hover control button & popup */
+    .ctrl-corner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1080;
+      padding: 14px 16px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .ctrl-fab {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.96);
+      color: #334155;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ctrl-corner:hover .ctrl-fab,
+    .ctrl-corner:focus-within .ctrl-fab,
+    .ctrl-corner.is-open .ctrl-fab {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ctrl-fab:hover,
+    .ctrl-fab:focus-visible,
+    .ctrl-corner.is-open .ctrl-fab {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .ctrl-fab:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    .ctrl-popup {
+      position: absolute;
+      top: 60px;
+      right: 16px;
+      width: min(300px, calc(100vw - 32px));
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .ctrl-popup[hidden] {
+      display: none;
+    }
+
+    .ctrl-popup.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ctrl-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ctrl-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 0.75rem 0;
+    }
+
+    .ctrl-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--heading);
+      line-height: 1.3;
+    }
+
+    .ctrl-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .ctrl-seg-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background-color: #e2e8f0;
+    }
+
+    .ctrl-seg-btn {
+      border: none;
+      background-color: transparent;
+      color: #475569;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.4rem;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ctrl-seg-btn:hover:not(.is-active) {
+      color: var(--heading);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ctrl-seg-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="off"] {
+      background-color: #ffffff;
+      color: var(--heading);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="normal"] {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="blind"] {
+      background-color: #6d28d9;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.28);
+    }
+
+    .ctrl-typing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .ctrl-typing-actions[hidden] {
+      display: none;
+    }
+
+    .ctrl-template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ctrl-mini-btn {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      color: #475569;
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ctrl-mini-btn:hover {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .ctrl-textarea {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--heading);
+      background-color: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ctrl-textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .ctrl-vars {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .ctrl-var-chip {
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ctrl-var-chip:hover {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* Typing Mode */
+    .typing-sink {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .story.is-typing-mode .chunk {
+      cursor: text;
+      padding: 2px 4px;
+      border-radius: 6px;
+      background-color: rgba(241, 245, 249, 0.85);
+      box-shadow: inset 0 0 0 1px rgba(203, 213, 225, 0.55);
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .story.is-typing-mode .chunk:hover {
+      background-color: rgba(239, 246, 255, 0.75);
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.8);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-active {
+      background-color: #eff6ff;
+      box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.55);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-done {
+      background-color: rgba(220, 252, 231, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.75);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-has-error:not(.is-typing-active) {
+      background-color: rgba(254, 226, 226, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.75);
+    }
+
+    .story.is-typing-mode .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .story.is-typing-mode .chunk strong {
+      color: inherit;
+    }
+
+    .story.is-typing-mode .chunk u {
+      cursor: text;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .story.is-typing-mode .chunk u:hover,
+    .story.is-typing-mode .chunk u:focus-visible {
+      background-color: transparent;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+      box-shadow: none;
+    }
+
+    .story.is-typing-mode .t-char {
+      color: #94a3b8;
+      border-radius: 2px;
+      transition: color 0.08s ease, background-color 0.08s ease;
+    }
+
+    .story.is-typing-mode .t-static {
+      color: #64748b;
+    }
+
+    .story.is-typing-mode .t-char.is-correct {
+      color: #15803d;
+    }
+
+    .story.is-typing-mode .t-char.is-wrong {
+      color: #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+
+    .story.is-typing-mode .t-char.is-current {
+      background-color: rgba(59, 130, 246, 0.18);
+      color: #334155;
+      box-shadow: inset 2px 0 0 #2563eb;
+      animation: typingCaret 1s steps(2, start) infinite;
+    }
+
+    @keyframes typingCaret {
+      0%, 100% {
+        box-shadow: inset 2px 0 0 #2563eb;
+      }
+      50% {
+        box-shadow: inset 2px 0 0 transparent;
+      }
+    }
+
+    .story.is-typing-blind .t-char:not(.is-correct):not(.is-wrong) {
+      color: transparent;
+      user-select: none;
+      box-shadow: inset 0 -1.5px 0 rgba(148, 163, 184, 0.34);
+    }
+
+    .story.is-typing-blind .t-char.is-current {
+      color: transparent;
+      background-color: rgba(109, 40, 217, 0.14);
+      box-shadow: inset 2px 0 0 #6d28d9, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      animation: typingCaretBlind 1s steps(2, start) infinite;
+    }
+
+    .story.is-typing-blind .chunk.is-typing-active {
+      background-color: #f5f3ff;
+      box-shadow: inset 0 0 0 1.5px rgba(109, 40, 217, 0.45);
+    }
+
+    .story.is-typing-blind .chunk u {
+      text-decoration-color: transparent;
+    }
+
+    @keyframes typingCaretBlind {
+      0%, 100% {
+        box-shadow: inset 2px 0 0 #6d28d9, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      }
+      50% {
+        box-shadow: inset 2px 0 0 transparent, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      }
+    }
+
+    @media (hover: none) {
+      .ctrl-fab {
+        opacity: 0.4;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background-color: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .nav-placeholder {
+      min-width: 1px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.25rem 0.85rem 3rem;
+      }
+
+      main {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .story p {
+        font-size: 1.05rem;
+        line-height: 2.2;
+      }
+
+      .drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: 86dvh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
+      }
+
+      .drawer.is-open {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </symbol>
+  </svg>
+
+  <main>
+    <header>
+      <h1>Web &amp; Server Technologies: The Complete Principles Guide — Chapter 1: How the Web and Servers Work: The Foundational Architecture (Part 2)</h1>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
+    </header>
+
+    <article class="story">
+      <p>
+        <span class="ks sent-end" data-ks="ks-1"><span class="chunk" data-vi="Việc xây dựng các hệ thống web"><strong>Build</strong>ing <strong>web</strong> <strong>sys</strong>tems</span><span class="sep">·</span> <span class="chunk" data-vi="vẫn vận hành mượt mà">that <strong>stay</strong> <u><strong>grace</strong>ful</u></span><span class="sep">·</span> <span class="chunk" data-vi="dưới áp lực không ngừng nghỉ của thực tế">un<strong>der</strong> <u>re<strong>lent</strong>less</u> <strong>real</strong>-<strong>world</strong> <strong>pres</strong>sure</span><span class="sep">·</span> <span class="chunk" data-vi="đòi hỏi phải làm chủ những sự đánh đổi kiến trúc bất biến,">re<strong>quires</strong> <strong>mas</strong>tering <u>en<strong>dur</strong>ing</u> archi<strong>tec</strong>tural <u><strong>trade</strong>-<strong>offs</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="bắt đầu từ mối căng thẳng tinh tế">be<strong>gin</strong>ning with the <u><strong>sub</strong>tle</u> <strong>ten</strong>sion</span><span class="sep">·</span> <span class="chunk" data-vi="giữa độ trễ và thông lượng.">be<strong>tween</strong> <u><strong>la</strong>tency</u> and <u><strong>through</strong>put</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Độ trễ đo lường thời gian chờ đợi"><strong>La</strong>tency <strong>mea</strong>sures the <strong>wait</strong>ing <strong>time</strong></span><span class="sep">·</span> <span class="chunk" data-vi="của một yêu cầu riêng lẻ">for <strong>one</strong> indi<strong>vid</strong>ual re<strong>quest</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để đi ra và quay trở về —">to <strong>trav</strong>el <strong>out</strong> and re<strong>turn</strong> —</span><span class="sep">·</span> <span class="chunk" data-vi="giống hệt tốc độ một tách espresso duy nhất"><strong>much</strong> like <strong>how</strong> <strong>swift</strong>ly a <strong>sin</strong>gle es<strong>pres</strong>so</span><span class="sep">·</span> <span class="chunk" data-vi="được mang đến bàn của vị khách đang mong ngóng."><strong>reach</strong>es an <strong>ea</strong>ger <strong>cus</strong>tomer’s <strong>ta</strong>ble.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Thông lượng đo lường tổng khối lượng công việc"><strong>Through</strong>put <strong>mea</strong>sures <strong>to</strong>tal <strong>vol</strong>ume</span><span class="sep">·</span> <span class="chunk" data-vi="được hoàn thành trong một khoảng thời gian nhất định —">com<strong>plet</strong>ed o<strong>ver</strong> a <strong>giv</strong>en <strong>span</strong> —</span><span class="sep">·</span> <span class="chunk" data-vi="như số lượng tách espresso">like <strong>how</strong> <strong>man</strong>y es<strong>pres</strong>sos</span><span class="sep">·</span> <span class="chunk" data-vi="mà một quán cà phê nhộn nhịp pha chế được">a <u><strong>bus</strong>tling</u> ca<strong>fe</strong> <strong>brews</strong></span><span class="sep">·</span> <span class="chunk" data-vi="xuyên suốt giờ cao điểm buổi sáng.">a<strong>cross</strong> the <u><strong>mor</strong>ning <strong>rush</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Đẩy một chỉ số lên cao"><strong>Push</strong>ing <strong>one</strong> <u><strong>met</strong>ric</u> <strong>up</strong>ward</span><span class="sep">·</span> <span class="chunk" data-vi="thường xuyên gây áp lực lên chỉ số còn lại."><strong>fre</strong>quently <u><strong>strains</strong></u> the <strong>oth</strong>er.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-2"><span class="chunk" data-vi="Gom các tác vụ vào những lô lớn hơn"><strong>Group</strong>ing <strong>tasks</strong> into <strong>lar</strong>ger <u><strong>batch</strong>es</u></span><span class="sep">·</span> <span class="chunk" data-vi="khuếch đại mạnh mẽ thông lượng">dra<strong>mat</strong>ically <u><strong>am</strong>plifies</u> <strong>through</strong>put</span><span class="sep">·</span> <span class="chunk" data-vi="nhờ chia sẻ chung chi phí vận hành cố định,">by <strong>shar</strong>ing <strong>fixed</strong> <u><strong>o</strong>verhead</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="nhưng mỗi vị khách đơn lẻ lại phải chờ lâu hơn">yet <strong>ev</strong>ery <strong>lone</strong> <strong>vis</strong>itor <strong>waits</strong> <strong>lon</strong>ger</span><span class="sep">·</span> <span class="chunk" data-vi="trong lúc lô xử lý chờ lấp đầy.">while the <strong>batch</strong> <strong>fills</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Ngược lại, việc dành riêng công suất nhàn rỗi"><u>Con<strong>verse</strong>ly</u>, <strong>ded</strong>icating <u><strong>i</strong>dle ca<strong>pac</strong>ity</u></span><span class="sep">·</span> <span class="chunk" data-vi="chỉ nhằm cắt giảm thời gian chờ"><strong>sole</strong>ly to <u><strong>slash</strong></u> <strong>wait</strong>ing <strong>times</strong></span><span class="sep">·</span> <span class="chunk" data-vi="cho từng vị khách riêng lẻ">for <strong>sin</strong>gle <strong>vis</strong>itors</span><span class="sep">·</span> <span class="chunk" data-vi="lại lãng phí máy móc quý giá"><strong>wastes</strong> <strong>pre</strong>cious ma<strong>chin</strong>ery</span><span class="sep">·</span> <span class="chunk" data-vi="khi đám đông đổ về.">when <strong>crowds</strong> ar<strong>rive</strong>.</span><span class="sep">·</span>
+      </p>
+
+      <p>
+        <span class="chunk" data-vi="Một ranh giới kiến trúc then chốt thứ hai">A <strong>sec</strong>ond <u><strong>piv</strong>otal</u> archi<strong>tec</strong>tural di<strong>vide</strong></span><span class="sep">·</span> <span class="chunk" data-vi="phân tách các thiết kế máy chủ phi trạng thái"><strong>sep</strong>arates <u><strong>state</strong>less</u> <strong>ser</strong>ver de<strong>signs</strong></span><span class="sep">·</span> <span class="chunk" data-vi="khỏi các thiết kế có trạng thái.">from <u><strong>state</strong>ful</u> <strong>ones</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-3"><span class="chunk" data-vi="Một máy chủ phi trạng thái coi mỗi yêu cầu gửi đến">A <strong>state</strong>less <strong>ser</strong>ver <strong>treats</strong> each <strong>in</strong>coming re<strong>quest</strong></span><span class="sep">·</span> <span class="chunk" data-vi="như một lần tiếp xúc hoàn toàn khép kín,">as a com<strong>plete</strong>ly <u><strong>self</strong>-con<strong>tained</strong></u> en<strong>coun</strong>ter,</span><span class="sep">·</span> <span class="chunk" data-vi="không lưu giữ chút ký ức nào"><u>re<strong>tain</strong>ing</u> <strong>ze</strong>ro <strong>mem</strong>ory</span><span class="sep">·</span> <span class="chunk" data-vi="về các tương tác trước đó">of <strong>past</strong> inter<strong>ac</strong>tions</span><span class="sep">·</span> <span class="chunk" data-vi="bên trong tiến trình đang chạy của chính nó.">in<strong>side</strong> its <strong>own</strong> <strong>run</strong>ning <strong>pro</strong>cess.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="ks sent-end" data-ks="ks-4"><span class="chunk" data-vi="Giống như người soát vé bảo tàng">Like a mu<strong>se</strong>um at<strong>ten</strong>dant</span><span class="sep">·</span> <span class="chunk" data-vi="kiểm tra lại từ đầu tấm vé in của mỗi khách tham quan,">in<strong>spect</strong>ing each <strong>vis</strong>itor’s <strong>prin</strong>ted <strong>pass</strong> <u>a<strong>new</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="bất kỳ phiên bản máy chủ có thể thay thế lẫn nhau nào">any <u>inter<strong>change</strong>able</u> <strong>ser</strong>ver <strong>in</strong>stance</span><span class="sep">·</span> <span class="chunk" data-vi="đều có thể xử lý mọi yêu cầu">can <strong>han</strong>dle any re<strong>quest</strong></span><span class="sep">·</span> <span class="chunk" data-vi="miễn là người truy cập đính kèm">pro<strong>vi</strong>ded the <strong>vis</strong>itor at<strong>tach</strong>es</span><span class="sep">·</span> <span class="chunk" data-vi="mã nhận dạng hoặc thông tin xác thực">i<strong>den</strong>tifying <strong>to</strong>kens or <u>cre<strong>den</strong>tials</u></span><span class="sep">·</span> <span class="chunk" data-vi="vào mỗi thông điệp.">to <strong>ev</strong>ery <strong>mes</strong>sage.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Trái lại, các máy chủ có trạng thái"><strong>State</strong>ful <strong>ser</strong>vers, <u>by <strong>con</strong>trast</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="lưu giữ lịch sử phiên hoạt động"><strong>hold</strong> <strong>ac</strong>tive <strong>ses</strong>sion <strong>his</strong>tory</span><span class="sep">·</span> <span class="chunk" data-vi="ngay bên trong bộ nhớ cục bộ,"><strong>right</strong> in<strong>side</strong> <strong>lo</strong>cal <strong>mem</strong>ory,</span><span class="sep">·</span> <span class="chunk" data-vi="mang lại sự liền mạch nhanh nhạy"><strong>of</strong>fering <u><strong>brisk</strong></u> conti<strong>nu</strong>ity</span><span class="sep">·</span> <span class="chunk" data-vi="cho các thế giới trò chơi nhiều người chơi">for <strong>mul</strong>tiplayer <strong>worlds</strong></span><span class="sep">·</span> <span class="chunk" data-vi="hay không gian làm việc cộng tác thời gian thực.">or <strong>real</strong>-<strong>time</strong> col<strong>lab</strong>orative <strong>work</strong>spaces.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Tuy nhiên bộ nhớ cục bộ lại mang đến">Yet <strong>lo</strong>cal <strong>mem</strong>ory intro<strong>du</strong>ces</span><span class="sep">·</span> <span class="chunk" data-vi="sự mong manh nghiêm trọng:"><u>a<strong>cute</strong></u> <u>fra<strong>gil</strong>ity</u>:</span><span class="sep">·</span> <span class="chunk" data-vi="nếu một máy có trạng thái khởi động lại hoặc quá nhiệt,">if a <strong>state</strong>ful ma<strong>chine</strong> re<strong>boots</strong> or <u>over<strong>heats</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="các cuộc hội thoại đang diễn ra sẽ biến mất ngay lập tức."><strong>ac</strong>tive conver<strong>sa</strong>tions <strong>van</strong>ish <strong>in</strong>stantly.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Do đó, các nền tảng web quy mô lớn"><strong>Con</strong>sequently, <strong>mas</strong>sive <strong>web</strong> <strong>plat</strong>forms</span><span class="sep">·</span> <span class="chunk" data-vi="ưu tiên mạnh mẽ các tầng ứng dụng phi trạng thái"><strong>strong</strong>ly <strong>fa</strong>vor <strong>state</strong>less appli<strong>ca</strong>tion <strong>lay</strong>ers</span><span class="sep">·</span> <span class="chunk" data-vi="được hậu thuẫn bởi các kho dữ liệu dùng chung"><strong>backed</strong> by <strong>ded</strong>icated, <u>re<strong>sil</strong>ient</u></span><span class="sep">·</span> <span class="chunk" data-vi="chuyên biệt và có sức chống chịu cao."><strong>shared</strong> <strong>da</strong>ta <strong>stores</strong>.</span><span class="sep">·</span>
+      </p>
+
+      <p>
+        <span class="chunk" data-vi="Khi một dịch vụ non trẻ phát triển">When a <u><strong>fledg</strong>ling</u> <strong>ser</strong>vice <strong>grows</strong></span><span class="sep">·</span> <span class="chunk" data-vi="từ một nhóm nhỏ bạn bè hiếu kỳ">from a <strong>hand</strong>ful of <strong>cu</strong>rious <strong>friends</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lên hàng triệu người truy cập đồng thời,">to <strong>mil</strong>lions of <u>con<strong>cur</strong>rent</u> <strong>vis</strong>itors,</span><span class="sep">·</span> <span class="chunk" data-vi="một máy chủ đơn lẻ chắc chắn sẽ tiến gần đến ngưỡng cạn kiệt.">a <strong>sin</strong>gle <strong>ser</strong>ver in<strong>ev</strong>itably ap<strong>proach</strong>es <u>ex<strong>haus</strong>tion</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Các kỹ sư đối mặt với nhu cầu tăng vọt">Engi<strong>neers</strong> con<strong>front</strong> <u><strong>sur</strong>ging</u> de<strong>mand</strong></span><span class="sep">·</span> <span class="chunk" data-vi="thông qua hai chiến lược mở rộng kinh điển:">through <strong>two</strong> <strong>clas</strong>sic ex<strong>pan</strong>sion <strong>strat</strong>egies:</span><span class="sep">·</span> <span class="chunk" data-vi="mở rộng theo chiều dọc và mở rộng theo chiều ngang."><u><strong>ver</strong>tical <strong>scal</strong>ing</u> and <u>hori<strong>zon</strong>tal <strong>scal</strong>ing</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-5"><span class="chunk" data-vi="Mở rộng theo chiều dọc nâng cấp chiếc máy tính hiện tại"><strong>Ver</strong>tical <strong>scal</strong>ing up<strong>grades</strong> the ex<strong>ist</strong>ing com<strong>pu</strong>ter</span><span class="sep">·</span> <span class="chunk" data-vi="thành một cỗ máy mạnh mẽ hơn hẳn">into a <strong>beef</strong>ier <u><strong>pow</strong>erhouse</u></span><span class="sep">·</span> <span class="chunk" data-vi="sở hữu bộ vi xử lý nhanh hơn,"><strong>boast</strong>ing <strong>fas</strong>ter <strong>pro</strong>cessors,</span><span class="sep">·</span> <span class="chunk" data-vi="bộ nhớ sâu rộng hơn và ổ lưu trữ tốc độ hơn —"><strong>deep</strong>er <strong>mem</strong>ory <strong>banks</strong>, and <strong>quick</strong>er <strong>stor</strong>age —</span><span class="sep">·</span> <span class="chunk" data-vi="đơn giản để quản lý,">straight<strong>for</strong>ward to <strong>man</strong>age,</span><span class="sep">·</span> <span class="chunk" data-vi="nhưng rốt cuộc bị giới hạn bởi rào cản vật lý,">yet <strong>ul</strong>timately <u>con<strong>strained</strong></u> by <strong>phys</strong>ical <strong>lim</strong>its,</span><span class="sep">·</span> <span class="chunk" data-vi="giá phần cứng tăng vọt,"><u><strong>sky</strong>rocketing</u> <strong>hard</strong>ware <strong>pri</strong>ces,</span><span class="sep">·</span> <span class="chunk" data-vi="và mối nguy từ một điểm lỗi đơn lẻ.">and the <strong>dan</strong>ger of a <u><strong>sin</strong>gle <strong>point</strong> of <strong>fail</strong>ure</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Thay vào đó, mở rộng theo chiều ngang phân bổ lưu lượng">Hori<strong>zon</strong>tal <strong>scal</strong>ing in<strong>stead</strong> dis<strong>trib</strong>utes <strong>traf</strong>fic</span><span class="sep">·</span> <span class="chunk" data-vi="trên cả một đội ngũ các máy tính cấu hình vừa phải">a<strong>cross</strong> a <strong>fleet</strong> of <strong>mod</strong>est com<strong>pu</strong>ters</span><span class="sep">·</span> <span class="chunk" data-vi="phối hợp hoạt động song song bên nhau.">co<strong>op</strong>erating <strong>side</strong> by <strong>side</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-6"><span class="chunk" data-vi="Đặt ở phía trước đội máy chủ ấy,">Po<strong>si</strong>tioned be<strong>fore</strong> that <strong>fleet</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="bộ cân bằng tải hoạt động như một lễ tân nhà hàng tinh tường,">a <u><strong>load</strong> <strong>bal</strong>ancer</u> <strong>acts</strong> like an ob<strong>ser</strong>vant <strong>res</strong>taurant <strong>host</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="theo dõi tình trạng sức khỏe của từng máy chủ"><strong>track</strong>ing <strong>ev</strong>ery <strong>ser</strong>ver’s <strong>health</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và điều hướng các yêu cầu mới đến thật đồng đều">and <strong>steer</strong>ing ar<strong>ri</strong>ving re<strong>quests</strong> <strong>e</strong>venly</span><span class="sep">·</span> <span class="chunk" data-vi="để không một máy đơn lẻ nào bị khuỵu xuống">so <strong>no</strong> <strong>lone</strong> ma<strong>chine</strong> <u><strong>buck</strong>les</u></span><span class="sep">·</span> <span class="chunk" data-vi="dưới những đợt tăng đột biến bất ngờ.">be<strong>neath</strong> unex<strong>pec</strong>ted <u><strong>spikes</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+      </p>
+
+      <p>
+        <span class="ks sent-end" data-ks="ks-7"><span class="chunk" data-vi="Ngay cả đội máy chủ tinh nhuệ nhất cũng sẽ hụt hơi"><strong>E</strong>ven the <strong>fi</strong>nest <strong>ser</strong>ver <strong>fleet</strong> <u><strong>fal</strong>ters</u></span><span class="sep">·</span> <span class="chunk" data-vi="nếu nó cứ tính toán lại những câu trả lời y hệt nhau">if it <u>recom<strong>putes</strong></u> i<strong>den</strong>tical <strong>an</strong>swers</span><span class="sep">·</span> <span class="chunk" data-vi="cho hàng triệu lượt khách quay lại,">for <strong>mil</strong>lions of re<strong>peat</strong> <strong>vis</strong>itors,</span><span class="sep">·</span> <span class="chunk" data-vi="điều đó giải thích vì sao cơ chế lưu đệm nhiều tầng">which ex<strong>plains</strong> <strong>why</strong> <strong>lay</strong>ered <u><strong>cach</strong>ing</u></span><span class="sep">·</span> <span class="chunk" data-vi="vẫn là bộ nhân tốc độ lợi hại nhất của web.">re<strong>mains</strong> the <strong>web</strong>’s <strong>most</strong> <u><strong>po</strong>tent</u> <strong>speed</strong> <strong>mul</strong>tiplier.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Lưu đệm giữ lại các bản sao"><strong>Cach</strong>ing pre<strong>serves</strong> <strong>cop</strong>ies</span><span class="sep">·</span> <span class="chunk" data-vi="của những nội dung thường xuyên được yêu cầu">of <strong>fre</strong>quently re<strong>quest</strong>ed ma<strong>te</strong>rial</span><span class="sep">·</span> <span class="chunk" data-vi="ở gần người dùng hơn,"><strong>clos</strong>er to the <strong>au</strong>dience,</span><span class="sep">·</span> <span class="chunk" data-vi="đánh đổi một phần dung lượng lưu trữ khiêm tốn"><strong>tra</strong>ding <strong>mod</strong>est <strong>stor</strong>age <strong>space</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và nguy cơ dữ liệu cũ đi">and po<strong>ten</strong>tial <u><strong>stale</strong>ness</u></span><span class="sep">·</span> <span class="chunk" data-vi="để lấy tốc độ phản hồi đáng kinh ngạc.">for a<strong>ston</strong>ishing <u>re<strong>spon</strong>siveness</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Một yêu cầu tải trang hiện đại duy nhất">A <strong>sin</strong>gle <strong>mod</strong>ern <strong>page</strong> re<strong>quest</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lướt qua nhiều tầng bộ nhớ đệm:"><strong>sweeps</strong> <strong>past</strong> <strong>mul</strong>tiple <strong>cache</strong> <strong>lay</strong>ers:</span><span class="sep">·</span> <span class="chunk" data-vi="đầu tiên ngay trong trình duyệt của người dùng,"><strong>first</strong> in<strong>side</strong> the <strong>u</strong>ser’s <strong>own</strong> <strong>brow</strong>ser,</span><span class="sep">·</span> <span class="chunk" data-vi="kế tiếp qua các Mạng Phân phối Nội dung phân tán về mặt địa lý"><strong>next</strong> a<strong>cross</strong> geo<strong>graph</strong>ically <u>dis<strong>persed</strong></u> <strong>Con</strong>tent De<strong>liv</strong>ery <strong>Net</strong>works</span><span class="sep">·</span> <span class="chunk" data-vi="đóng chốt tại những thành phố lớn trên toàn cầu,"><strong>sta</strong>tioned in<strong>side</strong> <strong>ma</strong>jor <strong>cit</strong>ies <strong>world</strong>wide,</span><span class="sep">·</span> <span class="chunk" data-vi="và cuối cùng trong các kho bộ nhớ siêu tốc">and <strong>fi</strong>nally with<strong>in</strong> <strong>light</strong>ning-<strong>fast</strong> <strong>mem</strong>ory <strong>stores</strong></span><span class="sep">·</span> <span class="chunk" data-vi="che chắn cho những cơ sở dữ liệu vốn đang quá tải."><u><strong>shield</strong>ing</u> over<strong>worked</strong> <strong>da</strong>tabases.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-8"><span class="chunk" data-vi="Tuy nhiên, nghệ thuật thực sự khó nhằn">The <strong>gen</strong>uinely <strong>dif</strong>ficult <strong>craft</strong></span><span class="sep">·</span> <span class="chunk" data-vi="không nằm ở việc lưu giữ bản sao,"><strong>lies</strong> <strong>not</strong> in <strong>sa</strong>ving <strong>cop</strong>ies, how<strong>ev</strong>er,</span><span class="sep">·</span> <span class="chunk" data-vi="mà nằm ở việc làm mới bộ nhớ đệm —">but in <u><strong>cache</strong> invali<strong>da</strong>tion</u> —</span><span class="sep">·</span> <span class="chunk" data-vi="phán đoán chính xác thời điểm một bản sao hết hạn"><strong>judg</strong>ing pre<strong>cise</strong>ly when a <strong>stored</strong> <strong>cop</strong>y ex<strong>pires</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để người xem không bao giờ gặp phải mức giá lỗi thời,">so <strong>vis</strong>itors <strong>nev</strong>er en<strong>coun</strong>ter out<strong>da</strong>ted <strong>pri</strong>ces,</span><span class="sep">·</span> <span class="chunk" data-vi="tiêu đề tin cũ kỹ hay hàng tồn kho ảo."><strong>stale</strong> <strong>head</strong>lines, or <u><strong>phan</strong>tom</u> <strong>in</strong>ventory.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+      </p>
+
+      <p>
+        <span class="chunk" data-vi="Một khi thông tin trọng yếu trải rộng"><strong>Once</strong> <strong>crit</strong>ical infor<strong>ma</strong>tion <strong>spans</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trên nhiều máy chủ ở các khu vực xa xôi,"><strong>mul</strong>tiple <strong>ser</strong>vers a<strong>cross</strong> <strong>dis</strong>tant <strong>re</strong>gions,</span><span class="sep">·</span> <span class="chunk" data-vi="các kiến trúc sư sẽ chạm trán"><strong>ar</strong>chitects en<strong>coun</strong>ter</span><span class="sep">·</span> <span class="chunk" data-vi="một trong những thực tế khiến người ta phải khiêm nhường nhất của điện toán phân tán:"><strong>one</strong> of dis<strong>trib</strong>uted com<strong>pu</strong>ting’s <strong>most</strong> <u><strong>hum</strong>bling</u> re<strong>al</strong>ities:</span><span class="sep">·</span> <span class="chunk" data-vi="định lý CAP.">the <strong>CAP</strong> <u><strong>the</strong>orem</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-9"><span class="chunk" data-vi="Được xây dựng bởi nhà khoa học máy tính Eric Brewer,"><strong>For</strong>mulated by com<strong>pu</strong>ter <strong>sci</strong>entist <strong>Er</strong>ic <strong>Brew</strong>er,</span><span class="sep">·</span> <span class="chunk" data-vi="nguyên lý này chỉ ra rằng một kho dữ liệu phân tán">this <strong>prin</strong>ciple ob<strong>serves</strong> that a dis<strong>trib</strong>uted <strong>da</strong>ta <strong>store</strong></span><span class="sep">·</span> <span class="chunk" data-vi="chỉ có thể đáp ứng trọn vẹn tối đa hai">can <strong>ful</strong>ly <u>up<strong>hold</strong></u> at <strong>most</strong> <strong>two</strong></span><span class="sep">·</span> <span class="chunk" data-vi="trong ba cam kết cùng một lúc —">of <strong>three</strong> guaran<strong>tees</strong> <u>simul<strong>ta</strong>neously</u> —</span><span class="sep">·</span> <span class="chunk" data-vi="Tính nhất quán, đảm bảo mọi người đọc đều thấy bản cập nhật mới nhất;"><u>Con<strong>sis</strong>tency</u>, en<strong>sur</strong>ing <strong>ev</strong>ery <strong>read</strong>er <strong>sees</strong> the <strong>new</strong>est <strong>up</strong>date;</span><span class="sep">·</span> <span class="chunk" data-vi="Tính sẵn sàng, đảm bảo mọi nút mạng còn kết nối được"><u>Availa<strong>bil</strong>ity</u>, en<strong>sur</strong>ing <strong>ev</strong>ery <strong>reach</strong>able <strong>node</strong></span><span class="sep">·</span> <span class="chunk" data-vi="đều trả về phản hồi kịp thời;">de<strong>liv</strong>ers a <strong>time</strong>ly <strong>an</strong>swer;</span><span class="sep">·</span> <span class="chunk" data-vi="và Khả năng chịu phân vùng mạng,">and <u>Par<strong>ti</strong>tion <strong>tol</strong>erance</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="đảm bảo cụm máy chủ vẫn trụ vững">en<strong>sur</strong>ing the <strong>clus</strong>ter sur<strong>vives</strong></span><span class="sep">·</span> <span class="chunk" data-vi="khi các đường liên kết mạng giữa các thành viên bị đứt gãy."><strong>bro</strong>ken <strong>net</strong>work <strong>links</strong> be<strong>tween</strong> its <strong>mem</strong>bers.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Bởi cáp quang dưới biển rồi cũng có lúc bị đứt">Be<strong>cause</strong> un<strong>der</strong>sea <strong>fi</strong>bers in<strong>ev</strong>itably <u><strong>sev</strong>er</u></span><span class="sep">·</span> <span class="chunk" data-vi="và bộ chuyển mạch sẽ trục trặc,">and <strong>switch</strong>es misbe<strong>have</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="khả năng chịu phân vùng mạng không thể bị đem ra đánh đổi.">par<strong>ti</strong>tion <strong>tol</strong>erance <strong>can</strong>not be <u><strong>bar</strong>gained a<strong>way</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-10"><span class="chunk" data-vi="Khi xảy ra chia cắt mạng,"><strong>Dur</strong>ing a <strong>net</strong>work <strong>split</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="các đội ngũ phải đối mặt với một lựa chọn dứt khoát:"><strong>teams</strong> <strong>face</strong> a <u><strong>stark</strong></u> <strong>choice</strong>:</span><span class="sep">·</span> <span class="chunk" data-vi="tạm dừng thao tác ghi để bảo vệ tính nhất quán nghiêm ngặt,"><strong>halt</strong> <strong>writes</strong> to pro<strong>tect</strong> <strong>strict</strong> con<strong>sis</strong>tency,</span><span class="sep">·</span> <span class="chunk" data-vi="như các sổ cái tài chính đòi hỏi,">as fi<strong>nan</strong>cial <u><strong>ledg</strong>ers</u> de<strong>mand</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="hoặc tiếp tục phục vụ các bản ghi hơi sai lệch nhau">or <strong>keep</strong> <strong>ser</strong>ving <strong>slight</strong>ly <u>di<strong>ver</strong>gent</u> <strong>rec</strong>ords</span><span class="sep">·</span> <span class="chunk" data-vi="để bảo toàn tính sẵn sàng không gián đoạn,">to <strong>safe</strong>guard uninter<strong>rup</strong>ted availa<strong>bil</strong>ity,</span><span class="sep">·</span> <span class="chunk" data-vi="như các bảng tin mạng xã hội ưa chuộng.">as <strong>so</strong>cial <strong>feeds</strong> pre<strong>fer</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+      </p>
+    </article>
+
+    <nav class="chapter-nav" aria-label="Điều hướng chương">
+      <a class="nav-link" href="chapter_1_1.html">← Phần trước</a>
+      <a class="nav-link" href="../index.html">Mục lục</a>
+      <a class="nav-link" href="chapter_1_3.html">Phần tiếp theo →</a>
+    </nav>
+  </main>
+
+  <!-- Keyword Popover -->
+  <div id="kw-popover" class="popover" role="dialog" aria-live="polite" hidden>
+    <div class="popover-arrow" aria-hidden="true"></div>
+    <div class="popover-header">
+      <span class="popover-word"></span>
+      <span class="popover-actions">
+        <button type="button" class="popover-btn popover-speak" title="Nghe phát âm" aria-label="Nghe phát âm">🔊</button>
+        <button type="button" class="popover-btn popover-highlight" title="Highlight từ khóa" aria-label="Highlight từ khóa" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 11-6 6v3h9l3-3"/>
+            <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+          </svg>
+        </button>
+        <button type="button" class="popover-btn popover-close" title="Đóng (Esc)" aria-label="Đóng">×</button>
+      </span>
+    </div>
+    <ul class="popover-lines">
+      <li>- (<span class="popover-pos"></span>): <span class="popover-meaning"></span></li>
+      <li>- <span class="popover-ipa"></span> - <span class="popover-vi"></span></li>
+    </ul>
+  </div>
+
+  <!-- Key Sentence Drawer -->
+  <div id="ks-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="ks-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="ks-drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">Key Sentence</span>
+        <h2 id="ks-drawer-title" class="drawer-title">Giải nghĩa &amp; Ngữ pháp</h2>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="drawer-nav-btn" id="ks-prev" title="Câu trước (←)" aria-label="Câu trọng tâm trước">‹</button>
+        <span id="ks-counter" class="drawer-counter">1 / 1</span>
+        <button type="button" class="drawer-nav-btn" id="ks-next" title="Câu tiếp theo (→)" aria-label="Câu trọng tâm tiếp theo">›</button>
+        <button type="button" class="drawer-close" id="ks-close" title="Đóng (Esc)" aria-label="Đóng">×</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-quote-box">
+        <div class="drawer-quote-top">
+          <span class="drawer-quote-label">Câu gốc (English)</span>
+          <button type="button" class="drawer-speak-btn" id="ks-speak" title="Nghe đọc cả câu" aria-label="Nghe đọc cả câu">🔊 Nghe câu</button>
+        </div>
+        <blockquote id="ks-en" class="drawer-quote"></blockquote>
+      </div>
+
+      <section class="drawer-section drawer-section-vi">
+        <h3 class="drawer-section-title">
+          <span aria-hidden="true">🇻🇳</span>
+          1. Nghĩa tiếng Việt
+        </h3>
+        <p id="ks-vi" class="drawer-vi-text"></p>
+      </section>
+
+      <section class="drawer-section drawer-section-grammar">
+        <h3 class="drawer-section-title">
+          <span aria-hidden="true">📐</span>
+          2. Giải thích ngữ pháp
+        </h3>
+        <ul id="ks-grammar" class="drawer-grammar-list"></ul>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Copy Chunk Toast -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+    <div class="copy-toast-title">✓ Đã copy chunk</div>
+    <pre id="copy-toast-preview" class="copy-toast-preview"></pre>
+  </div>
+
+  <!-- Top-Right Hover Control Button & Popup -->
+  <div id="ctrl-corner" class="ctrl-corner">
+    <button
+      type="button"
+      id="ctrl-trigger"
+      class="ctrl-fab"
+      title="Cài đặt đọc &amp; copy"
+      aria-label="Mở bảng điều khiển"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="ctrl-popup"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+        <line x1="1" y1="14" x2="7" y2="14"></line>
+        <line x1="9" y1="8" x2="15" y2="8"></line>
+        <line x1="17" y1="16" x2="23" y2="16"></line>
+      </svg>
+    </button>
+
+    <div id="ctrl-popup" class="ctrl-popup" role="dialog" aria-label="Bảng điều khiển" hidden>
+      <div class="ctrl-section">
+        <div class="ctrl-template-head">
+          <span id="typing-mode-label" class="ctrl-label">Chế độ Typing</span>
+          <div id="typing-actions" class="ctrl-typing-actions" hidden>
+            <button type="button" id="typing-reset-btn" class="ctrl-mini-btn">Làm lại</button>
+          </div>
+        </div>
+        <div id="typing-mode-switch" class="ctrl-seg-switch" role="radiogroup" aria-labelledby="typing-mode-label">
+          <button type="button" class="ctrl-seg-btn is-active" role="radio" aria-checked="true" data-typing-mode="off">Tắt</button>
+          <button type="button" class="ctrl-seg-btn" role="radio" aria-checked="false" data-typing-mode="normal">Hiện chữ</button>
+          <button type="button" class="ctrl-seg-btn" role="radio" aria-checked="false" data-typing-mode="blind">Ẩn chữ</button>
+        </div>
+        <span id="typing-mode-hint" class="ctrl-hint">Đọc bình thường</span>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-template-head">
+          <label for="copy-template-input" class="ctrl-label">Template Copy</label>
+          <button type="button" id="copy-template-reset" class="ctrl-mini-btn" title="Khôi phục template mặc định">Mặc định</button>
+        </div>
+        <textarea
+          id="copy-template-input"
+          class="ctrl-textarea"
+          rows="4"
+          spellcheck="false"
+          aria-label="Template copy tùy chỉnh"
+        ></textarea>
+        <div class="ctrl-vars">
+          <span class="ctrl-hint">Biến:</span>
+          <button type="button" class="ctrl-var-chip" data-var="{{en}}" title="Chèn {{en}}">{{en}}</button>
+          <button type="button" class="ctrl-var-chip" data-var="{{vi}}" title="Chèn {{vi}}">{{vi}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input id="typing-sink" class="typing-sink" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Vùng nhập chế độ typing" tabindex="-1">
+
+  <script>
+    const KEYWORDS = {
+      "graceful": [
+            "tính từ",
+            "vận hành mượt mà, điềm tĩnh, ổn định dưới áp lực",
+            "/ˈɡreɪs.fəl/",
+            "GRÂY-s-phồ"
+      ],
+      "relentless": [
+            "tính từ",
+            "không ngừng nghỉ, liên tục, dữ dội",
+            "/rɪˈlent.ləs/",
+            "ri-LEN-tlớt-s"
+      ],
+      "enduring": [
+            "tính từ",
+            "lâu dài, bền vững, bất biến theo thời gian",
+            "/ɪnˈdʊr.ɪŋ/",
+            "in-ĐU-rinh"
+      ],
+      "trade-offs": [
+            "danh từ (số nhiều)",
+            "sự đánh đổi, cân bằng được–mất",
+            "/ˈtreɪd.ɔːfs/",
+            "TRÂY-đ-óp-s"
+      ],
+      "subtle": [
+            "tính từ",
+            "tinh tế, âm ỉ, khó nhận thấy ngay",
+            "/ˈsʌt.əl/",
+            "SẮT-ồ"
+      ],
+      "latency": [
+            "danh từ",
+            "độ trễ (thời gian chờ cho một yêu cầu phản hồi)",
+            "/ˈleɪ.tən.si/",
+            "LÂY-tần-xi"
+      ],
+      "throughput": [
+            "danh từ",
+            "thông lượng (tổng lượng công việc xử lý trong một đơn vị thời gian)",
+            "/ˈθruː.pʊt/",
+            "THRU-pút"
+      ],
+      "bustling": [
+            "tính từ",
+            "nhộn nhịp, đông đúc, hối hả",
+            "/ˈbʌs.lɪŋ/",
+            "BẮT-slinh"
+      ],
+      "morning rush": [
+            "cụm danh từ",
+            "giờ cao điểm buổi sáng",
+            "/ˈmɔːr.nɪŋ rʌʃ/",
+            "MO-ninh RẮT-s"
+      ],
+      "metric": [
+            "danh từ",
+            "chỉ số đo lường",
+            "/ˈmet.rɪk/",
+            "MÉT-trịch"
+      ],
+      "strains": [
+            "động từ",
+            "gây áp lực, làm căng thẳng, kéo tụt",
+            "/streɪnz/",
+            "XTRÂY-n-z"
+      ],
+      "batches": [
+            "danh từ (số nhiều)",
+            "các lô, các mẻ xử lý gộp",
+            "/ˈbætʃ.ɪz/",
+            "BÁT-chịt-z"
+      ],
+      "amplifies": [
+            "động từ",
+            "khuếch đại, đẩy tăng mạnh mẽ",
+            "/ˈæm.plə.faɪz/",
+            "AM-plờ-phai-z"
+      ],
+      "overhead": [
+            "danh từ",
+            "chi phí vận hành phụ trội (thời gian/tài nguyên quản lý)",
+            "/ˈoʊ.vər.hed/",
+            "ÂU-vơ-hét"
+      ],
+      "conversely": [
+            "trạng từ",
+            "ngược lại, trái lại",
+            "/kənˈvɜːrs.li/",
+            "cần-VỚT-s-li"
+      ],
+      "idle capacity": [
+            "cụm danh từ",
+            "công suất nhàn rỗi, tài nguyên dự phòng chưa dùng",
+            "/ˈaɪ.dəl kəˈpæs.ə.ti/",
+            "AI-đồ cờ-PÁT-xờ-ti"
+      ],
+      "slash": [
+            "động từ",
+            "cắt giảm mạnh tay",
+            "/slæʃ/",
+            "XLÁT-s"
+      ],
+      "pivotal": [
+            "tính từ",
+            "then chốt, mang tính bước ngoặt",
+            "/ˈpɪv.ə.təl/",
+            "PI-vờ-tồ"
+      ],
+      "stateless": [
+            "tính từ",
+            "phi trạng thái (không lưu lịch sử phiên trên máy chủ)",
+            "/ˈsteɪt.ləs/",
+            "XTÂY-tlớt-s"
+      ],
+      "stateful": [
+            "tính từ",
+            "có trạng thái (lưu giữ lịch sử phiên trong bộ nhớ)",
+            "/ˈsteɪt.fəl/",
+            "XTÂY-t-phồ"
+      ],
+      "self-contained": [
+            "tính từ",
+            "khép kín, tự chứa đầy đủ thông tin cần thiết",
+            "/ˌself.kənˈteɪnd/",
+            "xeo-cần-TÂY-n-đ"
+      ],
+      "retaining": [
+            "động từ (V-ing)",
+            "lưu giữ, duy trì",
+            "/rɪˈteɪ.nɪŋ/",
+            "ri-TÂY-ninh"
+      ],
+      "anew": [
+            "trạng từ",
+            "lại từ đầu, như hoàn toàn mới",
+            "/əˈnuː/",
+            "ờ-NU"
+      ],
+      "interchangeable": [
+            "tính từ",
+            "có thể thay thế lẫn nhau",
+            "/ˌɪn.tərˈtʃeɪn.dʒə.bəl/",
+            "in-tơ-CHÂY-n-giờ-bồ"
+      ],
+      "credentials": [
+            "danh từ (số nhiều)",
+            "thông tin xác thực, giấy tờ chứng nhận danh tính",
+            "/krɪˈden.ʃəlz/",
+            "cri-ĐEN-sồ-z"
+      ],
+      "by contrast": [
+            "cụm trạng từ",
+            "ngược lại, đối lập lại",
+            "/baɪ ˈkɑːn.træst/",
+            "bai KON-trát-xt"
+      ],
+      "brisk": [
+            "tính từ",
+            "nhanh nhẹn, linh hoạt, tức thì",
+            "/brɪsk/",
+            "BRÍT-xk"
+      ],
+      "acute": [
+            "tính từ",
+            "nghiêm trọng, gay gắt, cấp tính",
+            "/əˈkjuːt/",
+            "ờ-KIU-t"
+      ],
+      "fragility": [
+            "danh từ",
+            "sự mong manh, dễ đổ vỡ",
+            "/frəˈdʒɪl.ə.ti/",
+            "phrờ-GI-lờ-ti"
+      ],
+      "overheats": [
+            "động từ",
+            "quá nhiệt, nóng vượt mức cho phép",
+            "/ˌoʊ.vərˈhiːts/",
+            "âu-vơ-HÍT-s"
+      ],
+      "resilient": [
+            "tính từ",
+            "bền bỉ, có khả năng chống chịu và phục hồi cao",
+            "/rɪˈzɪl.jənt/",
+            "ri-DIU-giần-t"
+      ],
+      "fledgling": [
+            "tính từ",
+            "non trẻ, mới chớm hình thành",
+            "/ˈfledʒ.lɪŋ/",
+            "PHLÉT-gi-linh"
+      ],
+      "concurrent": [
+            "tính từ",
+            "đồng thời, diễn ra cùng một lúc",
+            "/kənˈkɜːr.ənt/",
+            "cần-CƠ-rần-t"
+      ],
+      "exhaustion": [
+            "danh từ",
+            "tình trạng cạn kiệt tài nguyên, kiệt sức",
+            "/ɪɡˈzɔːs.tʃən/",
+            "ig-DÓT-s-chần"
+      ],
+      "surging": [
+            "tính từ",
+            "tăng vọt, dâng trào mạnh mẽ",
+            "/ˈsɜːr.dʒɪŋ/",
+            "XƠ-giinh"
+      ],
+      "vertical scaling": [
+            "cụm danh từ",
+            "mở rộng theo chiều dọc (nâng cấp phần cứng máy chủ hiện có)",
+            "/ˈvɜːr.tɪ.kəl ˈskeɪ.lɪŋ/",
+            "VƠ-ti-cồ XKÂY-linh"
+      ],
+      "horizontal scaling": [
+            "cụm danh từ",
+            "mở rộng theo chiều ngang (bổ sung thêm nhiều máy chủ)",
+            "/ˌhɔːr.ɪˈzɑːn.təl ˈskeɪ.lɪŋ/",
+            "ho-ri-DON-tồ XKÂY-linh"
+      ],
+      "powerhouse": [
+            "danh từ",
+            "cỗ máy siêu mạnh, nguồn sức mạnh lớn",
+            "/ˈpaʊ.ər.haʊs/",
+            "PAO-ơ-hao-s"
+      ],
+      "constrained": [
+            "tính từ",
+            "bị giới hạn, bị bó buộc",
+            "/kənˈstreɪnd/",
+            "cần-XTRÂY-n-đ"
+      ],
+      "skyrocketing": [
+            "tính từ",
+            "tăng vọt lên trời",
+            "/ˈskaɪ.rɑː.kɪ.tɪŋ/",
+            "XKAI-ro-ki-tinh"
+      ],
+      "single point of failure": [
+            "cụm danh từ",
+            "điểm lỗi đơn lẻ (hỏng một chỗ làm sập cả hệ thống)",
+            "/ˈsɪŋ.ɡəl pɔɪnt əv ˈfeɪl.jər/",
+            "XINH-gồ POIN-t ờv PHÂY-li-ơ"
+      ],
+      "load balancer": [
+            "cụm danh từ",
+            "bộ cân bằng tải",
+            "/ˈloʊd ˌbæl.ən.sər/",
+            "LÂU-đ BA-lần-xơ"
+      ],
+      "buckles": [
+            "động từ",
+            "khuỵu xuống, oằn mình gãy gục dưới áp lực",
+            "/ˈbʌk.əlz/",
+            "BẮC-cồ-z"
+      ],
+      "spikes": [
+            "danh từ (số nhiều)",
+            "các đợt tăng vọt đột biến (về lưu lượng)",
+            "/spaɪks/",
+            "XPAI-ks"
+      ],
+      "falters": [
+            "động từ",
+            "chệch choạc, hụt hơi, suy yếu hiệu năng",
+            "/ˈfɔːl.tərz/",
+            "PHO-l-tơ-z"
+      ],
+      "recomputes": [
+            "động từ",
+            "tính toán lại từ đầu",
+            "/ˌriː.kəmˈpjuːts/",
+            "ri-cầm-PIU-ts"
+      ],
+      "caching": [
+            "danh từ",
+            "kỹ thuật lưu đệm (lưu bản sao để truy xuất nhanh)",
+            "/ˈkæʃ.ɪŋ/",
+            "KÁT-sinh"
+      ],
+      "potent": [
+            "tính từ",
+            "mạnh mẽ, có hiệu lực cao",
+            "/ˈpoʊ.tənt/",
+            "PÂU-tần-t"
+      ],
+      "staleness": [
+            "danh từ",
+            "sự lỗi thời, cũ kỹ (của dữ liệu lưu đệm)",
+            "/ˈsteɪl.nəs/",
+            "XTÂY-l-nớt-s"
+      ],
+      "responsiveness": [
+            "danh từ",
+            "khả năng phản hồi nhanh nhạy",
+            "/rɪˈspɑːn.sɪv.nəs/",
+            "ri-XPON-xịp-nớt-s"
+      ],
+      "dispersed": [
+            "tính từ",
+            "phân tán, trải rộng khắp nơi",
+            "/dɪˈspɜːrst/",
+            "đi-XPỚT-xt"
+      ],
+      "shielding": [
+            "động từ (V-ing)",
+            "che chắn, bảo vệ khỏi quá tải",
+            "/ˈʃiːl.dɪŋ/",
+            "SIU-đinh"
+      ],
+      "cache invalidation": [
+            "cụm danh từ",
+            "vô hiệu hóa / làm mới bộ nhớ đệm",
+            "/ˈkæʃ ɪnˌvæl.əˈdeɪ.ʃən/",
+            "KÁT-s in-va-lờ-ĐÂY-sần"
+      ],
+      "phantom": [
+            "tính từ",
+            "ảo, ma (hiển thị nhưng không có thực)",
+            "/ˈfæn.təm/",
+            "PHAN-tầm"
+      ],
+      "humbling": [
+            "tính từ",
+            "khiến người ta phải khiêm nhường, nhận ra giới hạn",
+            "/ˈhʌm.blɪŋ/",
+            "HĂM-blinh"
+      ],
+      "theorem": [
+            "danh từ",
+            "định lý",
+            "/ˈθɪr.əm/",
+            "THI-rầm"
+      ],
+      "uphold": [
+            "động từ",
+            "duy trì, đảm bảo tuân thủ",
+            "/ʌpˈhoʊld/",
+            "ắp-HÂU-l-đ"
+      ],
+      "simultaneously": [
+            "trạng từ",
+            "đồng thời, cùng một lúc",
+            "/ˌsaɪ.məlˈteɪ.ni.əs.li/",
+            "xai-mồ-TÂY-ni-ớt-s-li"
+      ],
+      "consistency": [
+            "danh từ",
+            "tính nhất quán (mọi nút thấy cùng dữ liệu mới nhất)",
+            "/kənˈsɪs.tən.si/",
+            "cần-XÍT-xtần-xi"
+      ],
+      "availability": [
+            "danh từ",
+            "tính sẵn sàng (luôn trả lời được yêu cầu)",
+            "/əˌveɪ.ləˈbɪl.ə.ti/",
+            "ờ-vây-lờ-BI-lờ-ti"
+      ],
+      "partition tolerance": [
+            "cụm danh từ",
+            "khả năng chịu phân vùng mạng (vẫn hoạt động khi đứt kết nối giữa các nút)",
+            "/pɑːrˈtɪʃ.ən ˈtɑː.lər.əns/",
+            "pa-TI-sần TO-lơ-rần-s"
+      ],
+      "sever": [
+            "động từ",
+            "bị đứt lìa, cắt đứt",
+            "/ˈsev.ər/",
+            "XÉ-vơ"
+      ],
+      "bargained away": [
+            "cụm động từ",
+            "đem ra mặc cả đánh đổi để bỏ qua",
+            "/ˈbɑːr.ɡɪnd əˈweɪ/",
+            "BA-gìn-đ ờ-UÂY"
+      ],
+      "stark": [
+            "tính từ",
+            "rõ rệt, nghiệt ngã, dứt khoát",
+            "/stɑːrk/",
+            "XTÁC-k"
+      ],
+      "ledgers": [
+            "danh từ (số nhiều)",
+            "sổ cái (ghi chép giao dịch tài chính)",
+            "/ˈledʒ.ərz/",
+            "LÉT-giơ-z"
+      ],
+      "divergent": [
+            "tính từ",
+            "khác biệt, phân kỳ, không khớp nhau",
+            "/daɪˈvɜːr.dʒənt/",
+            "đai-VƠ-giần-t"
+      ]
+};
+
+    const KEY_SENTENCES = {
+      "ks-1": {
+            "en": "Building web systems that stay graceful under relentless real-world pressure requires mastering enduring architectural trade-offs, beginning with the subtle tension between latency and throughput.",
+            "vi": "Xây dựng những hệ thống web vẫn vận hành mượt mà dưới áp lực không ngừng nghỉ của thực tế đòi hỏi phải làm chủ các sự đánh đổi kiến trúc bền vững, bắt đầu từ mối căng thẳng tinh tế giữa độ trễ và thông lượng.",
+            "grammar": [
+                  "<code>Building web systems that stay graceful ... requires mastering ...</code>: Cụm <strong>danh động từ (Gerund phrase)</strong> <code>Building ...</code> làm chủ ngữ số ít, nên động từ chính <code>requires</code> chia ở ngôi thứ ba số ít và theo sau là một danh động từ khác (<code>requires + V-ing</code>).",
+                  "<code>stay graceful</code>: Động từ liên kết (<strong>linking verb</strong>) <code>stay</code> đi trực tiếp với tính từ <code>graceful</code> thay vì trạng từ.",
+                  "<code>beginning with the subtle tension ...</code>: Cụm <strong>hiện tại phân từ (V-ing)</strong> đứng sau dấu phẩy để bổ sung chi tiết mở đầu cho danh từ <code>trade-offs</code>."
+            ]
+      },
+      "ks-2": {
+            "en": "Grouping tasks into larger batches dramatically amplifies throughput by sharing fixed overhead, yet every lone visitor waits longer while the batch fills.",
+            "vi": "Gom các tác vụ thành những lô lớn hơn giúp khuếch đại mạnh mẽ thông lượng nhờ chia sẻ chi phí vận hành cố định, nhưng mỗi vị khách đơn lẻ lại phải chờ lâu hơn trong khi lô xử lý chờ lấp đầy.",
+            "grammar": [
+                  "<code>by sharing fixed overhead</code>: Cấu trúc <code>by + V-ing</code> diễn tả phương thức hoặc cơ chế tạo ra kết quả (nhờ việc chia sẻ chi phí cố định).",
+                  "<code>..., yet every lone visitor waits longer ...</code>: Liên từ đẳng lập <code>yet</code> (= <code>but</code>, sắc thái trang trọng hơn) nối hai mệnh đề tương phản nhằm làm nổi bật bản chất đánh đổi.",
+                  "<code>while the batch fills</code>: Mệnh đề thời gian với <code>while</code> diễn tả khoảng thời gian chờ xảy ra song song với hành động <code>waits longer</code>."
+            ]
+      },
+      "ks-3": {
+            "en": "A stateless server treats each incoming request as a completely self-contained encounter, retaining zero memory of past interactions inside its own running process.",
+            "vi": "Một máy chủ phi trạng thái coi mỗi yêu cầu gửi đến như một cuộc tiếp xúc hoàn toàn khép kín, không lưu giữ bất kỳ ký ức nào về những tương tác trước đó bên trong tiến trình đang chạy của nó.",
+            "grammar": [
+                  "<code>treats X as Y</code>: Cấu trúc động từ chỉ cách nhìn nhận hoặc xử lý một đối tượng như thế nào (xem mỗi yêu cầu như một lần tiếp xúc độc lập).",
+                  "<code>..., retaining zero memory of past interactions ...</code>: <strong>Mệnh đề phân từ hiện tại</strong> đứng sau dấu phẩy diễn tả đặc điểm đồng thời giải thích rõ hơn cho ý <code>self-contained</code>."
+            ]
+      },
+      "ks-4": {
+            "en": "Like a museum attendant inspecting each visitor’s printed pass anew, any interchangeable server instance can handle any request provided the visitor attaches identifying tokens or credentials to every message.",
+            "vi": "Giống như một nhân viên bảo tàng kiểm tra lại từ đầu tấm vé in của mỗi khách tham quan, bất kỳ phiên bản máy chủ có thể thay thế lẫn nhau nào cũng có thể xử lý mọi yêu cầu, miễn là người dùng đính kèm mã nhận dạng hoặc thông tin xác thực vào từng thông điệp.",
+            "grammar": [
+                  "<code>Like a museum attendant inspecting ...</code>: Cụm so sánh mở đầu câu dùng giới từ <code>Like</code> kết hợp với <strong>mệnh đề quan hệ rút gọn dạng chủ động</strong> (<code>inspecting</code> = <code>who inspects</code>).",
+                  "<code>provided the visitor attaches ...</code>: Liên từ điều kiện <code>provided (that)</code> mang nghĩa <em>miễn là, với điều kiện là</em>, dẫn mệnh đề điều kiện ở thì Hiện tại đơn."
+            ]
+      },
+      "ks-5": {
+            "en": "Vertical scaling upgrades the existing computer into a beefier powerhouse boasting faster processors, deeper memory banks, and quicker storage — straightforward to manage, yet ultimately constrained by physical limits, skyrocketing hardware prices, and the danger of a single point of failure.",
+            "vi": "Mở rộng theo chiều dọc nâng cấp chiếc máy tính hiện có thành một cỗ máy mạnh mẽ hơn hẳn với bộ xử lý nhanh hơn, dung lượng bộ nhớ sâu rộng hơn và lưu trữ tốc độ hơn — dễ quản lý, nhưng rốt cuộc vẫn bị giới hạn bởi ngưỡng vật lý, giá phần cứng tăng vọt và mối nguy từ một điểm lỗi đơn lẻ.",
+            "grammar": [
+                  "<code>boasting faster processors, deeper memory banks, and quicker storage</code>: <strong>Cấu trúc song song (Parallelism)</strong> gồm ba cụm danh từ có tính từ so sánh hơn (<code>faster</code>, <code>deeper</code>, <code>quicker</code>) đứng sau phân từ <code>boasting</code> (tự hào sở hữu).",
+                  "<code>— straightforward to manage, yet ultimately constrained by ...</code>: Phần giải thích sau dấu gạch ngang dùng cụm tính từ rút gọn (lược bỏ <code>which is</code>) để nêu gọn cả ưu điểm lẫn nhược điểm của <code>Vertical scaling</code>."
+            ]
+      },
+      "ks-6": {
+            "en": "Positioned before that fleet, a load balancer acts like an observant restaurant host, tracking every server’s health and steering arriving requests evenly so no lone machine buckles beneath unexpected spikes.",
+            "vi": "Đặt ở phía trước đội máy chủ ấy, bộ cân bằng tải đóng vai trò như một lễ tân nhà hàng tinh ý, theo dõi sức khỏe của từng máy chủ và điều hướng đều các yêu cầu đến để không cỗ máy đơn lẻ nào khuỵu xuống trước các đợt lưu lượng tăng đột biến.",
+            "grammar": [
+                  "<code>Positioned before that fleet, ...</code>: <strong>Mệnh đề phân từ quá khứ (Past participle clause)</strong> mang nghĩa bị động (<em>Được đặt ở phía trước...</em>), cùng chủ ngữ với <code>a load balancer</code>.",
+                  "<code>tracking ... and steering ...</code>: Hai cụm hiện tại phân từ song song bổ sung hai nhiệm vụ chính của <code>load balancer</code>.",
+                  "<code>so no lone machine buckles ...</code>: Liên từ <code>so (that)</code> chỉ mục đích hoặc kết quả mong muốn (để không máy nào bị sập)."
+            ]
+      },
+      "ks-7": {
+            "en": "Even the finest server fleet falters if it recomputes identical answers for millions of repeat visitors, which explains why layered caching remains the web’s most potent speed multiplier.",
+            "vi": "Ngay cả đội máy chủ xuất sắc nhất cũng sẽ hụt hơi nếu phải tính toán lại những câu trả lời y hệt nhau cho hàng triệu lượt khách quay lại, điều đó giải thích vì sao cơ chế lưu đệm nhiều tầng vẫn là bộ nhân tốc độ lợi hại nhất của web.",
+            "grammar": [
+                  "<code>Even the finest server fleet falters if it recomputes ...</code>: <strong>Câu điều kiện loại 0</strong> (Hiện tại đơn ở cả hai mệnh đề) diễn tả một quy luật kỹ thuật luôn đúng.",
+                  "<code>..., which explains why layered caching remains ...</code>: <strong>Mệnh đề quan hệ không xác định</strong> dùng <code>which</code> thay thế cho toàn bộ mệnh đề đứng trước, kết hợp mệnh đề danh ngữ <code>why ...</code> làm tân ngữ cho <code>explains</code>."
+            ]
+      },
+      "ks-8": {
+            "en": "The genuinely difficult craft lies not in saving copies, however, but in cache invalidation — judging precisely when a stored copy expires so visitors never encounter outdated prices, stale headlines, or phantom inventory.",
+            "vi": "Tuy nhiên, nghệ thuật thực sự khó nhằn không nằm ở việc lưu bản sao, mà ở việc làm mới bộ nhớ đệm — phán đoán chính xác khi nào một bản sao hết hạn để người dùng không bao giờ thấy giá lỗi thời, tiêu đề cũ kỹ hay tồn kho ảo.",
+            "grammar": [
+                  "<code>lies not in A, however, but in B</code>: Cấu trúc tương phản <code>not in ... but in ...</code> (<em>không nằm ở... mà nằm ở...</em>) giúp nhấn mạnh trọng tâm vào vế sau (<code>cache invalidation</code>); trạng từ <code>however</code> chen giữa hai dấu phẩy tạo chuyển ý uyển chuyển.",
+                  "<code>judging precisely when a stored copy expires</code>: Cụm danh động từ sau dấu gạch ngang định nghĩa cụ thể cho <code>cache invalidation</code>, trong đó <code>when a stored copy expires</code> là <strong>mệnh đề danh ngữ</strong> giữ vai trò tân ngữ."
+            ]
+      },
+      "ks-9": {
+            "en": "Formulated by computer scientist Eric Brewer, this principle observes that a distributed data store can fully uphold at most two of three guarantees simultaneously — Consistency, ensuring every reader sees the newest update; Availability, ensuring every reachable node delivers a timely answer; and Partition tolerance, ensuring the cluster survives broken network links between its members.",
+            "vi": "Được đề xuất bởi nhà khoa học máy tính Eric Brewer, nguyên lý này chỉ ra rằng một kho dữ liệu phân tán chỉ có thể đảm bảo trọn vẹn tối đa hai trong ba cam kết cùng lúc — Tính nhất quán, đảm bảo mọi người đọc thấy bản cập nhật mới nhất; Tính sẵn sàng, đảm bảo mọi nút có thể kết nối đều trả lời kịp thời; và Khả năng chịu phân vùng mạng, đảm bảo cụm máy chủ sống sót khi các liên kết mạng giữa các thành viên bị đứt.",
+            "grammar": [
+                  "<code>Formulated by computer scientist Eric Brewer, ...</code>: <strong>Mệnh đề phân từ quá khứ</strong> mở đầu câu mang nghĩa bị động (<em>Được xây dựng bởi...</em>), bổ nghĩa cho chủ ngữ <code>this principle</code>.",
+                  "<code>at most two of three guarantees</code>: Cụm giới hạn định lượng <code>at most</code> (tối đa, nhiều nhất là) nhấn mạnh giới hạn toán học không thể vượt qua của định lý CAP.",
+                  "<code>Consistency, ensuring ...; Availability, ensuring ...; and Partition tolerance, ensuring ...</code>: <strong>Cấu trúc liệt kê song song</strong> phân tách bằng dấu chấm phẩy (<code>;</code>) vì bên trong mỗi mục đã có dấu phẩy và mệnh đề phân từ <code>ensuring ...</code> giải nghĩa."
+            ]
+      },
+      "ks-10": {
+            "en": "During a network split, teams face a stark choice: halt writes to protect strict consistency, as financial ledgers demand, or keep serving slightly divergent records to safeguard uninterrupted availability, as social feeds prefer.",
+            "vi": "Khi xảy ra chia cắt mạng, các đội ngũ phải đối mặt với một lựa chọn dứt khoát: tạm dừng thao tác ghi để bảo vệ tính nhất quán nghiêm ngặt như sổ cái tài chính đòi hỏi, hoặc tiếp tục phục vụ các bản ghi hơi sai lệch nhau để giữ vững tính sẵn sàng không gián đoạn như mạng xã hội ưu tiên.",
+            "grammar": [
+                  "<code>a stark choice: halt writes ... or keep serving ...</code>: Hai cụm động từ nguyên mẫu không <code>to</code> (<code>halt writes</code> và <code>keep serving</code>) liệt kê song song sau dấu hai chấm để làm rõ hai phương án của <code>a stark choice</code>.",
+                  "<code>keep serving</code>: Cấu trúc <code>keep + V-ing</code> diễn tả việc tiếp tục duy trì một hành động không ngừng nghỉ.",
+                  "<code>as financial ledgers demand</code> / <code>as social feeds prefer</code>: Mệnh đề phụ chỉ cách thức/so sánh với <code>as</code> (<em>như... đòi hỏi / ưa chuộng</em>) được đặt đối xứng ở hai vế để minh họa thực tế cho hai lựa chọn CP và AP."
+            ]
+      }
+};
+
+    /* ==================== Keyword Popover ==================== */
+    let isTypingMode = false;
+
+    const popover = document.getElementById("kw-popover");
+    const arrowEl = popover.querySelector(".popover-arrow");
+    const wordEl = popover.querySelector(".popover-word");
+    const posEl = popover.querySelector(".popover-pos");
+    const meaningEl = popover.querySelector(".popover-meaning");
+    const ipaEl = popover.querySelector(".popover-ipa");
+    const viEl = popover.querySelector(".popover-vi");
+    const speakBtn = popover.querySelector(".popover-speak");
+    const highlightBtn = popover.querySelector(".popover-highlight");
+    const closeBtn = popover.querySelector(".popover-close");
+
+    if (!("speechSynthesis" in window)) {
+      speakBtn.hidden = true;
+    }
+
+    let activeTarget = null;
+    const HIGHLIGHT_STORAGE_KEY = "web_server_technologies_chapter_1_2_highlights";
+
+    function loadHighlightedIds() {
+      try {
+        const raw = localStorage.getItem(HIGHLIGHT_STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveHighlightedIds(ids) {
+      try {
+        localStorage.setItem(HIGHLIGHT_STORAGE_KEY, JSON.stringify([...ids]));
+      } catch (_) {}
+    }
+
+    const highlightedIds = loadHighlightedIds();
+
+    function normalizeKw(str) {
+      return (str || "").replace(/\s+/g, " ").trim();
+    }
+
+    function syncHighlightBtn(target) {
+      const isHighlighted = Boolean(target && target.classList.contains("is-highlighted"));
+      highlightBtn.classList.toggle("is-active", isHighlighted);
+      highlightBtn.setAttribute("aria-pressed", isHighlighted ? "true" : "false");
+      const label = isHighlighted ? "Bỏ highlight" : "Highlight từ khóa";
+      highlightBtn.title = label;
+      highlightBtn.setAttribute("aria-label", label);
+    }
+
+    function positionPopover(target) {
+      const rect = target.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const margin = 12;
+      const gap = 10;
+
+      const fitsBelow = rect.bottom + gap + popRect.height <= window.innerHeight - margin;
+      const placement = fitsBelow ? "bottom" : "top";
+      popover.dataset.placement = placement;
+
+      const targetCenterX = rect.left + rect.width / 2 + window.scrollX;
+      const minLeft = margin + window.scrollX;
+      const maxLeft = window.scrollX + window.innerWidth - popRect.width - margin;
+      const left = Math.max(minLeft, Math.min(targetCenterX - popRect.width / 2, maxLeft));
+
+      const top = placement === "bottom"
+        ? rect.bottom + window.scrollY + gap
+        : rect.top + window.scrollY - popRect.height - gap;
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+
+      const arrowLeft = Math.max(14, Math.min(targetCenterX - left - 5, popRect.width - 24));
+      arrowEl.style.left = `${arrowLeft}px`;
+    }
+
+    function closePopover() {
+      if (activeTarget) {
+        activeTarget.classList.remove("is-active");
+        activeTarget.setAttribute("aria-expanded", "false");
+        activeTarget = null;
+      }
+      syncHighlightBtn(null);
+      popover.classList.remove("is-open");
+      popover.hidden = true;
+    }
+
+    function openPopover(target) {
+      const raw = normalizeKw(target.textContent);
+      const entry = KEYWORDS[raw.toLowerCase()];
+      if (!entry) return;
+
+      if (activeTarget === target && !popover.hidden) {
+        closePopover();
+        return;
+      }
+
+      if (activeTarget) {
+        activeTarget.classList.remove("is-active");
+        activeTarget.setAttribute("aria-expanded", "false");
+      }
+
+      activeTarget = target;
+      activeTarget.classList.add("is-active");
+      activeTarget.setAttribute("aria-expanded", "true");
+      syncHighlightBtn(activeTarget);
+
+      wordEl.textContent = raw;
+      posEl.textContent = entry[0];
+      meaningEl.textContent = entry[1];
+      ipaEl.textContent = entry[2];
+      viEl.textContent = entry[3];
+
+      popover.hidden = false;
+      positionPopover(target);
+      requestAnimationFrame(() => popover.classList.add("is-open"));
+    }
+
+    document.querySelectorAll(".story u").forEach((el, idx) => {
+      const kwId = `${idx}:${normalizeKw(el.textContent).toLowerCase()}`;
+      el.dataset.kwId = kwId;
+      if (highlightedIds.has(kwId)) {
+        el.classList.add("is-highlighted");
+      }
+
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-expanded", "false");
+
+      el.addEventListener("click", (e) => {
+        if (isTypingMode) return;
+        e.stopPropagation();
+        openPopover(el);
+      });
+
+      el.addEventListener("keydown", (e) => {
+        if (isTypingMode) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPopover(el);
+        }
+      });
+    });
+
+    speakBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!activeTarget || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(normalizeKw(activeTarget.textContent).toLowerCase());
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    });
+
+    highlightBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!activeTarget) return;
+      const kwId = activeTarget.dataset.kwId;
+      const willHighlight = !activeTarget.classList.contains("is-highlighted");
+      activeTarget.classList.toggle("is-highlighted", willHighlight);
+      if (kwId) {
+        if (willHighlight) {
+          highlightedIds.add(kwId);
+        } else {
+          highlightedIds.delete(kwId);
+        }
+        saveHighlightedIds(highlightedIds);
+      }
+      syncHighlightBtn(activeTarget);
+    });
+
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePopover();
+    });
+
+    popover.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closePopover);
+
+    /* ==================== Key Sentence Drawer ==================== */
+    const drawer = document.getElementById("ks-drawer");
+    const backdrop = document.getElementById("ks-backdrop");
+    const drawerCloseBtn = document.getElementById("ks-close");
+    const drawerPrevBtn = document.getElementById("ks-prev");
+    const drawerNextBtn = document.getElementById("ks-next");
+    const drawerCounter = document.getElementById("ks-counter");
+    const drawerEn = document.getElementById("ks-en");
+    const drawerVi = document.getElementById("ks-vi");
+    const drawerGrammar = document.getElementById("ks-grammar");
+    const drawerSpeakBtn = document.getElementById("ks-speak");
+
+    if (!("speechSynthesis" in window)) {
+      drawerSpeakBtn.hidden = true;
+    }
+
+    const ksButtons = Array.from(document.querySelectorAll(".ks-btn"));
+    const ksIds = ksButtons.map((btn) => btn.dataset.ks);
+    let activeKsIndex = -1;
+    let closeTimer = null;
+
+    function syncActiveSentenceDom(ksId) {
+      document.querySelectorAll(".ks.is-open").forEach((el) => el.classList.remove("is-open"));
+      if (!ksId) return;
+      const container = document.querySelector(`.ks[data-ks="${ksId}"]`);
+      if (container) {
+        container.classList.add("is-open");
+      }
+    }
+
+    function renderDrawerContent(index, scrollIntoViewIfNeeded = false) {
+      const ksId = ksIds[index];
+      const data = KEY_SENTENCES[ksId];
+      if (!data) return;
+
+      activeKsIndex = index;
+      syncActiveSentenceDom(ksId);
+
+      drawerCounter.textContent = `${index + 1} / ${ksIds.length}`;
+      drawerPrevBtn.disabled = index <= 0;
+      drawerNextBtn.disabled = index >= ksIds.length - 1;
+
+      drawerEn.textContent = data.en;
+      drawerVi.textContent = data.vi;
+
+      drawerGrammar.innerHTML = "";
+      data.grammar.forEach((itemHtml) => {
+        const li = document.createElement("li");
+        li.innerHTML = itemHtml;
+        drawerGrammar.appendChild(li);
+      });
+
+      if (scrollIntoViewIfNeeded) {
+        const container = document.querySelector(`.ks[data-ks="${ksId}"]`);
+        if (container) {
+          const rect = container.getBoundingClientRect();
+          if (rect.top < 24 || rect.bottom > window.innerHeight - 24) {
+            container.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+    }
+
+    function openDrawerById(ksId) {
+      const idx = ksIds.indexOf(ksId);
+      if (idx === -1) return;
+
+      closePopover();
+      closeCtrlPopup();
+
+      if (!drawer.hidden && activeKsIndex === idx) {
+        closeDrawer();
+        return;
+      }
+
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+
+      renderDrawerContent(idx, false);
+      backdrop.hidden = false;
+      drawer.hidden = false;
+
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+        drawer.classList.add("is-open");
+      });
+    }
+
+    function closeDrawer() {
+      if (drawer.hidden) return;
+      const returnFocusBtn = ksButtons[activeKsIndex];
+      activeKsIndex = -1;
+      syncActiveSentenceDom(null);
+
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      closeTimer = setTimeout(() => {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+        closeTimer = null;
+      }, 240);
+
+      if (returnFocusBtn) {
+        returnFocusBtn.focus({ preventScroll: true });
+      }
+    }
+
+    ksButtons.forEach((btn) => {
+      const container = btn.closest(".ks");
+      if (container) {
+        btn.addEventListener("mouseenter", () => container.classList.add("is-hover"));
+        btn.addEventListener("mouseleave", () => container.classList.remove("is-hover"));
+        btn.addEventListener("focus", () => container.classList.add("is-hover"));
+        btn.addEventListener("blur", () => container.classList.remove("is-hover"));
+      }
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDrawerById(btn.dataset.ks);
+      });
+    });
+
+    drawerPrevBtn.addEventListener("click", () => {
+      if (activeKsIndex > 0) {
+        renderDrawerContent(activeKsIndex - 1, true);
+      }
+    });
+
+    drawerNextBtn.addEventListener("click", () => {
+      if (activeKsIndex < ksIds.length - 1) {
+        renderDrawerContent(activeKsIndex + 1, true);
+      }
+    });
+
+    drawerSpeakBtn.addEventListener("click", () => {
+      if (activeKsIndex < 0 || !("speechSynthesis" in window)) return;
+      const data = KEY_SENTENCES[ksIds[activeKsIndex]];
+      if (!data) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(data.en);
+      utter.lang = "en-US";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    });
+
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => e.stopPropagation());
+
+    /* ==================== Control Popup & Custom Copy Template ==================== */
+    const COPY_TEMPLATE_STORAGE_KEY = "reading_copy_template";
+    const DEFAULT_COPY_TEMPLATE = "<slow>\n{{en}}\n</slow>\nNghĩa là: {{vi}}";
+
+    const ctrlCorner = document.getElementById("ctrl-corner");
+    const ctrlTrigger = document.getElementById("ctrl-trigger");
+    const ctrlPopup = document.getElementById("ctrl-popup");
+    const typingModeSwitch = document.getElementById("typing-mode-switch");
+    const typingModeBtns = Array.from(typingModeSwitch.querySelectorAll(".ctrl-seg-btn"));
+    const typingModeHint = document.getElementById("typing-mode-hint");
+    const typingActions = document.getElementById("typing-actions");
+    const typingResetBtn = document.getElementById("typing-reset-btn");
+    const copyTemplateInput = document.getElementById("copy-template-input");
+    const copyTemplateReset = document.getElementById("copy-template-reset");
+    const copyVarChips = Array.from(document.querySelectorAll(".ctrl-var-chip"));
+
+    function loadCopyTemplate() {
+      try {
+        const saved = localStorage.getItem(COPY_TEMPLATE_STORAGE_KEY);
+        return saved !== null ? saved : DEFAULT_COPY_TEMPLATE;
+      } catch (_) {
+        return DEFAULT_COPY_TEMPLATE;
+      }
+    }
+
+    function saveCopyTemplate(tpl) {
+      try {
+        if (tpl === DEFAULT_COPY_TEMPLATE) {
+          localStorage.removeItem(COPY_TEMPLATE_STORAGE_KEY);
+        } else {
+          localStorage.setItem(COPY_TEMPLATE_STORAGE_KEY, tpl);
+        }
+      } catch (_) {}
+    }
+
+    function renderCopyTemplate(template, enText, viText) {
+      return template
+        .replace(/\{\{en\}\}/g, () => enText)
+        .replace(/\{\{vi\}\}/g, () => viText);
+    }
+
+    let currentCopyTemplate = loadCopyTemplate();
+    copyTemplateInput.value = currentCopyTemplate;
+
+    let ctrlPopupHideTimer = null;
+
+    function openCtrlPopup() {
+      closePopover();
+      if (ctrlPopupHideTimer) {
+        clearTimeout(ctrlPopupHideTimer);
+        ctrlPopupHideTimer = null;
+      }
+      ctrlPopup.hidden = false;
+      ctrlCorner.classList.add("is-open");
+      ctrlTrigger.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(() => ctrlPopup.classList.add("is-open"));
+    }
+
+    function closeCtrlPopup() {
+      if (ctrlPopup.hidden) return;
+      ctrlCorner.classList.remove("is-open");
+      ctrlTrigger.setAttribute("aria-expanded", "false");
+      ctrlPopup.classList.remove("is-open");
+      if (document.activeElement && ctrlPopup.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      ctrlPopupHideTimer = setTimeout(() => {
+        ctrlPopup.hidden = true;
+        ctrlPopupHideTimer = null;
+      }, 160);
+    }
+
+    ctrlTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (ctrlPopup.hidden) {
+        openCtrlPopup();
+      } else {
+        closeCtrlPopup();
+      }
+    });
+
+    ctrlPopup.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closeCtrlPopup);
+
+    copyTemplateInput.addEventListener("input", () => {
+      currentCopyTemplate = copyTemplateInput.value;
+      saveCopyTemplate(currentCopyTemplate);
+    });
+
+    copyTemplateReset.addEventListener("click", () => {
+      currentCopyTemplate = DEFAULT_COPY_TEMPLATE;
+      copyTemplateInput.value = DEFAULT_COPY_TEMPLATE;
+      saveCopyTemplate(DEFAULT_COPY_TEMPLATE);
+      copyTemplateInput.focus();
+    });
+
+    copyVarChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const token = chip.dataset.var || "";
+        const start = copyTemplateInput.selectionStart ?? copyTemplateInput.value.length;
+        const end = copyTemplateInput.selectionEnd ?? copyTemplateInput.value.length;
+        const val = copyTemplateInput.value;
+        copyTemplateInput.value = val.slice(0, start) + token + val.slice(end);
+        const nextPos = start + token.length;
+        copyTemplateInput.selectionStart = nextPos;
+        copyTemplateInput.selectionEnd = nextPos;
+        currentCopyTemplate = copyTemplateInput.value;
+        saveCopyTemplate(currentCopyTemplate);
+        copyTemplateInput.focus();
+      });
+    });
+
+    /* ==================== Typing Mode ==================== */
+    const storyEl = document.querySelector(".story");
+    const typingSink = document.getElementById("typing-sink");
+    const TYPABLE_CHAR_RE = /^[A-Za-z0-9]$/;
+
+    let typingChunks = [];
+    let activeChunkIdx = -1;
+    let activeCharIdx = -1;
+
+    function focusTypingSink() {
+      try {
+        typingSink.focus({ preventScroll: true });
+      } catch (_) {}
+    }
+
+    function wrapChunkForTyping(chunkEl) {
+      const chars = [];
+      const walker = document.createTreeWalker(chunkEl, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue) textNodes.push(node);
+      }
+
+      textNodes.forEach((textNode) => {
+        const text = textNode.nodeValue;
+        const frag = document.createDocumentFragment();
+        let staticBuf = "";
+
+        const flushStatic = () => {
+          if (!staticBuf) return;
+          const span = document.createElement("span");
+          span.className = "t-static";
+          span.textContent = staticBuf;
+          frag.appendChild(span);
+          staticBuf = "";
+        };
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (TYPABLE_CHAR_RE.test(ch)) {
+            flushStatic();
+            const span = document.createElement("span");
+            span.className = "t-char";
+            span.dataset.expected = ch;
+            span.textContent = ch;
+            frag.appendChild(span);
+            chars.push(span);
+          } else {
+            staticBuf += ch;
+          }
+        }
+        flushStatic();
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+
+      return chars;
+    }
+
+    function unwrapChunkFromTyping(chunkEl) {
+      chunkEl.querySelectorAll(".t-char, .t-static").forEach((span) => {
+        span.replaceWith(document.createTextNode(span.textContent));
+      });
+      chunkEl.classList.remove("is-typing-active", "is-typing-done", "is-typing-has-error");
+      chunkEl.normalize();
+    }
+
+    function updateChunkStatus(chunkObj) {
+      let allTyped = true;
+      let hasError = false;
+      for (let i = 0; i < chunkObj.chars.length; i++) {
+        const cl = chunkObj.chars[i].classList;
+        const isCorrect = cl.contains("is-correct");
+        const isWrong = cl.contains("is-wrong");
+        if (!isCorrect && !isWrong) allTyped = false;
+        if (isWrong) hasError = true;
+      }
+      chunkObj.el.classList.toggle("is-typing-done", allTyped && !hasError);
+      chunkObj.el.classList.toggle("is-typing-has-error", hasError);
+    }
+
+    function clearTypingCursorVisuals() {
+      storyEl.querySelectorAll(".chunk.is-typing-active").forEach((el) => el.classList.remove("is-typing-active"));
+      storyEl.querySelectorAll(".t-char.is-current").forEach((el) => el.classList.remove("is-current"));
+    }
+
+    function syncTypingCursor(scrollIfNeeded = false) {
+      clearTypingCursorVisuals();
+      if (activeChunkIdx < 0 || activeChunkIdx >= typingChunks.length) return;
+      const chunkObj = typingChunks[activeChunkIdx];
+      if (!chunkObj || activeCharIdx < 0 || activeCharIdx >= chunkObj.chars.length) return;
+
+      chunkObj.el.classList.add("is-typing-active");
+      const charEl = chunkObj.chars[activeCharIdx];
+      charEl.classList.add("is-current");
+
+      if (scrollIfNeeded) {
+        const rect = charEl.getBoundingClientRect();
+        if (rect.top < 64 || rect.bottom > window.innerHeight - 64) {
+          charEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function findFirstUntypedIndex(chunkObj) {
+      for (let i = 0; i < chunkObj.chars.length; i++) {
+        const cl = chunkObj.chars[i].classList;
+        if (!cl.contains("is-correct") && !cl.contains("is-wrong")) {
+          return i;
+        }
+      }
+      return chunkObj.chars.length;
+    }
+
+    function resetChunkProgress(chunkObj) {
+      chunkObj.chars.forEach((c) => c.classList.remove("is-correct", "is-wrong", "is-current"));
+      updateChunkStatus(chunkObj);
+    }
+
+    function activateChunkForTyping(idx) {
+      if (idx < 0 || idx >= typingChunks.length) return;
+      const chunkObj = typingChunks[idx];
+      let nextIdx = findFirstUntypedIndex(chunkObj);
+      if (nextIdx >= chunkObj.chars.length) {
+        resetChunkProgress(chunkObj);
+        nextIdx = 0;
+      }
+      activeChunkIdx = idx;
+      activeCharIdx = nextIdx;
+      syncTypingCursor(false);
+    }
+
+    function findInitialChunkIndex() {
+      for (let i = 0; i < typingChunks.length; i++) {
+        const rect = typingChunks[i].el.getBoundingClientRect();
+        if (rect.bottom > 60 && rect.top < window.innerHeight) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    function enableTypingMode() {
+      if (isTypingMode) return;
+      closePopover();
+      isTypingMode = true;
+      storyEl.classList.add("is-typing-mode");
+      typingActions.hidden = false;
+
+      typingChunks = [];
+      storyEl.querySelectorAll(".chunk").forEach((chunkEl) => {
+        const chars = wrapChunkForTyping(chunkEl);
+        if (chars.length > 0) {
+          typingChunks.push({ el: chunkEl, chars });
+        }
+      });
+
+      if (typingChunks.length > 0) {
+        activeChunkIdx = findInitialChunkIndex();
+        activeCharIdx = 0;
+        syncTypingCursor(false);
+      } else {
+        activeChunkIdx = -1;
+        activeCharIdx = -1;
+      }
+    }
+
+    function disableTypingMode() {
+      if (!isTypingMode) return;
+      isTypingMode = false;
+      storyEl.classList.remove("is-typing-mode", "is-typing-blind");
+      typingActions.hidden = true;
+      typingChunks.forEach((item) => unwrapChunkFromTyping(item.el));
+      typingChunks = [];
+      activeChunkIdx = -1;
+      activeCharIdx = -1;
+      typingSink.value = "";
+      typingSink.blur();
+    }
+
+    function resetAllTypingProgress() {
+      if (!isTypingMode) return;
+      typingChunks.forEach((item) => resetChunkProgress(item));
+      if (typingChunks.length > 0) {
+        activeChunkIdx = findInitialChunkIndex();
+        activeCharIdx = 0;
+        syncTypingCursor(false);
+      }
+    }
+
+    function handleTypedChar(ch) {
+      if (!isTypingMode || typingChunks.length === 0) return;
+      if (activeChunkIdx < 0) {
+        activeChunkIdx = 0;
+        activeCharIdx = 0;
+      }
+      if (activeChunkIdx >= typingChunks.length) return;
+
+      const chunkObj = typingChunks[activeChunkIdx];
+      const charEl = chunkObj.chars[activeCharIdx];
+      if (!charEl) return;
+
+      const expected = charEl.dataset.expected || "";
+      const isMatch = ch.toLowerCase() === expected.toLowerCase();
+      charEl.classList.remove("is-correct", "is-wrong", "is-current");
+      charEl.classList.add(isMatch ? "is-correct" : "is-wrong");
+      updateChunkStatus(chunkObj);
+
+      if (activeCharIdx + 1 < chunkObj.chars.length) {
+        activeCharIdx += 1;
+      } else {
+        activeChunkIdx += 1;
+        activeCharIdx = 0;
+      }
+      syncTypingCursor(true);
+    }
+
+    function stepTypingBackward() {
+      if (!isTypingMode || typingChunks.length === 0) return;
+      if (activeChunkIdx >= typingChunks.length) {
+        activeChunkIdx = typingChunks.length - 1;
+        activeCharIdx = typingChunks[activeChunkIdx].chars.length - 1;
+      } else if (activeCharIdx > 0) {
+        activeCharIdx -= 1;
+      } else if (activeChunkIdx > 0) {
+        activeChunkIdx -= 1;
+        activeCharIdx = typingChunks[activeChunkIdx].chars.length - 1;
+      } else {
+        activeChunkIdx = 0;
+        activeCharIdx = 0;
+      }
+
+      const chunkObj = typingChunks[activeChunkIdx];
+      const charEl = chunkObj.chars[activeCharIdx];
+      if (charEl) {
+        charEl.classList.remove("is-correct", "is-wrong");
+        updateChunkStatus(chunkObj);
+      }
+      syncTypingCursor(true);
+    }
+
+    const TYPING_MODES = ["off", "normal", "blind"];
+    const TYPING_MODE_HINTS = {
+      off: "Đọc bình thường",
+      normal: "Gõ chữ & số, hiện mờ chữ mẫu (giữ nguyên ký tự khác)",
+      blind: "Gõ chữ & số, ẩn hoàn toàn chữ chưa gõ (độ khó cao)"
+    };
+    let currentTypingMode = "off";
+
+    function setTypingMode(mode) {
+      if (!TYPING_MODES.includes(mode)) return;
+      currentTypingMode = mode;
+
+      typingModeBtns.forEach((btn) => {
+        const active = btn.dataset.typingMode === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+      });
+      typingModeHint.textContent = TYPING_MODE_HINTS[mode];
+
+      if (mode === "off") {
+        disableTypingMode();
+      } else {
+        if (!isTypingMode) {
+          enableTypingMode();
+        }
+        storyEl.classList.toggle("is-typing-blind", mode === "blind");
+      }
+    }
+
+    typingModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.typingMode;
+        setTypingMode(mode);
+        if (mode !== "off") {
+          btn.blur();
+        }
+      });
+    });
+
+    typingModeSwitch.addEventListener("keydown", (e) => {
+      const idx = typingModeBtns.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const nextBtn = typingModeBtns[(idx + 1) % typingModeBtns.length];
+        nextBtn.focus();
+        setTypingMode(nextBtn.dataset.typingMode);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prevBtn = typingModeBtns[(idx - 1 + typingModeBtns.length) % typingModeBtns.length];
+        prevBtn.focus();
+        setTypingMode(prevBtn.dataset.typingMode);
+      }
+    });
+
+    typingResetBtn.addEventListener("click", () => {
+      resetAllTypingProgress();
+      closeCtrlPopup();
+      focusTypingSink();
+    });
+
+    storyEl.addEventListener("click", (e) => {
+      if (!isTypingMode) return;
+      if (e.target.closest(".sep, .ks-btn")) return;
+      const chunkEl = e.target.closest(".chunk");
+      if (!chunkEl) return;
+      const idx = typingChunks.findIndex((item) => item.el === chunkEl);
+      if (idx === -1) return;
+      e.stopPropagation();
+      closeCtrlPopup();
+      activateChunkForTyping(idx);
+      focusTypingSink();
+    });
+
+    typingSink.addEventListener("input", () => {
+      if (!isTypingMode) {
+        typingSink.value = "";
+        return;
+      }
+      const val = typingSink.value;
+      typingSink.value = "";
+      if (!val) return;
+      if (!ctrlPopup.hidden) closeCtrlPopup();
+      for (let i = 0; i < val.length; i++) {
+        if (TYPABLE_CHAR_RE.test(val[i])) {
+          handleTypedChar(val[i]);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!popover.hidden) {
+          closePopover();
+        } else if (!ctrlPopup.hidden) {
+          closeCtrlPopup();
+        } else if (!drawer.hidden) {
+          closeDrawer();
+        }
+        return;
+      }
+
+      if (!drawer.hidden) {
+        if (e.key === "ArrowLeft" && activeKsIndex > 0) {
+          renderDrawerContent(activeKsIndex - 1, true);
+        } else if (e.key === "ArrowRight" && activeKsIndex < ksIds.length - 1) {
+          renderDrawerContent(activeKsIndex + 1, true);
+        }
+        return;
+      }
+
+      if (!isTypingMode) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const activeEl = document.activeElement;
+      if (
+        activeEl &&
+        activeEl !== typingSink &&
+        (activeEl.tagName === "INPUT" ||
+          activeEl.tagName === "TEXTAREA" ||
+          activeEl.tagName === "SELECT" ||
+          activeEl.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (!ctrlPopup.hidden) closeCtrlPopup();
+        stepTypingBackward();
+        return;
+      }
+
+      if (e.key === " ") {
+        if (activeEl && typingModeSwitch.contains(activeEl)) return;
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key.length === 1 && TYPABLE_CHAR_RE.test(e.key)) {
+        e.preventDefault();
+        if (!ctrlPopup.hidden) closeCtrlPopup();
+        handleTypedChar(e.key);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeTarget && !popover.hidden) positionPopover(activeTarget);
+    });
+
+    /* ==================== Chunk Separator Copy ==================== */
+    const copyToast = document.getElementById("copy-toast");
+    const copyToastPreview = document.getElementById("copy-toast-preview");
+    let copyToastTimer = null;
+    let copyToastHideTimer = null;
+    const sepResetTimers = new WeakMap();
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopyToast(previewText) {
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      if (copyToastHideTimer) clearTimeout(copyToastHideTimer);
+
+      copyToastPreview.textContent = previewText;
+      copyToast.hidden = false;
+      requestAnimationFrame(() => copyToast.classList.add("is-visible"));
+
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        copyToastHideTimer = setTimeout(() => {
+          copyToast.hidden = true;
+        }, 200);
+      }, 2200);
+    }
+
+    document.querySelectorAll(".story .sep").forEach((sepEl) => {
+      const chunkEl = sepEl.previousElementSibling;
+      if (!chunkEl || !chunkEl.classList.contains("chunk")) return;
+
+      chunkEl.dataset.enText = normalizeKw(chunkEl.textContent);
+
+      sepEl.setAttribute("role", "button");
+      sepEl.setAttribute("tabindex", "0");
+      sepEl.setAttribute("title", "Copy cụm trước đó kèm nghĩa tiếng Việt");
+      sepEl.setAttribute("aria-label", `Copy cụm: ${chunkEl.dataset.enText}`);
+
+      const setHover = (active) => chunkEl.classList.toggle("is-copy-hover", active);
+      sepEl.addEventListener("mouseenter", () => setHover(true));
+      sepEl.addEventListener("mouseleave", () => setHover(false));
+      sepEl.addEventListener("focus", () => setHover(true));
+      sepEl.addEventListener("blur", () => setHover(false));
+
+      const handleCopy = async (e) => {
+        e.stopPropagation();
+        closePopover();
+
+        const enText = chunkEl.dataset.enText || normalizeKw(chunkEl.textContent);
+        const viText = normalizeKw(chunkEl.dataset.vi || "");
+        const payload = renderCopyTemplate(currentCopyTemplate, enText, viText);
+
+        const copied = await copyTextToClipboard(payload);
+        if (!copied) return;
+
+        const existingTimer = sepResetTimers.get(sepEl);
+        if (existingTimer) clearTimeout(existingTimer);
+
+        sepEl.textContent = "✓";
+        sepEl.classList.add("is-copied");
+        chunkEl.classList.add("is-copied");
+
+        sepResetTimers.set(sepEl, setTimeout(() => {
+          sepEl.textContent = "·";
+          sepEl.classList.remove("is-copied");
+          chunkEl.classList.remove("is-copied");
+          sepResetTimers.delete(sepEl);
+        }, 1100));
+
+        showCopyToast(payload);
+      };
+
+      sepEl.addEventListener("click", handleCopy);
+      sepEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleCopy(e);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
