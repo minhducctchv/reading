@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Development Technologies: The Complete Principles Guide — Chapter 2: Flutter and Dart: Google’s Cross-Platform Rendering Engine (Part 1)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #334155;
+      --muted: #64748b;
+      --heading: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.75rem;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Story & beginner-friendly chunk layout */
+    .story p {
+      margin: 0 0 1.65rem;
+      font-size: 1.135rem;
+      line-height: 2.3;
+    }
+
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chunk {
+      display: inline;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.16s ease;
+    }
+
+    .chunk.is-copy-hover {
+      background-color: rgba(59, 130, 246, 0.1);
+    }
+
+    .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.18);
+    }
+
+    .sep {
+      display: inline-block;
+      min-width: 1.15em;
+      text-align: center;
+      color: #94a3b8;
+      margin: 0 0.08em 0 0.12em;
+      padding: 0 0.1em;
+      line-height: 1.35;
+      border-radius: 5px;
+      font-weight: 700;
+      user-select: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .sep:hover,
+    .sep:focus-visible {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .sep:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .sep:active {
+      transform: scale(0.92);
+    }
+
+    .sep.is-copied {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .sent-end {
+      margin-right: 0.75em;
+    }
+
+    .sep.sent-end {
+      margin-right: 0.65em;
+    }
+
+    .sep + .ks-btn {
+      margin-left: 0.18em;
+    }
+
+    .story strong {
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    /* Keyword underlines */
+    u {
+      text-decoration: underline;
+      text-decoration-color: rgba(71, 85, 105, 0.55);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .story u {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      margin: 0 -2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .story u:hover,
+    .story u:focus-visible,
+    .story u.is-active {
+      background-color: rgba(15, 23, 42, 0.08);
+      text-decoration-color: var(--heading);
+      outline: none;
+    }
+
+    .story u.is-highlighted {
+      background-color: #fef08a;
+      text-decoration-color: #854d0e;
+    }
+
+    .story u.is-highlighted:hover,
+    .story u.is-highlighted:focus-visible,
+    .story u.is-highlighted.is-active {
+      background-color: #fde047;
+    }
+
+    .story u:focus-visible {
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    /* Key Sentences & end-of-sentence trigger icon */
+    .ks {
+      border-radius: 6px;
+      padding: 2px 0;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ks.is-hover,
+    .ks.is-open {
+      background-color: rgba(29, 78, 216, 0.065);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.065);
+    }
+
+    .ks-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      margin-left: 0.34em;
+      padding: 0;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      cursor: pointer;
+      vertical-align: -0.18em;
+      user-select: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ks-btn:hover,
+    .ks-btn:focus-visible,
+    .ks.is-open .ks-btn {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(29, 78, 216, 0.25);
+      outline: none;
+    }
+
+    .ks-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Keyword Popover */
+    .popover {
+      position: absolute;
+      z-index: 1000;
+      width: min(360px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem 1rem 0.9rem;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.12);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .popover.is-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .popover-arrow {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #0f172a;
+      transform: rotate(45deg);
+    }
+
+    .popover[data-placement="bottom"] .popover-arrow {
+      top: -5px;
+    }
+
+    .popover[data-placement="top"] .popover-arrow {
+      bottom: -5px;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(248, 250, 252, 0.14);
+    }
+
+    .popover-word {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fde68a;
+    }
+
+    .popover-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .popover-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .popover-btn:hover {
+      background-color: rgba(248, 250, 252, 0.12);
+      color: #ffffff;
+    }
+
+    .popover-highlight.is-active {
+      background-color: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+    }
+
+    .popover-highlight.is-active:hover {
+      background-color: rgba(250, 204, 21, 0.34);
+      color: #fef08a;
+    }
+
+    .popover-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .popover-pos {
+      color: #93c5fd;
+    }
+
+    .popover-meaning {
+      color: #f8fafc;
+    }
+
+    .popover-ipa {
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+    }
+
+    .popover-vi {
+      color: #fed7aa;
+      font-weight: 500;
+    }
+
+    /* Key Sentence Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background-color: rgba(15, 23, 42, 0.34);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1110;
+      width: min(460px, 94vw);
+      height: 100dvh;
+      background-color: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer[hidden],
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.1rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .drawer-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--heading);
+      font-weight: 700;
+    }
+
+    .drawer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-nav-btn,
+    .drawer-close {
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      color: #475569;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .drawer-nav-btn:hover:not(:disabled),
+    .drawer-close:hover {
+      background-color: #f1f5f9;
+      color: var(--heading);
+      border-color: #cbd5e1;
+    }
+
+    .drawer-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .drawer-close {
+      margin-left: 0.25rem;
+      font-size: 1.25rem;
+    }
+
+    .drawer-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 3.1rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-body {
+      padding: 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      flex: 1;
+    }
+
+    .drawer-quote-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .drawer-quote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .drawer-quote-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .drawer-speak-btn {
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-speak-btn:hover {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .drawer-quote {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--heading);
+      font-weight: 500;
+    }
+
+    .drawer-section {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 1rem 1.1rem;
+      background-color: #ffffff;
+    }
+
+    .drawer-section-vi {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .drawer-section-grammar {
+      background-color: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .drawer-section-title {
+      margin: 0 0 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--heading);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .drawer-vi-text {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .drawer-grammar-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: #334155;
+    }
+
+    .drawer-grammar-list code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Copy Chunk Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      z-index: 1200;
+      max-width: min(460px, calc(100vw - 24px));
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      border-radius: 10px;
+      padding: 0.65rem 0.95rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .copy-toast-title {
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    .copy-toast-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    /* Top-right hover control button & popup */
+    .ctrl-corner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1080;
+      padding: 14px 16px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .ctrl-fab {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background-color: rgba(255, 255, 255, 0.96);
+      color: #334155;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.95);
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ctrl-corner:hover .ctrl-fab,
+    .ctrl-corner:focus-within .ctrl-fab,
+    .ctrl-corner.is-open .ctrl-fab {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ctrl-fab:hover,
+    .ctrl-fab:focus-visible,
+    .ctrl-corner.is-open .ctrl-fab {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      outline: none;
+    }
+
+    .ctrl-fab:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35), 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    .ctrl-popup {
+      position: absolute;
+      top: 60px;
+      right: 16px;
+      width: min(300px, calc(100vw - 32px));
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0.9rem 1rem;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .ctrl-popup[hidden] {
+      display: none;
+    }
+
+    .ctrl-popup.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ctrl-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ctrl-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 0.75rem 0;
+    }
+
+    .ctrl-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--heading);
+      line-height: 1.3;
+    }
+
+    .ctrl-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .ctrl-seg-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      background-color: #e2e8f0;
+    }
+
+    .ctrl-seg-btn {
+      border: none;
+      background-color: transparent;
+      color: #475569;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.4rem;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ctrl-seg-btn:hover:not(.is-active) {
+      color: var(--heading);
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ctrl-seg-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="off"] {
+      background-color: #ffffff;
+      color: var(--heading);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="normal"] {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+
+    .ctrl-seg-btn.is-active[data-typing-mode="blind"] {
+      background-color: #6d28d9;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.28);
+    }
+
+    .ctrl-typing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .ctrl-typing-actions[hidden] {
+      display: none;
+    }
+
+    .ctrl-template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ctrl-mini-btn {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      color: #475569;
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ctrl-mini-btn:hover {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .ctrl-textarea {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--heading);
+      background-color: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ctrl-textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .ctrl-vars {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .ctrl-var-chip {
+      border: 1px solid #bfdbfe;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ctrl-var-chip:hover {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    /* Typing Mode */
+    .typing-sink {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .story.is-typing-mode .chunk {
+      cursor: text;
+      padding: 2px 4px;
+      border-radius: 6px;
+      background-color: rgba(241, 245, 249, 0.85);
+      box-shadow: inset 0 0 0 1px rgba(203, 213, 225, 0.55);
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .story.is-typing-mode .chunk:hover {
+      background-color: rgba(239, 246, 255, 0.75);
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.8);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-active {
+      background-color: #eff6ff;
+      box-shadow: inset 0 0 0 1.5px rgba(59, 130, 246, 0.55);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-done {
+      background-color: rgba(220, 252, 231, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.75);
+    }
+
+    .story.is-typing-mode .chunk.is-typing-has-error:not(.is-typing-active) {
+      background-color: rgba(254, 226, 226, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.75);
+    }
+
+    .story.is-typing-mode .chunk.is-copied {
+      background-color: rgba(16, 185, 129, 0.22);
+    }
+
+    .story.is-typing-mode .chunk strong {
+      color: inherit;
+    }
+
+    .story.is-typing-mode .chunk u {
+      cursor: text;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+    }
+
+    .story.is-typing-mode .chunk u:hover,
+    .story.is-typing-mode .chunk u:focus-visible {
+      background-color: transparent;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+      box-shadow: none;
+    }
+
+    .story.is-typing-mode .t-char {
+      color: #94a3b8;
+      border-radius: 2px;
+      transition: color 0.08s ease, background-color 0.08s ease;
+    }
+
+    .story.is-typing-mode .t-static {
+      color: #64748b;
+    }
+
+    .story.is-typing-mode .t-char.is-correct {
+      color: #15803d;
+    }
+
+    .story.is-typing-mode .t-char.is-wrong {
+      color: #dc2626;
+      background-color: rgba(239, 68, 68, 0.14);
+    }
+
+    .story.is-typing-mode .t-char.is-current {
+      background-color: rgba(59, 130, 246, 0.18);
+      color: #334155;
+      box-shadow: inset 2px 0 0 #2563eb;
+      animation: typingCaret 1s steps(2, start) infinite;
+    }
+
+    @keyframes typingCaret {
+      0%, 100% {
+        box-shadow: inset 2px 0 0 #2563eb;
+      }
+      50% {
+        box-shadow: inset 2px 0 0 transparent;
+      }
+    }
+
+    .story.is-typing-blind .t-char:not(.is-correct):not(.is-wrong) {
+      color: transparent;
+      user-select: none;
+      box-shadow: inset 0 -1.5px 0 rgba(148, 163, 184, 0.34);
+    }
+
+    .story.is-typing-blind .t-char.is-current {
+      color: transparent;
+      background-color: rgba(109, 40, 217, 0.14);
+      box-shadow: inset 2px 0 0 #6d28d9, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      animation: typingCaretBlind 1s steps(2, start) infinite;
+    }
+
+    .story.is-typing-blind .chunk.is-typing-active {
+      background-color: #f5f3ff;
+      box-shadow: inset 0 0 0 1.5px rgba(109, 40, 217, 0.45);
+    }
+
+    .story.is-typing-blind .chunk u {
+      text-decoration-color: transparent;
+    }
+
+    @keyframes typingCaretBlind {
+      0%, 100% {
+        box-shadow: inset 2px 0 0 #6d28d9, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      }
+      50% {
+        box-shadow: inset 2px 0 0 transparent, inset 0 -1.5px 0 rgba(109, 40, 217, 0.48);
+      }
+    }
+
+    @media (hover: none) {
+      .ctrl-fab {
+        opacity: 0.4;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background-color: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .nav-placeholder {
+      min-width: 1px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.25rem 0.85rem 3rem;
+      }
+
+      main {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .story p {
+        font-size: 1.05rem;
+        line-height: 2.2;
+      }
+
+      .drawer {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        max-height: 86dvh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
+      }
+
+      .drawer.is-open {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-ks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </symbol>
+  </svg>
+
+  <main>
+    <header>
+      <h1>Mobile Development Technologies: The Complete Principles Guide — Chapter 2: Flutter and Dart: Google’s Cross-Platform Rendering Engine (Part 1)</h1>
+      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
+    </header>
+
+    <article class="story">
+      <p>
+        <span class="ks sent-end" data-ks="ks-1"><span class="chunk" data-vi="Hầu hết các khung phát triển đa nền tảng"><strong>Most</strong> <u>cross-<strong>plat</strong>form</u> <strong>frame</strong>works</span><span class="sep">·</span> <span class="chunk" data-vi="cố gắng đóng vai những phiên dịch viên lịch sự,"><strong>try</strong> to <strong>act</strong> as po<strong>lite</strong> trans<strong>la</strong>tors,</span><span class="sep">·</span> <span class="chunk" data-vi="thì thầm các chỉ dẫn cho Apple và Google"><u><strong>whis</strong>pering</u> in<strong>struc</strong>tions to <strong>Ap</strong>ple and <strong>Goo</strong>gle</span><span class="sep">·</span> <span class="chunk" data-vi="để hệ điều hành sẽ vẽ">so the <strong>op</strong>erating <strong>sys</strong>tem will <strong>draw</strong></span><span class="sep">·</span> <span class="chunk" data-vi="các nút và danh sách gốc thay mặt cho chúng."><strong>na</strong>tive <strong>but</strong>tons and <strong>lists</strong> <u>on their be<strong>half</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-1" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Flutter phá vỡ hoàn toàn thỏa ước đó."><strong>Flut</strong>ter <strong>breaks</strong> that <u><strong>pact</strong></u> com<strong>plete</strong>ly.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-2"><span class="chunk" data-vi="Thay vì vay mượn sẵn">In<strong>stead</strong> of <strong>bor</strong>rowing <u><strong>pre</strong>built</u></span><span class="sep">·</span> <span class="chunk" data-vi="các điều khiển giao diện từ iOS hay Android,"><strong>in</strong>terface con<strong>trols</strong> from <strong>iOS</strong> or <strong>An</strong>droid,</span><span class="sep">·</span> <span class="chunk" data-vi="Flutter yêu cầu hệ điều hành"><strong>Flut</strong>ter <strong>asks</strong> the <strong>op</strong>erating <strong>sys</strong>tem</span><span class="sep">·</span> <span class="chunk" data-vi="cấp cho một khung vẽ trống duy nhất">for a <strong>sin</strong>gle <u><strong>blank</strong> <strong>can</strong>vas</u></span><span class="sep">·</span> <span class="chunk" data-vi="và tự mình tô vẽ từng điểm ảnh một.">and <strong>paints</strong> <strong>ev</strong>ery <strong>pix</strong>el it<strong>self</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-2" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Hãy tưởng tượng một kiến trúc sư">I<strong>mag</strong>ine an <strong>ar</strong>chitect</span><span class="sep">·</span> <span class="chunk" data-vi="từ chối lắp ráp nhà cửa">who re<strong>fu</strong>ses to <u>as<strong>sem</strong>ble</u> <strong>hou</strong>ses</span><span class="sep">·</span> <span class="chunk" data-vi="từ các bộ khung đúc sẵn theo vùng">from <strong>re</strong>gional <u>pre<strong>fab</strong>ricated</u> <strong>kits</strong></span><span class="sep">·</span> <span class="chunk" data-vi="mà thay vào đó mang hẳn một xưởng đúc riêng">and in<strong>stead</strong> <strong>brings</strong> a <strong>pri</strong>vate <u><strong>foun</strong>dry</u></span><span class="sep">·</span> <span class="chunk" data-vi="tới từng công trường xây dựng.">to <strong>ev</strong>ery con<strong>struc</strong>tion <strong>site</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Bởi vì Flutter vận hành rất giống">Be<strong>cause</strong> <strong>Flut</strong>ter <strong>op</strong>erates <strong>much</strong> like</span><span class="sep">·</span> <span class="chunk" data-vi="một bộ máy trò chơi điện tử hai chiều,">a <strong>two</strong>-di<strong>men</strong>sional <strong>vid</strong>eo <strong>game</strong> <strong>en</strong>gine,</span><span class="sep">·</span> <span class="chunk" data-vi="nó kiểm soát mọi đường nét, bóng đổ,">it con<strong>trols</strong> <strong>ev</strong>ery <strong>line</strong>, <strong>shad</strong>ow,</span><span class="sep">·</span> <span class="chunk" data-vi="ký tự phông chữ và đường cong hoạt ảnh một cách trực tiếp."><u><strong>font</strong> <strong>glyph</strong></u>, and <u>ani<strong>ma</strong>tion <strong>curve</strong></u> di<strong>rect</strong>ly.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Chiếc điện thoại đơn thuần cung cấp">The <strong>phone</strong> <strong>sim</strong>ply sup<strong>plies</strong></span><span class="sep">·</span> <span class="chunk" data-vi="một bề mặt vẽ hình chữ nhật,">a rec<strong>tan</strong>gular <strong>draw</strong>ing <strong>sur</strong>face,</span><span class="sep">·</span> <span class="chunk" data-vi="chuyển tiếp các sự kiện chạm vào Flutter,"><u><strong>for</strong>wards</u> <strong>touch</strong> e<strong>vents</strong> into <strong>Flut</strong>ter,</span><span class="sep">·</span> <span class="chunk" data-vi="và hiển thị những khung hình hoàn chỉnh">and dis<strong>plays</strong> the <strong>fin</strong>ished <strong>frames</strong></span><span class="sep">·</span> <span class="chunk" data-vi="mà bộ máy đó tạo ra.">that the <strong>en</strong>gine pro<strong>du</strong>ces.</span><span class="sep">·</span>
+      </p>
+
+      <p>
+        <span class="ks sent-end" data-ks="ks-3"><span class="chunk" data-vi="Tại trái tim của chiến lược làm chủ điểm ảnh này">At the <strong>heart</strong> of this <strong>pix</strong>el-<strong>own</strong>ing <strong>strat</strong>egy</span><span class="sep">·</span> <span class="chunk" data-vi="là một bộ máy đồ họa C++ chuyên dụng"><strong>sits</strong> a <u><strong>ded</strong>icated</u> <strong>C++</strong> <strong>graph</strong>ics <strong>en</strong>gine</span><span class="sep">·</span> <span class="chunk" data-vi="được nhúng trực tiếp vào bên trong"><u>em<strong>bed</strong>ded</u> di<strong>rect</strong>ly in<strong>side</strong></span><span class="sep">·</span> <span class="chunk" data-vi="mọi ứng dụng Flutter."><strong>ev</strong>ery <strong>Flut</strong>ter appli<strong>ca</strong>tion.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-3" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Trong nhiều năm, vai trò đó thuộc về Skia,">For <strong>years</strong>, that <strong>role</strong> be<strong>longed</strong> to <strong>Ski</strong>a,</span><span class="sep">·</span> <span class="chunk" data-vi="thư viện kết xuất đồ họa đã qua tôi luyện thực chiến">the <u><strong>bat</strong>tle-<strong>test</strong>ed</u> <u><strong>ren</strong>dering <strong>li</strong>brary</u></span><span class="sep">·</span> <span class="chunk" data-vi="cung cấp sức mạnh cho Google Chrome,">that <strong>pow</strong>ers <strong>Goo</strong>gle <strong>Chrome</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="chuỗi xử lý đồ họa riêng của Android,"><strong>An</strong>droid’s <strong>own</strong> <u><strong>graph</strong>ics <strong>pipe</strong>line</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="và vô số công cụ thiết kế khác.">and <strong>count</strong>less de<strong>sign</strong> <strong>tools</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Bất cứ khi nào giao diện của bạn thay đổi,">When<strong>ev</strong>er your <strong>in</strong>terface <strong>chan</strong>ges,</span><span class="sep">·</span> <span class="chunk" data-vi="Flutter chuyển các lệnh vẽ hình học"><strong>Flut</strong>ter <strong>hands</strong> <u>geo<strong>met</strong>ric</u> <strong>draw</strong>ing com<strong>mands</strong></span><span class="sep">·</span> <span class="chunk" data-vi="cho bộ máy, nơi dịch các hình khối,">to the <strong>en</strong>gine, which trans<strong>lates</strong> <strong>shapes</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="dải chuyển màu và văn bản thành các chỉ thị"><u><strong>gra</strong>dients</u>, and <strong>text</strong> into in<strong>struc</strong>tions</span><span class="sep">·</span> <span class="chunk" data-vi="dành cho bộ xử lý đồ họa của thiết bị.">for the de<strong>vice</strong>’s <strong>graph</strong>ics <strong>pro</strong>cessor.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-4"><span class="chunk" data-vi="Tuy nhiên, theo thời gian, các kỹ sư Flutter nhận ra"><strong>O</strong>ver <strong>time</strong>, how<strong>ev</strong>er, <strong>Flut</strong>ter’s engi<strong>neers</strong> <strong>re</strong>alized</span><span class="sep">·</span> <span class="chunk" data-vi="rằng các hoạt ảnh trên di động đòi hỏi">that <strong>mo</strong>bile ani<strong>ma</strong>tions de<strong>mand</strong>ed</span><span class="sep">·</span> <span class="chunk" data-vi="khả năng dự đoán khung hình chặt chẽ hơn nữa"><strong>e</strong>ven <strong>strict</strong>er <u><strong>frame</strong> predicta<strong>bil</strong>ity</u></span><span class="sep">·</span> <span class="chunk" data-vi="so với mức một bộ máy trình duyệt đa dụng">than a <u><strong>gen</strong>eral-<strong>pur</strong>pose</u> <strong>brow</strong>ser <strong>en</strong>gine</span><span class="sep">·</span> <span class="chunk" data-vi="có thể đảm bảo.">could guaran<strong>tee</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-4" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Nhận thức đó đã khơi nguồn cho sự ra đời của Impeller,">That <strong>in</strong>sight <u><strong>sparked</strong></u> the cre<strong>a</strong>tion of Im<strong>pel</strong>ler,</span><span class="sep">·</span> <span class="chunk" data-vi="một bộ máy kết xuất thế hệ mới tùy chỉnh">a <strong>cus</strong>tom <strong>next</strong>-gene<strong>ra</strong>tion <strong>ren</strong>dering <strong>en</strong>gine</span><span class="sep">·</span> <span class="chunk" data-vi="được xây dựng riêng cho Flutter"><strong>built</strong> spe<strong>cif</strong>ically for <strong>Flut</strong>ter</span><span class="sep">·</span> <span class="chunk" data-vi="nhằm mang lại hiệu năng vững chắc như bàn thạch">to de<strong>liv</strong>er <u><strong>rock</strong>-<strong>sol</strong>id</u> per<strong>for</strong>mance</span><span class="sep">·</span> <span class="chunk" data-vi="trên các nền tảng đồ họa tầng dưới hiện đại">on <strong>mod</strong>ern <strong>graph</strong>ics <u><strong>back</strong>ends</u></span><span class="sep">·</span> <span class="chunk" data-vi="như Metal của Apple và Vulkan.">like <strong>Ap</strong>ple’s <strong>Met</strong>al and <strong>Vul</strong>kan.</span><span class="sep">·</span>
+      </p>
+
+      <p>
+        <span class="ks sent-end" data-ks="ks-5"><span class="chunk" data-vi="Để tổ chức một giao diện người dùng sống động">To <strong>or</strong>ganize a <strong>liv</strong>ing <strong>u</strong>ser <strong>in</strong>terface</span><span class="sep">·</span> <span class="chunk" data-vi="mà không lãng phí pin hay bộ nhớ,">with<strong>out</strong> <strong>wast</strong>ing <strong>bat</strong>tery or <strong>mem</strong>ory,</span><span class="sep">·</span> <span class="chunk" data-vi="Flutter phân chia công việc hiển thị"><strong>Flut</strong>ter di<strong>vides</strong> <strong>vis</strong>ual <strong>la</strong>bor</span><span class="sep">·</span> <span class="chunk" data-vi="qua ba tầng đồng bộ với nhau">a<strong>cross</strong> <strong>three</strong> <u><strong>syn</strong>chronized</u> <strong>lay</strong>ers</span><span class="sep">·</span> <span class="chunk" data-vi="được gọi là kiến trúc ba cây."><strong>known</strong> as the <strong>three</strong>-<strong>tree</strong> <strong>ar</strong>chitecture.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-5" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Ở trên cùng là Cây Widget,">At the <strong>top</strong> <strong>stands</strong> the <strong>Wid</strong>get <strong>Tree</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="một chồng bất biến gồm các">an <u>im<strong>mu</strong>table</u> <strong>stack</strong> of <u><strong>light</strong>weight</u></span><span class="sep">·</span> <span class="chunk" data-vi="bản thiết kế cấu hình siêu nhẹ">configu<strong>ra</strong>tion <u><strong>blue</strong>prints</u></span><span class="sep">·</span> <span class="chunk" data-vi="mô tả màn hình nên trông như thế nào ngay lúc này.">de<strong>scrib</strong>ing <strong>what</strong> the <strong>screen</strong> should <strong>look</strong> like <strong>right</strong> <strong>now</strong>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Mỗi khi trạng thái thay đổi,">When<strong>ev</strong>er <strong>state</strong> <strong>chan</strong>ges,</span><span class="sep">·</span> <span class="chunk" data-vi="Flutter loại bỏ các bản thiết kế cũ"><strong>Flut</strong>ter <u>dis<strong>cards</strong></u> <strong>old</strong> <strong>blue</strong>prints</span><span class="sep">·</span> <span class="chunk" data-vi="và phác thảo những bản mới một cách nhẹ nhàng,">and <strong>sketch</strong>es <strong>fresh</strong> <strong>ones</strong> <u><strong>ef</strong>fortlessly</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="giống như xé bỏ một tờ mới">like <u><strong>tear</strong>ing <strong>off</strong></u> a <strong>new</strong> <strong>page</strong></span><span class="sep">·</span> <span class="chunk" data-vi="của xấp giấy can.">of <u><strong>tra</strong>cing <strong>pa</strong>per</u>.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Nằm ngay bên dưới là Cây Element,">Di<strong>rect</strong>ly be<strong>neath</strong> <strong>sits</strong> the <strong>El</strong>ement <strong>Tree</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="trình quản lý vòng đời bền bỉ">the <strong>stead</strong>y <strong>life</strong>cycle <strong>man</strong>ager</span><span class="sep">·</span> <span class="chunk" data-vi="so sánh các bản thiết kế mới với bản cũ">that com<strong>pares</strong> <strong>new</strong> <strong>blue</strong>prints a<strong>gainst</strong> <strong>old</strong> <strong>ones</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và bảo tồn định danh lâu dài">and pre<strong>serves</strong> <u>en<strong>dur</strong>ing</u> i<strong>den</strong>tity</span><span class="sep">·</span> <span class="chunk" data-vi="bất cứ khi nào có thể.">wher<strong>ev</strong>er <strong>pos</strong>sible.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-6"><span class="chunk" data-vi="Ở dưới cùng là Cây RenderObject,">At the <strong>bot</strong>tom <strong>rests</strong> the <strong>Ren</strong>der<strong>Ob</strong>ject <strong>Tree</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="phân xưởng đảm nhận việc nặng">the <u><strong>hea</strong>vy-<strong>lift</strong>ing</u> <strong>work</strong>shop</span><span class="sep">·</span> <span class="chunk" data-vi="tính toán chính xác kích thước,">that <strong>cal</strong>culates ex<strong>act</strong> di<strong>men</strong>sions,</span><span class="sep">·</span> <span class="chunk" data-vi="truyền các ràng buộc bố cục xuống theo hệ phân cấp,"><strong>pass</strong>es <u><strong>lay</strong>out con<strong>straints</strong></u> <strong>down</strong> the <u><strong>hi</strong>erarchy</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="nhận kích thước cuối cùng trả ngược lên,">re<strong>ceives</strong> <strong>fi</strong>nal <strong>si</strong>zes <strong>back</strong> <strong>up</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="và tô vẽ các điểm ảnh lên màn hình.">and <strong>paints</strong> <strong>pix</strong>els <strong>on</strong>to the <strong>screen</strong>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-6" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+      </p>
+
+      <p>
+        <span class="ks sent-end" data-ks="ks-7"><span class="chunk" data-vi="Cung cấp sức mạnh cho ba cây đó là Dart,"><strong>Pow</strong>ering those <strong>three</strong> <strong>trees</strong> is <strong>Dart</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="một ngôn ngữ lập trình được chọn riêng">a <strong>pro</strong>gramming <strong>lan</strong>guage <strong>cho</strong>sen spe<strong>cif</strong>ically</span><span class="sep">·</span> <span class="chunk" data-vi="vì mô hình biên dịch kép hiếm có của nó.">for its <strong>rare</strong> <u><strong>du</strong>al compi<strong>la</strong>tion <strong>mod</strong>el</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-7" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Trong quá trình phát triển tích cực,"><strong>Dur</strong>ing <strong>ac</strong>tive de<strong>vel</strong>opment,</span><span class="sep">·</span> <span class="chunk" data-vi="Dart chạy bên trong một máy ảo"><strong>Dart</strong> <strong>runs</strong> in<strong>side</strong> a <u><strong>vir</strong>tual ma<strong>chine</strong></u></span><span class="sep">·</span> <span class="chunk" data-vi="sử dụng cơ chế biên dịch tức thời Just-In-Time,"><strong>u</strong>sing <u><strong>Just</strong>-In-<strong>Time</strong> compi<strong>la</strong>tion</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="dịch các chỉnh sửa mới">trans<strong>la</strong>ting <strong>fresh</strong> <strong>ed</strong>its</span><span class="sep">·</span> <span class="chunk" data-vi="thành mã lệnh có thể chạy ngay lập tức.">into <strong>run</strong>nable in<strong>struc</strong>tions <u>on the <strong>fly</strong></u>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-8"><span class="chunk" data-vi="Trình biên dịch trực tiếp đó mở khóa">That <strong>live</strong> com<strong>pi</strong>ler un<strong>locks</strong></span><span class="sep">·</span> <span class="chunk" data-vi="siêu năng lực làm nên thương hiệu của Flutter,"><strong>Flut</strong>ter’s <u><strong>sig</strong>nature</u> <strong>su</strong>perpower,</span><span class="sep">·</span> <span class="chunk" data-vi="tính năng Nạp Nóng Bảo Toàn Trạng Thái,"><u><strong>State</strong>ful <strong>Hot</strong> Re<strong>load</strong></u>,</span><span class="sep">·</span> <span class="chunk" data-vi="bơm các bố cục và kiểu dáng mới cập nhật">which <u>in<strong>jects</strong></u> up<strong>da</strong>ted <strong>lay</strong>outs and <strong>styles</strong></span><span class="sep">·</span> <span class="chunk" data-vi="vào ứng dụng đang chạy trong chưa đầy một giây">into a <strong>run</strong>ning appli<strong>ca</strong>tion in <strong>un</strong>der a <strong>sec</strong>ond</span><span class="sep">·</span> <span class="chunk" data-vi="trong khi vẫn giữ cho màn hình hiện tại của người dùng,">while <strong>keep</strong>ing the <strong>u</strong>ser’s <strong>cur</strong>rent <strong>screen</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="vị trí cuộn và dữ liệu đã nhập trong biểu mẫu còn nguyên vẹn."><strong>scroll</strong> po<strong>si</strong>tion, and <strong>form</strong> <strong>in</strong>puts <u>in<strong>tact</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-8" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Một khi đội ngũ chuẩn bị phát hành"><strong>Once</strong> the <strong>team</strong> pre<strong>pares</strong> to <strong>ship</strong></span><span class="sep">·</span> <span class="chunk" data-vi="lên kho ứng dụng,">to an <strong>app</strong> <strong>store</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="Dart chuyển số sang chế độ hoàn toàn khác."><strong>Dart</strong> <u><strong>switch</strong>es <strong>gears</strong></u> com<strong>plete</strong>ly.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Một trình biên dịch trước thời điểm chạy (AOT)">An <u>A<strong>head</strong>-Of-<strong>Time</strong> com<strong>pi</strong>ler</u></span><span class="sep">·</span> <span class="chunk" data-vi="dịch toàn bộ ứng dụng">trans<strong>lates</strong> the en<strong>tire</strong> appli<strong>ca</strong>tion</span><span class="sep">·</span> <span class="chunk" data-vi="thẳng sang mã máy ARM nguyên bản,"><strong>straight</strong> into <strong>na</strong>tive <strong>ARM</strong> ma<strong>chine</strong> <strong>code</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="gỡ bỏ hoàn toàn máy ảo dùng lúc phát triển"><u><strong>strip</strong>ping a<strong>way</strong></u> the de<strong>vel</strong>opment <strong>vir</strong>tual ma<strong>chine</strong></span><span class="sep">·</span> <span class="chunk" data-vi="để người dùng cuối tận hưởng thời gian khởi động nhanh">so <strong>end</strong> <strong>u</strong>sers en<strong>joy</strong> <strong>rap</strong>id <strong>start</strong>up <strong>times</strong></span><span class="sep">·</span> <span class="chunk" data-vi="và khả năng thực thi mượt mà, ổn định dễ đoán">and <strong>smooth</strong>, pre<strong>dic</strong>table exe<strong>cu</strong>tion</span><span class="sep">·</span> <span class="chunk" data-vi="mà không cần bất kỳ cầu nối thông dịch lúc chạy nào.">with<strong>out</strong> any <u><strong>run</strong>time interpre<strong>ta</strong>tion <strong>bridge</strong></u>.</span><span class="sep">·</span>
+      </p>
+
+      <p>
+        <span class="chunk" data-vi="Làm chủ các điểm ảnh giải quyết bài toán hiển thị đồ họa,"><strong>Own</strong>ing the <strong>pix</strong>els <strong>solves</strong> <strong>vis</strong>ual <strong>ren</strong>dering,</span><span class="sep">·</span> <span class="chunk" data-vi="nhưng ứng dụng di động vẫn cần camera,">yet <strong>mo</strong>bile appli<strong>ca</strong>tions <strong>still</strong> <strong>need</strong> <strong>cam</strong>eras,</span><span class="sep">·</span> <span class="chunk" data-vi="sóng Bluetooth, cảm biến sinh trắc học,"><strong>Blue</strong>tooth <strong>ra</strong>dios, <u>bio<strong>met</strong>ric <strong>sen</strong>sors</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="và các khung thanh toán bảo mật">and se<strong>cure</strong> <strong>pay</strong>ment <strong>sheets</strong></span><span class="sep">·</span> <span class="chunk" data-vi="được quản lý độc quyền bởi hệ điều hành máy chủ."><strong>man</strong>aged <u>ex<strong>clu</strong>sively</u> by the <strong>host</strong> <strong>op</strong>erating <strong>sys</strong>tem.</span><span class="sep sent-end">·</span>
+        <span class="chunk" data-vi="Flutter tiếp cận những năng lực đó"><strong>Flut</strong>ter <strong>reach</strong>es those capa<strong>bil</strong>ities</span><span class="sep">·</span> <span class="chunk" data-vi="thông qua hai cánh cửa bổ trợ cho nhau.">through <strong>two</strong> <u>comple<strong>men</strong>tary</u> <strong>doors</strong>.</span><span class="sep sent-end">·</span>
+        <span class="ks sent-end" data-ks="ks-9"><span class="chunk" data-vi="Đối với các dịch vụ nền tảng bậc cao">For <strong>high</strong>-<strong>lev</strong>el <strong>plat</strong>form <strong>ser</strong>vices</span><span class="sep">·</span> <span class="chunk" data-vi="viết bằng Swift, Objective-C, Kotlin hoặc Java,"><strong>writ</strong>ten in <strong>Swift</strong>, Ob<strong>jec</strong>tive-<strong>C</strong>, <strong>Kot</strong>lin, or <strong>Ja</strong>va,</span><span class="sep">·</span> <span class="chunk" data-vi="Flutter dựa vào Kênh Nền Tảng (Platform Channels),"><strong>Flut</strong>ter re<strong>lies</strong> on <u><strong>Plat</strong>form <strong>Chan</strong>nels</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="một hệ thống bưu chính bất đồng bộ">an <u>a<strong>syn</strong>chronous</u> <strong>pos</strong>tal <strong>sys</strong>tem</span><span class="sep">·</span> <span class="chunk" data-vi="tuần tự hóa các thông điệp có cấu trúc">that <u><strong>se</strong>rializes</u> <strong>struc</strong>tured <strong>mes</strong>sages</span><span class="sep">·</span> <span class="chunk" data-vi="thành các gói dữ liệu nhị phân,">into <u><strong>bi</strong>nary <strong>pack</strong>ets</u>,</span><span class="sep">·</span> <span class="chunk" data-vi="gửi chúng vượt qua ranh giới">de<strong>liv</strong>ers them a<strong>cross</strong> the <strong>boun</strong>dary</span><span class="sep">·</span> <span class="chunk" data-vi="tới mã gốc của hệ thống chủ,">to <strong>na</strong>tive <strong>host</strong> <strong>code</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="và mang câu trả lời quay về">and <strong>car</strong>ries re<strong>plies</strong> <strong>back</strong></span><span class="sep">·</span> <span class="chunk" data-vi="mà không làm đóng băng luồng giao diện.">with<strong>out</strong> <strong>freez</strong>ing the <u><strong>in</strong>terface <strong>thread</strong></u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-9" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+        <span class="chunk" data-vi="Khi một ứng dụng cần">When an appli<strong>ca</strong>tion <strong>needs</strong></span><span class="sep">·</span> <span class="chunk" data-vi="tốc độ tính toán thuần túy"><strong>raw</strong> <u>compu<strong>ta</strong>tional</u> <strong>speed</strong></span><span class="sep">·</span> <span class="chunk" data-vi="hoặc phải tái sử dụng một thư viện gốc có sẵn">or must re<strong>use</strong> an ex<strong>ist</strong>ing <strong>na</strong>tive <strong>li</strong>brary</span><span class="sep">·</span> <span class="chunk" data-vi="được viết bằng C, C++ hoặc Rust,"><strong>writ</strong>ten in <strong>C</strong>, <strong>C++</strong>, or <strong>Rust</strong>,</span><span class="sep">·</span> <span class="chunk" data-vi="Dart cung cấp một Giao diện Hàm Ngoại lai (FFI)."><strong>Dart</strong> <strong>of</strong>fers a <u><strong>For</strong>eign <strong>Func</strong>tion <strong>In</strong>terface</u>.</span><span class="sep sent-end">·</span>
+        <span class="ks" data-ks="ks-10"><span class="chunk" data-vi="Con đường trực tiếp đó gọi">That di<strong>rect</strong> <strong>path</strong>way <strong>calls</strong></span><span class="sep">·</span> <span class="chunk" data-vi="các hàm gốc đã biên dịch">com<strong>piled</strong> <strong>na</strong>tive <strong>func</strong>tions</span><span class="sep">·</span> <span class="chunk" data-vi="một cách đồng bộ ngay trong bộ nhớ,"><u><strong>syn</strong>chronously</u> in <strong>mem</strong>ory,</span><span class="sep">·</span> <span class="chunk" data-vi="bỏ qua hoàn toàn bước tuần tự hóa thông điệp."><u><strong>by</strong>passing</u> <strong>mes</strong>sage seriali<strong>za</strong>tion <u>alto<strong>geth</strong>er</u>.</span><span class="sep">·</span><button type="button" class="ks-btn" data-ks="ks-10" title="Nghĩa tiếng Việt &amp; Giải thích ngữ pháp" aria-label="Xem nghĩa tiếng Việt và giải thích ngữ pháp"><svg width="13" height="13" aria-hidden="true"><use href="#icon-ks"></use></svg></button></span>
+      </p>
+    </article>
+
+    <nav class="chapter-nav" aria-label="Điều hướng chương">
+      <a class="nav-link" href="chapter_1_3.html">← Phần trước</a>
+      <a class="nav-link" href="../index.html">Mục lục</a>
+      <a class="nav-link" href="chapter_2_2.html">Phần tiếp theo →</a>
+    </nav>
+  </main>
+
+  <!-- Keyword Popover -->
+  <div id="kw-popover" class="popover" role="dialog" aria-live="polite" hidden>
+    <div class="popover-arrow" aria-hidden="true"></div>
+    <div class="popover-header">
+      <span class="popover-word"></span>
+      <span class="popover-actions">
+        <button type="button" class="popover-btn popover-speak" title="Nghe phát âm" aria-label="Nghe phát âm">🔊</button>
+        <button type="button" class="popover-btn popover-highlight" title="Highlight từ khóa" aria-label="Highlight từ khóa" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 11-6 6v3h9l3-3"/>
+            <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+          </svg>
+        </button>
+        <button type="button" class="popover-btn popover-close" title="Đóng (Esc)" aria-label="Đóng">×</button>
+      </span>
+    </div>
+    <ul class="popover-lines">
+      <li>- (<span class="popover-pos"></span>): <span class="popover-meaning"></span></li>
+      <li>- <span class="popover-ipa"></span> - <span class="popover-vi"></span></li>
+    </ul>
+  </div>
+
+  <!-- Key Sentence Drawer -->
+  <div id="ks-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="ks-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="ks-drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">Key Sentence</span>
+        <h2 id="ks-drawer-title" class="drawer-title">Giải nghĩa &amp; Ngữ pháp</h2>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="drawer-nav-btn" id="ks-prev" title="Câu trước (←)" aria-label="Câu trọng tâm trước">‹</button>
+        <span id="ks-counter" class="drawer-counter">1 / 1</span>
+        <button type="button" class="drawer-nav-btn" id="ks-next" title="Câu tiếp theo (→)" aria-label="Câu trọng tâm tiếp theo">›</button>
+        <button type="button" class="drawer-close" id="ks-close" title="Đóng (Esc)" aria-label="Đóng">×</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-quote-box">
+        <div class="drawer-quote-top">
+          <span class="drawer-quote-label">Câu gốc (English)</span>
+          <button type="button" class="drawer-speak-btn" id="ks-speak" title="Nghe đọc cả câu" aria-label="Nghe đọc cả câu">🔊 Nghe câu</button>
+        </div>
+        <blockquote id="ks-en" class="drawer-quote"></blockquote>
+      </div>
+
+      <section class="drawer-section drawer-section-vi">
+        <h3 class="drawer-section-title">
+          <span aria-hidden="true">🇻🇳</span>
+          1. Nghĩa tiếng Việt
+        </h3>
+        <p id="ks-vi" class="drawer-vi-text"></p>
+      </section>
+
+      <section class="drawer-section drawer-section-grammar">
+        <h3 class="drawer-section-title">
+          <span aria-hidden="true">📐</span>
+          2. Giải thích ngữ pháp
+        </h3>
+        <ul id="ks-grammar" class="drawer-grammar-list"></ul>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Copy Chunk Toast -->
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden>
+    <div class="copy-toast-title">✓ Đã copy chunk</div>
+    <pre id="copy-toast-preview" class="copy-toast-preview"></pre>
+  </div>
+
+  <!-- Top-Right Hover Control Button & Popup -->
+  <div id="ctrl-corner" class="ctrl-corner">
+    <button
+      type="button"
+      id="ctrl-trigger"
+      class="ctrl-fab"
+      title="Cài đặt đọc &amp; copy"
+      aria-label="Mở bảng điều khiển"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="ctrl-popup"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+        <line x1="1" y1="14" x2="7" y2="14"></line>
+        <line x1="9" y1="8" x2="15" y2="8"></line>
+        <line x1="17" y1="16" x2="23" y2="16"></line>
+      </svg>
+    </button>
+
+    <div id="ctrl-popup" class="ctrl-popup" role="dialog" aria-label="Bảng điều khiển" hidden>
+      <div class="ctrl-section">
+        <div class="ctrl-template-head">
+          <span id="typing-mode-label" class="ctrl-label">Chế độ Typing</span>
+          <div id="typing-actions" class="ctrl-typing-actions" hidden>
+            <button type="button" id="typing-reset-btn" class="ctrl-mini-btn">Làm lại</button>
+          </div>
+        </div>
+        <div id="typing-mode-switch" class="ctrl-seg-switch" role="radiogroup" aria-labelledby="typing-mode-label">
+          <button type="button" class="ctrl-seg-btn is-active" role="radio" aria-checked="true" data-typing-mode="off">Tắt</button>
+          <button type="button" class="ctrl-seg-btn" role="radio" aria-checked="false" data-typing-mode="normal">Hiện chữ</button>
+          <button type="button" class="ctrl-seg-btn" role="radio" aria-checked="false" data-typing-mode="blind">Ẩn chữ</button>
+        </div>
+        <span id="typing-mode-hint" class="ctrl-hint">Đọc bình thường</span>
+      </div>
+
+      <div class="ctrl-divider"></div>
+
+      <div class="ctrl-section">
+        <div class="ctrl-template-head">
+          <label for="copy-template-input" class="ctrl-label">Template Copy</label>
+          <button type="button" id="copy-template-reset" class="ctrl-mini-btn" title="Khôi phục template mặc định">Mặc định</button>
+        </div>
+        <textarea
+          id="copy-template-input"
+          class="ctrl-textarea"
+          rows="4"
+          spellcheck="false"
+          aria-label="Template copy tùy chỉnh"
+        ></textarea>
+        <div class="ctrl-vars">
+          <span class="ctrl-hint">Biến:</span>
+          <button type="button" class="ctrl-var-chip" data-var="{{en}}" title="Chèn {{en}}">{{en}}</button>
+          <button type="button" class="ctrl-var-chip" data-var="{{vi}}" title="Chèn {{vi}}">{{vi}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input id="typing-sink" class="typing-sink" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Vùng nhập chế độ typing" tabindex="-1">
+
+  <script>
+    const KEYWORDS = {
+      "cross-platform": [
+            "tính từ",
+            "đa nền tảng (chạy trên nhiều hệ điều hành)",
+            "/ˌkrɔːsˈplæt.fɔːrm/",
+            "crót-x-PLÁT-phom"
+      ],
+      "whispering": [
+            "động từ (V-ing)",
+            "thì thầm, truyền đạt khẽ",
+            "/ˈwɪs.pər.ɪŋ/",
+            "UÍT-xpơ-rinh"
+      ],
+      "on their behalf": [
+            "cụm giới từ",
+            "thay mặt cho họ/chúng",
+            "/ɑːn ðer bɪˈhæf/",
+            "on đe bi-HÁP"
+      ],
+      "pact": [
+            "danh từ",
+            "hiệp ước, thỏa ước ngầm",
+            "/pækt/",
+            "PÁK-t"
+      ],
+      "prebuilt": [
+            "tính từ",
+            "được xây dựng sẵn, làm sẵn",
+            "/ˌpriːˈbɪlt/",
+            "pri-BÍU-t"
+      ],
+      "blank canvas": [
+            "cụm danh từ",
+            "khung vẽ trống trơn",
+            "/blæŋk ˈkæn.vəs/",
+            "BLÁNG-k KÁN-vớt-s"
+      ],
+      "assemble": [
+            "động từ",
+            "lắp ráp, ghép lại",
+            "/əˈsem.bəl/",
+            "ơ-XÉM-bồ"
+      ],
+      "prefabricated": [
+            "tính từ",
+            "được đúc sẵn, tiền chế",
+            "/ˌpriːˈfæb.rɪ.keɪ.tɪd/",
+            "pri-PHÁ-bri-kây-tịt"
+      ],
+      "foundry": [
+            "danh từ",
+            "xưởng đúc",
+            "/ˈfaʊn.dri/",
+            "PHAO-n-đri"
+      ],
+      "font glyph": [
+            "cụm danh từ",
+            "hình nét ký tự của phông chữ",
+            "/fɑːnt ɡlɪf/",
+            "PHÓNT GLÍP"
+      ],
+      "animation curve": [
+            "cụm danh từ",
+            "đường cong tốc độ hoạt ảnh",
+            "/ˌæn.ɪˈmeɪ.ʃən kɜːrv/",
+            "a-ni-MÂY-shần KƠ-v"
+      ],
+      "forwards": [
+            "động từ",
+            "chuyển tiếp (sự kiện/dữ liệu)",
+            "/ˈfɔːr.wərdz/",
+            "PHO-uơ-đz"
+      ],
+      "dedicated": [
+            "tính từ",
+            "chuyên dụng, dành riêng cho một nhiệm vụ",
+            "/ˈded.ɪ.keɪ.tɪd/",
+            "ĐÉ-đi-kây-tịt"
+      ],
+      "embedded": [
+            "động từ (V-ed)",
+            "được nhúng chặt vào bên trong",
+            "/ɪmˈbed.ɪd/",
+            "im-BÉ-địt"
+      ],
+      "battle-tested": [
+            "tính từ",
+            "đã được tôi luyện, kiểm chứng qua thực tế khắc nghiệt",
+            "/ˈbæt.əl ˈtes.tɪd/",
+            "BÁ-tồ TÉT-xtịt"
+      ],
+      "rendering library": [
+            "cụm danh từ",
+            "thư viện kết xuất đồ họa",
+            "/ˈren.dər.ɪŋ ˈlaɪ.brer.i/",
+            "RÉN-đơ-rinh LAI-bre-ri"
+      ],
+      "graphics pipeline": [
+            "cụm danh từ",
+            "chuỗi/đường ống xử lý đồ họa",
+            "/ˈɡræf.ɪks ˈpaɪp.laɪn/",
+            "GRÁ-phịch-s PAI-p-lai-n"
+      ],
+      "geometric": [
+            "tính từ",
+            "thuộc về hình học",
+            "/ˌdʒiː.əˈmet.rɪk/",
+            "gi-ơ-MÉ-trịch"
+      ],
+      "gradients": [
+            "danh từ (số nhiều)",
+            "dải chuyển màu sắc",
+            "/ˈɡreɪ.di.ənts/",
+            "GRÂY-đi-ần-ts"
+      ],
+      "frame predictability": [
+            "cụm danh từ",
+            "độ ổn định và dễ dự đoán của nhịp khung hình",
+            "/freɪm prɪˌdɪk.təˈbɪl.ə.ti/",
+            "PHRÂY-m pri-địch-tơ-BÍ-lơ-ti"
+      ],
+      "general-purpose": [
+            "tính từ",
+            "đa dụng, phục vụ mục đích chung",
+            "/ˌdʒen.ər.əl ˈpɜːr.pəs/",
+            "GIÉ-nơ-rồ PƠ-pớt-s"
+      ],
+      "sparked": [
+            "động từ (V-ed)",
+            "khơi nguồn, châm ngòi cho",
+            "/spɑːrkt/",
+            "XPÁK-t"
+      ],
+      "rock-solid": [
+            "tính từ",
+            "vững chắc như bàn thạch, cực kỳ ổn định",
+            "/ˌrɑːkˈsɑː.lɪd/",
+            "rók-XÓ-lịt"
+      ],
+      "backends": [
+            "danh từ (số nhiều)",
+            "hệ thống/tầng xử lý phía dưới (backend đồ họa)",
+            "/ˈbæk.endz/",
+            "BÁK-en-dz"
+      ],
+      "synchronized": [
+            "tính từ",
+            "được đồng bộ hóa nhịp nhàng",
+            "/ˈsɪŋ.krə.naɪzd/",
+            "XÍNH-krơ-nai-zd"
+      ],
+      "immutable": [
+            "tính từ",
+            "bất biến, không thể thay đổi sau khi tạo",
+            "/ɪˈmjuː.tə.bəl/",
+            "i-MIU-tơ-bồ"
+      ],
+      "lightweight": [
+            "tính từ",
+            "nhẹ nhàng, tốn rất ít tài nguyên",
+            "/ˈlaɪt.weɪt/",
+            "LAI-t-uây-t"
+      ],
+      "blueprints": [
+            "danh từ (số nhiều)",
+            "bản thiết kế chi tiết",
+            "/ˈbluː.prɪnts/",
+            "BLU-prin-ts"
+      ],
+      "discards": [
+            "động từ",
+            "loại bỏ, vứt bỏ",
+            "/dɪˈskɑːrdz/",
+            "đi-XKÁ-đz"
+      ],
+      "effortlessly": [
+            "trạng từ",
+            "một cách nhẹ nhàng, không tốn sức",
+            "/ˈef.ərt.ləs.li/",
+            "É-phơt-lớt-s-li"
+      ],
+      "tearing off": [
+            "cụm động từ",
+            "xé rời ra",
+            "/ˈter.ɪŋ ɔːf/",
+            "TE-rinh óp"
+      ],
+      "tracing paper": [
+            "cụm danh từ",
+            "giấy can (giấy mờ dùng để vẽ đồ lại)",
+            "/ˈtreɪ.sɪŋ ˈpeɪ.pər/",
+            "TRÂY-xinh PÂY-pơ"
+      ],
+      "enduring": [
+            "tính từ",
+            "bền bỉ, tồn tại lâu dài",
+            "/ɪnˈdʊr.ɪŋ/",
+            "in-ĐU-rinh"
+      ],
+      "heavy-lifting": [
+            "tính từ",
+            "đảm nhận phần việc nặng nhọc, phức tạp nhất",
+            "/ˌhev.iˈlɪf.tɪŋ/",
+            "hé-vi-LÍP-tinh"
+      ],
+      "layout constraints": [
+            "cụm danh từ",
+            "các ràng buộc kích thước bố cục",
+            "/ˈleɪ.aʊt kənˈstreɪnts/",
+            "LÂY-ao-t kơn-XTRÂY-n-ts"
+      ],
+      "hierarchy": [
+            "danh từ",
+            "hệ thống phân cấp (cây cha–con)",
+            "/ˈhaɪ.ə.rɑːr.ki/",
+            "HAI-ơ-ra-ki"
+      ],
+      "dual compilation model": [
+            "cụm danh từ",
+            "mô hình biên dịch kép (vừa JIT vừa AOT)",
+            "/ˈduː.əl ˌkɑːm.pəˈleɪ.ʃən ˈmɑː.dəl/",
+            "ĐU-ồ kóm-pơ-LÂY-shần MÓ-đồ"
+      ],
+      "virtual machine": [
+            "cụm danh từ",
+            "máy ảo thực thi chương trình",
+            "/ˈvɜːr.tʃu.əl məˈʃiːn/",
+            "VƠ-chu-ồ mơ-SHI-n"
+      ],
+      "just-in-time compilation": [
+            "cụm danh từ",
+            "biên dịch tức thời trong lúc chạy (JIT)",
+            "/ˌdʒʌst ɪn ˈtaɪm ˌkɑːm.pəˈleɪ.ʃən/",
+            "giắt-xt in TAI-m kóm-pơ-LÂY-shần"
+      ],
+      "on the fly": [
+            "thành ngữ",
+            "ngay lập tức trong lúc đang vận hành",
+            "/ɑːn ðə flaɪ/",
+            "on đơ PHLAI"
+      ],
+      "signature": [
+            "tính từ",
+            "đặc trưng, làm nên dấu ấn thương hiệu",
+            "/ˈsɪɡ.nə.tʃər/",
+            "XÍG-nơ-chơ"
+      ],
+      "stateful hot reload": [
+            "cụm danh từ",
+            "tính năng nạp nóng bảo toàn trạng thái đang chạy",
+            "/ˈsteɪt.fəl hɑːt ˌriːˈloʊd/",
+            "XTÂY-t-phồ HÓT ri-LÂU-đ"
+      ],
+      "injects": [
+            "động từ",
+            "bơm trực tiếp vào, chèn vào",
+            "/ɪnˈdʒekts/",
+            "in-GIÉK-ts"
+      ],
+      "intact": [
+            "tính từ",
+            "nguyên vẹn, không bị mất hay xáo trộn",
+            "/ɪnˈtækt/",
+            "in-TÁK-t"
+      ],
+      "switches gears": [
+            "thành ngữ",
+            "chuyển số, đổi hẳn phương thức vận hành",
+            "/ˈswɪtʃ.ɪz ɡɪrz/",
+            "XUÍT-chịt-z GI-ơz"
+      ],
+      "ahead-of-time compiler": [
+            "cụm danh từ",
+            "trình biên dịch trước thời điểm chạy (AOT)",
+            "/əˌhed əv ˈtaɪm kəmˈpaɪ.lər/",
+            "ơ-HÉT ơv TAI-m kơm-PAI-lơ"
+      ],
+      "stripping away": [
+            "cụm động từ",
+            "gỡ bỏ hoàn toàn, tước bỏ phần thừa",
+            "/ˈstrɪp.ɪŋ əˈweɪ/",
+            "XTRÍ-pinh ơ-UÂY"
+      ],
+      "runtime interpretation bridge": [
+            "cụm danh từ",
+            "cầu nối thông dịch mã ở thời điểm chạy",
+            "/ˈrʌn.taɪm ɪnˌtɜːr.prəˈteɪ.ʃən brɪdʒ/",
+            "RĂN-tai-m in-tơ-prơ-TÂY-shần BRÍCH"
+      ],
+      "biometric sensors": [
+            "cụm danh từ",
+            "cảm biến sinh trắc học (vân tay, khuôn mặt)",
+            "/ˌbaɪ.oʊˈmet.rɪk ˈsen.sərz/",
+            "bai-âu-MÉ-trịch XÉN-xơz"
+      ],
+      "exclusively": [
+            "trạng từ",
+            "một cách độc quyền, riêng biệt",
+            "/ɪkˈskluː.sɪv.li/",
+            "ik-XKLU-xịp-li"
+      ],
+      "complementary": [
+            "tính từ",
+            "bổ trợ lẫn nhau, bù đắp cho nhau",
+            "/ˌkɑːm.pləˈmen.tər.i/",
+            "kóm-plơ-MÉN-tơ-ri"
+      ],
+      "platform channels": [
+            "cụm danh từ",
+            "kênh giao tiếp giữa Flutter và mã gốc nền tảng",
+            "/ˈplæt.fɔːrm ˈtʃæn.əlz/",
+            "PLÁT-phom CHÁ-nồz"
+      ],
+      "asynchronous": [
+            "tính từ",
+            "bất đồng bộ (không chặn luồng chờ kết quả)",
+            "/eɪˈsɪŋ.krə.nəs/",
+            "ây-XÍNH-krơ-nớt-s"
+      ],
+      "serializes": [
+            "động từ",
+            "tuần tự hóa (chuyển dữ liệu cấu trúc thành chuỗi byte)",
+            "/ˈsɪr.i.ə.laɪ.zɪz/",
+            "XI-ri-ơ-lai-dịt-z"
+      ],
+      "binary packets": [
+            "cụm danh từ",
+            "các gói dữ liệu nhị phân",
+            "/ˈbaɪ.ner.i ˈpæk.ɪts/",
+            "BAI-ne-ri PÁ-kịt-s"
+      ],
+      "interface thread": [
+            "cụm danh từ",
+            "luồng xử lý giao diện người dùng (UI thread)",
+            "/ˈɪn.tər.feɪs θred/",
+            "IN-tơ-phây-s THRÉT"
+      ],
+      "computational": [
+            "tính từ",
+            "thuộc về tính toán số học/xử lý nặng",
+            "/ˌkɑːm.pjəˈteɪ.ʃən.əl/",
+            "kóm-piơ-TÂY-shơ-nồ"
+      ],
+      "foreign function interface": [
+            "cụm danh từ",
+            "giao diện gọi hàm ngoại lai trực tiếp (FFI)",
+            "/ˈfɔːr.ən ˈfʌŋk.ʃən ˈɪn.tər.feɪs/",
+            "PHO-rần PHĂNG-shần IN-tơ-phây-s"
+      ],
+      "synchronously": [
+            "trạng từ",
+            "một cách đồng bộ (gọi và nhận kết quả ngay tại chỗ)",
+            "/ˈsɪŋ.krə.nəs.li/",
+            "XÍNH-krơ-nớt-s-li"
+      ],
+      "bypassing": [
+            "động từ (V-ing)",
+            "bỏ qua, đi đường tắt vượt qua",
+            "/ˈbaɪ.pæs.ɪŋ/",
+            "BAI-pá-xinh"
+      ],
+      "altogether": [
+            "trạng từ",
+            "hoàn toàn, triệt để",
+            "/ˌɔːl.təˈɡeð.ər/",
+            "ô-tơ-GÉ-đơ"
+      ]
+};
+
+    const KEY_SENTENCES = {
+      "ks-1": {
+            "en": "Most cross-platform frameworks try to act as polite translators, whispering instructions to Apple and Google so the operating system will draw native buttons and lists on their behalf.",
+            "vi": "Hầu hết các khung phát triển đa nền tảng cố gắng đóng vai những phiên dịch viên lịch sự, thì thầm các chỉ dẫn cho Apple và Google để hệ điều hành vẽ các nút và danh sách gốc thay mặt cho chúng.",
+            "grammar": [
+                  "<code>whispering instructions to Apple and Google</code>: Mệnh đề <strong>phân từ hiện tại (V-ing)</strong> đứng sau dấu phẩy diễn tả hình ảnh minh họa sinh động cho vai trò <code>polite translators</code>.",
+                  "<code>so the operating system will draw ...</code>: Liên từ <code>so</code> (= <code>so that</code>) mở mệnh đề chỉ <strong>mục đích</strong>, giải thích lý do các framework truyền thống gửi chỉ dẫn cho hệ điều hành.",
+                  "<code>on their behalf</code>: Cụm giới từ cố định mang nghĩa “thay mặt cho ai/cái gì” (ở đây là thay mặt cho chính các framework đa nền tảng)."
+            ]
+      },
+      "ks-2": {
+            "en": "Instead of borrowing prebuilt interface controls from iOS or Android, Flutter asks the operating system for a single blank canvas and paints every pixel itself.",
+            "vi": "Thay vì vay mượn sẵn các điều khiển giao diện từ iOS hay Android, Flutter yêu cầu hệ điều hành cấp cho một khung vẽ trống duy nhất và tự mình tô vẽ từng điểm ảnh một.",
+            "grammar": [
+                  "<code>Instead of borrowing ...</code>: Cụm giới từ <code>Instead of + V-ing</code> đặt đầu câu để tạo sự đối lập sắc nét giữa cách làm truyền thống và triết lý của Flutter.",
+                  "<code>asks ... and paints ... itself</code>: Hai động từ song song nối bằng <code>and</code> đi kèm đại từ phản thân <code>itself</code> đặt cuối câu để nhấn mạnh sự tự chủ tuyệt đối (“tự mình làm lấy”)."
+            ]
+      },
+      "ks-3": {
+            "en": "At the heart of this pixel-owning strategy sits a dedicated C++ graphics engine embedded directly inside every Flutter application.",
+            "vi": "Tại trái tim của chiến lược làm chủ điểm ảnh này là một bộ máy đồ họa C++ chuyên dụng được nhúng trực tiếp vào bên trong mọi ứng dụng Flutter.",
+            "grammar": [
+                  "<code>At the heart of ... sits a dedicated C++ graphics engine</code>: Cấu trúc <strong>đảo ngữ chỉ vị trí</strong> (Trạng ngữ nơi chốn + Động từ <code>sits</code> + Chủ ngữ) giúp dồn trọng tâm câu vào bộ máy đồ họa C++.",
+                  "<code>embedded directly inside ...</code>: Mệnh đề quan hệ bị động rút gọn (<code>which is embedded ...</code>) bổ nghĩa trực tiếp cho cụm danh từ <code>graphics engine</code>."
+            ]
+      },
+      "ks-4": {
+            "en": "Over time, however, Flutter’s engineers realized that mobile animations demanded even stricter frame predictability than a general-purpose browser engine could guarantee.",
+            "vi": "Tuy nhiên, theo thời gian, các kỹ sư Flutter nhận ra rằng các hoạt ảnh trên di động đòi hỏi khả năng dự đoán khung hình chặt chẽ hơn nữa so với mức một bộ máy trình duyệt đa dụng có thể đảm bảo.",
+            "grammar": [
+                  "<code>even stricter ... than ... could guarantee</code>: Cấu trúc <strong>so sánh hơn có từ nhấn mạnh</strong> (<code>even + tính từ so sánh hơn</code>) đối chiếu yêu cầu khắt khe của hoạt ảnh di động với giới hạn của bộ máy trình duyệt.",
+                  "<code>Over time, however, ...</code>: Trạng từ chuyển ý <code>however</code> kẹp giữa hai dấu phẩy báo hiệu bước ngoặt dẫn đến sự ra đời của Impeller."
+            ]
+      },
+      "ks-5": {
+            "en": "To organize a living user interface without wasting battery or memory, Flutter divides visual labor across three synchronized layers known as the three-tree architecture.",
+            "vi": "Để tổ chức một giao diện người dùng sống động mà không lãng phí pin hay bộ nhớ, Flutter phân chia công việc hiển thị qua ba tầng đồng bộ được gọi là kiến trúc ba cây.",
+            "grammar": [
+                  "<code>To organize ... without wasting ...</code>: Cụm động từ nguyên thể chỉ <strong>mục đích</strong> (<code>To + V</code>) kết hợp giới từ <code>without + V-ing</code> nêu đồng thời mục tiêu và ràng buộc tiết kiệm tài nguyên.",
+                  "<code>known as the three-tree architecture</code>: Quá khứ phân từ <code>known as</code> (rút gọn của <code>which are known as</code>) giới thiệu thuật ngữ chuyên ngành ngay cuối câu."
+            ]
+      },
+      "ks-6": {
+            "en": "At the bottom rests the RenderObject Tree, the heavy-lifting workshop that calculates exact dimensions, passes layout constraints down the hierarchy, receives final sizes back up, and paints pixels onto the screen.",
+            "vi": "Ở dưới cùng là Cây RenderObject, phân xưởng đảm nhận việc nặng tính toán chính xác kích thước, truyền các ràng buộc bố cục xuống theo hệ phân cấp, nhận kích thước cuối cùng trả ngược lên và tô vẽ các điểm ảnh lên màn hình.",
+            "grammar": [
+                  "<code>At the bottom rests the RenderObject Tree</code>: <strong>Đảo ngữ vị trí</strong> với động từ <code>rests</code> tạo nhịp đối xứng đẹp mắt với hai câu trước (<code>At the top stands ...</code> và <code>Directly beneath sits ...</code>).",
+                  "<code>the heavy-lifting workshop</code>: Cụm <strong>đồng vị ngữ (appositive)</strong> dùng phép ẩn dụ giúp hình dung vai trò xử lý nặng của cây RenderObject.",
+                  "<code>calculates ..., passes ..., receives ..., and paints ...</code>: Chuỗi bốn động từ song song trong mệnh đề quan hệ <code>that</code> mô tả trọn vẹn quy trình bố cục và vẽ màn hình."
+            ]
+      },
+      "ks-7": {
+            "en": "Powering those three trees is Dart, a programming language chosen specifically for its rare dual compilation model.",
+            "vi": "Cung cấp sức mạnh cho ba cây đó là Dart, một ngôn ngữ lập trình được chọn riêng vì mô hình biên dịch kép hiếm có của nó.",
+            "grammar": [
+                  "<code>Powering those three trees is Dart</code>: Cấu trúc <strong>đảo ngữ với phân từ hiện tại (V-ing + be + Chủ ngữ)</strong> giúp kết nối mạch ý liền lạc từ đoạn ba cây ở trên sang chủ đề ngôn ngữ Dart.",
+                  "<code>chosen specifically for ...</code>: Mệnh đề quan hệ bị động rút gọn (<code>which was chosen ...</code>) chỉ rõ lý do kỹ thuật đằng sau lựa chọn Dart."
+            ]
+      },
+      "ks-8": {
+            "en": "That live compiler unlocks Flutter’s signature superpower, Stateful Hot Reload, which injects updated layouts and styles into a running application in under a second while keeping the user’s current screen, scroll position, and form inputs intact.",
+            "vi": "Trình biên dịch trực tiếp đó mở khóa siêu năng lực làm nên thương hiệu của Flutter là Stateful Hot Reload, bơm các bố cục và kiểu dáng mới cập nhật vào ứng dụng đang chạy trong chưa đầy một giây mà vẫn giữ nguyên màn hình hiện tại, vị trí cuộn và dữ liệu biểu mẫu của người dùng.",
+            "grammar": [
+                  "<code>which injects ... in under a second</code>: Mệnh đề quan hệ không xác định đứng sau dấu phẩy để giải thích cơ chế hoạt động của cụm đồng vị ngữ <code>Stateful Hot Reload</code>.",
+                  "<code>while keeping ... intact</code>: Cấu trúc <code>while + V-ing</code> kết hợp mẫu <code>keep + tân ngữ + tính từ (intact)</code> diễn tả việc bảo toàn nguyên vẹn trạng thái giao diện trong khi cập nhật mã."
+            ]
+      },
+      "ks-9": {
+            "en": "For high-level platform services written in Swift, Objective-C, Kotlin, or Java, Flutter relies on Platform Channels, an asynchronous postal system that serializes structured messages into binary packets, delivers them across the boundary to native host code, and carries replies back without freezing the interface thread.",
+            "vi": "Đối với các dịch vụ nền tảng bậc cao viết bằng Swift, Objective-C, Kotlin hoặc Java, Flutter dựa vào Platform Channels, một hệ thống bưu chính bất đồng bộ tuần tự hóa các thông điệp có cấu trúc thành gói nhị phân, gửi chúng vượt qua ranh giới tới mã gốc của hệ thống chủ và mang câu trả lời quay về mà không làm đóng băng luồng giao diện.",
+            "grammar": [
+                  "<code>written in Swift, Objective-C, Kotlin, or Java</code>: Cụm quá khứ phân từ bổ nghĩa cho <code>high-level platform services</code>, phân định phạm vi áp dụng của Platform Channels.",
+                  "<code>serializes ..., delivers ..., and carries ...</code>: Ba động từ <strong>Hiện tại đơn</strong> song song mô tả quy trình gửi–nhận khép kín của cơ chế nhắn tin bất đồng bộ.",
+                  "<code>without freezing the interface thread</code>: Cụm <code>without + V-ing</code> nhấn mạnh lợi ích sống còn của cơ chế bất đồng bộ là giữ cho giao diện luôn phản hồi mượt mà."
+            ]
+      },
+      "ks-10": {
+            "en": "That direct pathway calls compiled native functions synchronously in memory, bypassing message serialization altogether.",
+            "vi": "Con đường trực tiếp đó gọi các hàm gốc đã biên dịch một cách đồng bộ ngay trong bộ nhớ, bỏ qua hoàn toàn bước tuần tự hóa thông điệp.",
+            "grammar": [
+                  "<code>compiled native functions</code>: Quá khứ phân từ <code>compiled</code> đóng vai trò tính từ bổ nghĩa cho <code>native functions</code> (các hàm gốc đã được biên dịch sẵn thành mã máy).",
+                  "<code>bypassing message serialization altogether</code>: Mệnh đề <strong>phân từ hiện tại (V-ing)</strong> đứng cuối câu diễn tả kết quả trực tiếp của việc gọi hàm trong bộ nhớ, kèm trạng từ <code>altogether</code> nhấn mạnh sự loại bỏ triệt để chi phí trung gian."
+            ]
+      }
+};
+
+    /* ==================== Keyword Popover ==================== */
+    let isTypingMode = false;
+
+    const popover = document.getElementById("kw-popover");
+    const arrowEl = popover.querySelector(".popover-arrow");
+    const wordEl = popover.querySelector(".popover-word");
+    const posEl = popover.querySelector(".popover-pos");
+    const meaningEl = popover.querySelector(".popover-meaning");
+    const ipaEl = popover.querySelector(".popover-ipa");
+    const viEl = popover.querySelector(".popover-vi");
+    const speakBtn = popover.querySelector(".popover-speak");
+    const highlightBtn = popover.querySelector(".popover-highlight");
+    const closeBtn = popover.querySelector(".popover-close");
+
+    if (!("speechSynthesis" in window)) {
+      speakBtn.hidden = true;
+    }
+
+    let activeTarget = null;
+    const HIGHLIGHT_STORAGE_KEY = "mobile_development_technologies_chapter_2_1_highlights";
+
+    function loadHighlightedIds() {
+      try {
+        const raw = localStorage.getItem(HIGHLIGHT_STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveHighlightedIds(ids) {
+      try {
+        localStorage.setItem(HIGHLIGHT_STORAGE_KEY, JSON.stringify([...ids]));
+      } catch (_) {}
+    }
+
+    const highlightedIds = loadHighlightedIds();
+
+    function normalizeKw(str) {
+      return (str || "").replace(/\s+/g, " ").trim();
+    }
+
+    function syncHighlightBtn(target) {
+      const isHighlighted = Boolean(target && target.classList.contains("is-highlighted"));
+      highlightBtn.classList.toggle("is-active", isHighlighted);
+      highlightBtn.setAttribute("aria-pressed", isHighlighted ? "true" : "false");
+      const label = isHighlighted ? "Bỏ highlight" : "Highlight từ khóa";
+      highlightBtn.title = label;
+      highlightBtn.setAttribute("aria-label", label);
+    }
+
+    function positionPopover(target) {
+      const rect = target.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const margin = 12;
+      const gap = 10;
+
+      const fitsBelow = rect.bottom + gap + popRect.height <= window.innerHeight - margin;
+      const placement = fitsBelow ? "bottom" : "top";
+      popover.dataset.placement = placement;
+
+      const targetCenterX = rect.left + rect.width / 2 + window.scrollX;
+      const minLeft = margin + window.scrollX;
+      const maxLeft = window.scrollX + window.innerWidth - popRect.width - margin;
+      const left = Math.max(minLeft, Math.min(targetCenterX - popRect.width / 2, maxLeft));
+
+      const top = placement === "bottom"
+        ? rect.bottom + window.scrollY + gap
+        : rect.top + window.scrollY - popRect.height - gap;
+
+      popover.style.left = `${left}px`;
+      popover.style.top = `${top}px`;
+
+      const arrowLeft = Math.max(14, Math.min(targetCenterX - left - 5, popRect.width - 24));
+      arrowEl.style.left = `${arrowLeft}px`;
+    }
+
+    function closePopover() {
+      if (activeTarget) {
+        activeTarget.classList.remove("is-active");
+        activeTarget.setAttribute("aria-expanded", "false");
+        activeTarget = null;
+      }
+      syncHighlightBtn(null);
+      popover.classList.remove("is-open");
+      popover.hidden = true;
+    }
+
+    function openPopover(target) {
+      const raw = normalizeKw(target.textContent);
+      const entry = KEYWORDS[raw.toLowerCase()];
+      if (!entry) return;
+
+      if (activeTarget === target && !popover.hidden) {
+        closePopover();
+        return;
+      }
+
+      if (activeTarget) {
+        activeTarget.classList.remove("is-active");
+        activeTarget.setAttribute("aria-expanded", "false");
+      }
+
+      activeTarget = target;
+      activeTarget.classList.add("is-active");
+      activeTarget.setAttribute("aria-expanded", "true");
+      syncHighlightBtn(activeTarget);
+
+      wordEl.textContent = raw;
+      posEl.textContent = entry[0];
+      meaningEl.textContent = entry[1];
+      ipaEl.textContent = entry[2];
+      viEl.textContent = entry[3];
+
+      popover.hidden = false;
+      positionPopover(target);
+      requestAnimationFrame(() => popover.classList.add("is-open"));
+    }
+
+    document.querySelectorAll(".story u").forEach((el, idx) => {
+      const kwId = `${idx}:${normalizeKw(el.textContent).toLowerCase()}`;
+      el.dataset.kwId = kwId;
+      if (highlightedIds.has(kwId)) {
+        el.classList.add("is-highlighted");
+      }
+
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-expanded", "false");
+
+      el.addEventListener("click", (e) => {
+        if (isTypingMode) return;
+        e.stopPropagation();
+        openPopover(el);
+      });
+
+      el.addEventListener("keydown", (e) => {
+        if (isTypingMode) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPopover(el);
+        }
+      });
+    });
+
+    speakBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!activeTarget || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(normalizeKw(activeTarget.textContent).toLowerCase());
+      utter.lang = "en-US";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    });
+
+    highlightBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!activeTarget) return;
+      const kwId = activeTarget.dataset.kwId;
+      const willHighlight = !activeTarget.classList.contains("is-highlighted");
+      activeTarget.classList.toggle("is-highlighted", willHighlight);
+      if (kwId) {
+        if (willHighlight) {
+          highlightedIds.add(kwId);
+        } else {
+          highlightedIds.delete(kwId);
+        }
+        saveHighlightedIds(highlightedIds);
+      }
+      syncHighlightBtn(activeTarget);
+    });
+
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closePopover();
+    });
+
+    popover.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closePopover);
+
+    /* ==================== Key Sentence Drawer ==================== */
+    const drawer = document.getElementById("ks-drawer");
+    const backdrop = document.getElementById("ks-backdrop");
+    const drawerCloseBtn = document.getElementById("ks-close");
+    const drawerPrevBtn = document.getElementById("ks-prev");
+    const drawerNextBtn = document.getElementById("ks-next");
+    const drawerCounter = document.getElementById("ks-counter");
+    const drawerEn = document.getElementById("ks-en");
+    const drawerVi = document.getElementById("ks-vi");
+    const drawerGrammar = document.getElementById("ks-grammar");
+    const drawerSpeakBtn = document.getElementById("ks-speak");
+
+    if (!("speechSynthesis" in window)) {
+      drawerSpeakBtn.hidden = true;
+    }
+
+    const ksButtons = Array.from(document.querySelectorAll(".ks-btn"));
+    const ksIds = ksButtons.map((btn) => btn.dataset.ks);
+    let activeKsIndex = -1;
+    let closeTimer = null;
+
+    function syncActiveSentenceDom(ksId) {
+      document.querySelectorAll(".ks.is-open").forEach((el) => el.classList.remove("is-open"));
+      if (!ksId) return;
+      const container = document.querySelector(`.ks[data-ks="${ksId}"]`);
+      if (container) {
+        container.classList.add("is-open");
+      }
+    }
+
+    function renderDrawerContent(index, scrollIntoViewIfNeeded = false) {
+      const ksId = ksIds[index];
+      const data = KEY_SENTENCES[ksId];
+      if (!data) return;
+
+      activeKsIndex = index;
+      syncActiveSentenceDom(ksId);
+
+      drawerCounter.textContent = `${index + 1} / ${ksIds.length}`;
+      drawerPrevBtn.disabled = index <= 0;
+      drawerNextBtn.disabled = index >= ksIds.length - 1;
+
+      drawerEn.textContent = data.en;
+      drawerVi.textContent = data.vi;
+
+      drawerGrammar.innerHTML = "";
+      data.grammar.forEach((itemHtml) => {
+        const li = document.createElement("li");
+        li.innerHTML = itemHtml;
+        drawerGrammar.appendChild(li);
+      });
+
+      if (scrollIntoViewIfNeeded) {
+        const container = document.querySelector(`.ks[data-ks="${ksId}"]`);
+        if (container) {
+          const rect = container.getBoundingClientRect();
+          if (rect.top < 24 || rect.bottom > window.innerHeight - 24) {
+            container.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+    }
+
+    function openDrawerById(ksId) {
+      const idx = ksIds.indexOf(ksId);
+      if (idx === -1) return;
+
+      closePopover();
+      closeCtrlPopup();
+
+      if (!drawer.hidden && activeKsIndex === idx) {
+        closeDrawer();
+        return;
+      }
+
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+
+      renderDrawerContent(idx, false);
+      backdrop.hidden = false;
+      drawer.hidden = false;
+
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+        drawer.classList.add("is-open");
+      });
+    }
+
+    function closeDrawer() {
+      if (drawer.hidden) return;
+      const returnFocusBtn = ksButtons[activeKsIndex];
+      activeKsIndex = -1;
+      syncActiveSentenceDom(null);
+
+      drawer.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      closeTimer = setTimeout(() => {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+        closeTimer = null;
+      }, 240);
+
+      if (returnFocusBtn) {
+        returnFocusBtn.focus({ preventScroll: true });
+      }
+    }
+
+    ksButtons.forEach((btn) => {
+      const container = btn.closest(".ks");
+      if (container) {
+        btn.addEventListener("mouseenter", () => container.classList.add("is-hover"));
+        btn.addEventListener("mouseleave", () => container.classList.remove("is-hover"));
+        btn.addEventListener("focus", () => container.classList.add("is-hover"));
+        btn.addEventListener("blur", () => container.classList.remove("is-hover"));
+      }
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDrawerById(btn.dataset.ks);
+      });
+    });
+
+    drawerPrevBtn.addEventListener("click", () => {
+      if (activeKsIndex > 0) {
+        renderDrawerContent(activeKsIndex - 1, true);
+      }
+    });
+
+    drawerNextBtn.addEventListener("click", () => {
+      if (activeKsIndex < ksIds.length - 1) {
+        renderDrawerContent(activeKsIndex + 1, true);
+      }
+    });
+
+    drawerSpeakBtn.addEventListener("click", () => {
+      if (activeKsIndex < 0 || !("speechSynthesis" in window)) return;
+      const data = KEY_SENTENCES[ksIds[activeKsIndex]];
+      if (!data) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(data.en);
+      utter.lang = "en-US";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    });
+
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    drawer.addEventListener("click", (e) => e.stopPropagation());
+
+    /* ==================== Control Popup & Custom Copy Template ==================== */
+    const COPY_TEMPLATE_STORAGE_KEY = "reading_copy_template";
+    const DEFAULT_COPY_TEMPLATE = "<slow>\n{{en}}\n</slow>\nNghĩa là: {{vi}}";
+
+    const ctrlCorner = document.getElementById("ctrl-corner");
+    const ctrlTrigger = document.getElementById("ctrl-trigger");
+    const ctrlPopup = document.getElementById("ctrl-popup");
+    const typingModeSwitch = document.getElementById("typing-mode-switch");
+    const typingModeBtns = Array.from(typingModeSwitch.querySelectorAll(".ctrl-seg-btn"));
+    const typingModeHint = document.getElementById("typing-mode-hint");
+    const typingActions = document.getElementById("typing-actions");
+    const typingResetBtn = document.getElementById("typing-reset-btn");
+    const copyTemplateInput = document.getElementById("copy-template-input");
+    const copyTemplateReset = document.getElementById("copy-template-reset");
+    const copyVarChips = Array.from(document.querySelectorAll(".ctrl-var-chip"));
+
+    function loadCopyTemplate() {
+      try {
+        const saved = localStorage.getItem(COPY_TEMPLATE_STORAGE_KEY);
+        return saved !== null ? saved : DEFAULT_COPY_TEMPLATE;
+      } catch (_) {
+        return DEFAULT_COPY_TEMPLATE;
+      }
+    }
+
+    function saveCopyTemplate(tpl) {
+      try {
+        if (tpl === DEFAULT_COPY_TEMPLATE) {
+          localStorage.removeItem(COPY_TEMPLATE_STORAGE_KEY);
+        } else {
+          localStorage.setItem(COPY_TEMPLATE_STORAGE_KEY, tpl);
+        }
+      } catch (_) {}
+    }
+
+    function renderCopyTemplate(template, enText, viText) {
+      return template
+        .replace(/\{\{en\}\}/g, () => enText)
+        .replace(/\{\{vi\}\}/g, () => viText);
+    }
+
+    let currentCopyTemplate = loadCopyTemplate();
+    copyTemplateInput.value = currentCopyTemplate;
+
+    let ctrlPopupHideTimer = null;
+
+    function openCtrlPopup() {
+      closePopover();
+      if (ctrlPopupHideTimer) {
+        clearTimeout(ctrlPopupHideTimer);
+        ctrlPopupHideTimer = null;
+      }
+      ctrlPopup.hidden = false;
+      ctrlCorner.classList.add("is-open");
+      ctrlTrigger.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(() => ctrlPopup.classList.add("is-open"));
+    }
+
+    function closeCtrlPopup() {
+      if (ctrlPopup.hidden) return;
+      ctrlCorner.classList.remove("is-open");
+      ctrlTrigger.setAttribute("aria-expanded", "false");
+      ctrlPopup.classList.remove("is-open");
+      if (document.activeElement && ctrlPopup.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+      ctrlPopupHideTimer = setTimeout(() => {
+        ctrlPopup.hidden = true;
+        ctrlPopupHideTimer = null;
+      }, 160);
+    }
+
+    ctrlTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (ctrlPopup.hidden) {
+        openCtrlPopup();
+      } else {
+        closeCtrlPopup();
+      }
+    });
+
+    ctrlPopup.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closeCtrlPopup);
+
+    copyTemplateInput.addEventListener("input", () => {
+      currentCopyTemplate = copyTemplateInput.value;
+      saveCopyTemplate(currentCopyTemplate);
+    });
+
+    copyTemplateReset.addEventListener("click", () => {
+      currentCopyTemplate = DEFAULT_COPY_TEMPLATE;
+      copyTemplateInput.value = DEFAULT_COPY_TEMPLATE;
+      saveCopyTemplate(DEFAULT_COPY_TEMPLATE);
+      copyTemplateInput.focus();
+    });
+
+    copyVarChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const token = chip.dataset.var || "";
+        const start = copyTemplateInput.selectionStart ?? copyTemplateInput.value.length;
+        const end = copyTemplateInput.selectionEnd ?? copyTemplateInput.value.length;
+        const val = copyTemplateInput.value;
+        copyTemplateInput.value = val.slice(0, start) + token + val.slice(end);
+        const nextPos = start + token.length;
+        copyTemplateInput.selectionStart = nextPos;
+        copyTemplateInput.selectionEnd = nextPos;
+        currentCopyTemplate = copyTemplateInput.value;
+        saveCopyTemplate(currentCopyTemplate);
+        copyTemplateInput.focus();
+      });
+    });
+
+    /* ==================== Typing Mode ==================== */
+    const storyEl = document.querySelector(".story");
+    const typingSink = document.getElementById("typing-sink");
+    const TYPABLE_CHAR_RE = /^[A-Za-z0-9]$/;
+
+    let typingChunks = [];
+    let activeChunkIdx = -1;
+    let activeCharIdx = -1;
+
+    function focusTypingSink() {
+      try {
+        typingSink.focus({ preventScroll: true });
+      } catch (_) {}
+    }
+
+    function wrapChunkForTyping(chunkEl) {
+      const chars = [];
+      const walker = document.createTreeWalker(chunkEl, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue) textNodes.push(node);
+      }
+
+      textNodes.forEach((textNode) => {
+        const text = textNode.nodeValue;
+        const frag = document.createDocumentFragment();
+        let staticBuf = "";
+
+        const flushStatic = () => {
+          if (!staticBuf) return;
+          const span = document.createElement("span");
+          span.className = "t-static";
+          span.textContent = staticBuf;
+          frag.appendChild(span);
+          staticBuf = "";
+        };
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (TYPABLE_CHAR_RE.test(ch)) {
+            flushStatic();
+            const span = document.createElement("span");
+            span.className = "t-char";
+            span.dataset.expected = ch;
+            span.textContent = ch;
+            frag.appendChild(span);
+            chars.push(span);
+          } else {
+            staticBuf += ch;
+          }
+        }
+        flushStatic();
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+
+      return chars;
+    }
+
+    function unwrapChunkFromTyping(chunkEl) {
+      chunkEl.querySelectorAll(".t-char, .t-static").forEach((span) => {
+        span.replaceWith(document.createTextNode(span.textContent));
+      });
+      chunkEl.classList.remove("is-typing-active", "is-typing-done", "is-typing-has-error");
+      chunkEl.normalize();
+    }
+
+    function updateChunkStatus(chunkObj) {
+      let allTyped = true;
+      let hasError = false;
+      for (let i = 0; i < chunkObj.chars.length; i++) {
+        const cl = chunkObj.chars[i].classList;
+        const isCorrect = cl.contains("is-correct");
+        const isWrong = cl.contains("is-wrong");
+        if (!isCorrect && !isWrong) allTyped = false;
+        if (isWrong) hasError = true;
+      }
+      chunkObj.el.classList.toggle("is-typing-done", allTyped && !hasError);
+      chunkObj.el.classList.toggle("is-typing-has-error", hasError);
+    }
+
+    function clearTypingCursorVisuals() {
+      storyEl.querySelectorAll(".chunk.is-typing-active").forEach((el) => el.classList.remove("is-typing-active"));
+      storyEl.querySelectorAll(".t-char.is-current").forEach((el) => el.classList.remove("is-current"));
+    }
+
+    function syncTypingCursor(scrollIfNeeded = false) {
+      clearTypingCursorVisuals();
+      if (activeChunkIdx < 0 || activeChunkIdx >= typingChunks.length) return;
+      const chunkObj = typingChunks[activeChunkIdx];
+      if (!chunkObj || activeCharIdx < 0 || activeCharIdx >= chunkObj.chars.length) return;
+
+      chunkObj.el.classList.add("is-typing-active");
+      const charEl = chunkObj.chars[activeCharIdx];
+      charEl.classList.add("is-current");
+
+      if (scrollIfNeeded) {
+        const rect = charEl.getBoundingClientRect();
+        if (rect.top < 64 || rect.bottom > window.innerHeight - 64) {
+          charEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function findFirstUntypedIndex(chunkObj) {
+      for (let i = 0; i < chunkObj.chars.length; i++) {
+        const cl = chunkObj.chars[i].classList;
+        if (!cl.contains("is-correct") && !cl.contains("is-wrong")) {
+          return i;
+        }
+      }
+      return chunkObj.chars.length;
+    }
+
+    function resetChunkProgress(chunkObj) {
+      chunkObj.chars.forEach((c) => c.classList.remove("is-correct", "is-wrong", "is-current"));
+      updateChunkStatus(chunkObj);
+    }
+
+    function activateChunkForTyping(idx) {
+      if (idx < 0 || idx >= typingChunks.length) return;
+      const chunkObj = typingChunks[idx];
+      let nextIdx = findFirstUntypedIndex(chunkObj);
+      if (nextIdx >= chunkObj.chars.length) {
+        resetChunkProgress(chunkObj);
+        nextIdx = 0;
+      }
+      activeChunkIdx = idx;
+      activeCharIdx = nextIdx;
+      syncTypingCursor(false);
+    }
+
+    function findInitialChunkIndex() {
+      for (let i = 0; i < typingChunks.length; i++) {
+        const rect = typingChunks[i].el.getBoundingClientRect();
+        if (rect.bottom > 60 && rect.top < window.innerHeight) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    function enableTypingMode() {
+      if (isTypingMode) return;
+      closePopover();
+      isTypingMode = true;
+      storyEl.classList.add("is-typing-mode");
+      typingActions.hidden = false;
+
+      typingChunks = [];
+      storyEl.querySelectorAll(".chunk").forEach((chunkEl) => {
+        const chars = wrapChunkForTyping(chunkEl);
+        if (chars.length > 0) {
+          typingChunks.push({ el: chunkEl, chars });
+        }
+      });
+
+      if (typingChunks.length > 0) {
+        activeChunkIdx = findInitialChunkIndex();
+        activeCharIdx = 0;
+        syncTypingCursor(false);
+      } else {
+        activeChunkIdx = -1;
+        activeCharIdx = -1;
+      }
+    }
+
+    function disableTypingMode() {
+      if (!isTypingMode) return;
+      isTypingMode = false;
+      storyEl.classList.remove("is-typing-mode", "is-typing-blind");
+      typingActions.hidden = true;
+      typingChunks.forEach((item) => unwrapChunkFromTyping(item.el));
+      typingChunks = [];
+      activeChunkIdx = -1;
+      activeCharIdx = -1;
+      typingSink.value = "";
+      typingSink.blur();
+    }
+
+    function resetAllTypingProgress() {
+      if (!isTypingMode) return;
+      typingChunks.forEach((item) => resetChunkProgress(item));
+      if (typingChunks.length > 0) {
+        activeChunkIdx = findInitialChunkIndex();
+        activeCharIdx = 0;
+        syncTypingCursor(false);
+      }
+    }
+
+    function handleTypedChar(ch) {
+      if (!isTypingMode || typingChunks.length === 0) return;
+      if (activeChunkIdx < 0) {
+        activeChunkIdx = 0;
+        activeCharIdx = 0;
+      }
+      if (activeChunkIdx >= typingChunks.length) return;
+
+      const chunkObj = typingChunks[activeChunkIdx];
+      const charEl = chunkObj.chars[activeCharIdx];
+      if (!charEl) return;
+
+      const expected = charEl.dataset.expected || "";
+      const isMatch = ch.toLowerCase() === expected.toLowerCase();
+      charEl.classList.remove("is-correct", "is-wrong", "is-current");
+      charEl.classList.add(isMatch ? "is-correct" : "is-wrong");
+      updateChunkStatus(chunkObj);
+
+      if (activeCharIdx + 1 < chunkObj.chars.length) {
+        activeCharIdx += 1;
+      } else {
+        activeChunkIdx += 1;
+        activeCharIdx = 0;
+      }
+      syncTypingCursor(true);
+    }
+
+    function stepTypingBackward() {
+      if (!isTypingMode || typingChunks.length === 0) return;
+      if (activeChunkIdx >= typingChunks.length) {
+        activeChunkIdx = typingChunks.length - 1;
+        activeCharIdx = typingChunks[activeChunkIdx].chars.length - 1;
+      } else if (activeCharIdx > 0) {
+        activeCharIdx -= 1;
+      } else if (activeChunkIdx > 0) {
+        activeChunkIdx -= 1;
+        activeCharIdx = typingChunks[activeChunkIdx].chars.length - 1;
+      } else {
+        activeChunkIdx = 0;
+        activeCharIdx = 0;
+      }
+
+      const chunkObj = typingChunks[activeChunkIdx];
+      const charEl = chunkObj.chars[activeCharIdx];
+      if (charEl) {
+        charEl.classList.remove("is-correct", "is-wrong");
+        updateChunkStatus(chunkObj);
+      }
+      syncTypingCursor(true);
+    }
+
+    const TYPING_MODES = ["off", "normal", "blind"];
+    const TYPING_MODE_HINTS = {
+      off: "Đọc bình thường",
+      normal: "Gõ chữ & số, hiện mờ chữ mẫu (giữ nguyên ký tự khác)",
+      blind: "Gõ chữ & số, ẩn hoàn toàn chữ chưa gõ (độ khó cao)"
+    };
+    let currentTypingMode = "off";
+
+    function setTypingMode(mode) {
+      if (!TYPING_MODES.includes(mode)) return;
+      currentTypingMode = mode;
+
+      typingModeBtns.forEach((btn) => {
+        const active = btn.dataset.typingMode === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+      });
+      typingModeHint.textContent = TYPING_MODE_HINTS[mode];
+
+      if (mode === "off") {
+        disableTypingMode();
+      } else {
+        if (!isTypingMode) {
+          enableTypingMode();
+        }
+        storyEl.classList.toggle("is-typing-blind", mode === "blind");
+      }
+    }
+
+    typingModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.typingMode;
+        setTypingMode(mode);
+        if (mode !== "off") {
+          btn.blur();
+        }
+      });
+    });
+
+    typingModeSwitch.addEventListener("keydown", (e) => {
+      const idx = typingModeBtns.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const nextBtn = typingModeBtns[(idx + 1) % typingModeBtns.length];
+        nextBtn.focus();
+        setTypingMode(nextBtn.dataset.typingMode);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prevBtn = typingModeBtns[(idx - 1 + typingModeBtns.length) % typingModeBtns.length];
+        prevBtn.focus();
+        setTypingMode(prevBtn.dataset.typingMode);
+      }
+    });
+
+    typingResetBtn.addEventListener("click", () => {
+      resetAllTypingProgress();
+      closeCtrlPopup();
+      focusTypingSink();
+    });
+
+    storyEl.addEventListener("click", (e) => {
+      if (!isTypingMode) return;
+      if (e.target.closest(".sep, .ks-btn")) return;
+      const chunkEl = e.target.closest(".chunk");
+      if (!chunkEl) return;
+      const idx = typingChunks.findIndex((item) => item.el === chunkEl);
+      if (idx === -1) return;
+      e.stopPropagation();
+      closeCtrlPopup();
+      activateChunkForTyping(idx);
+      focusTypingSink();
+    });
+
+    typingSink.addEventListener("input", () => {
+      if (!isTypingMode) {
+        typingSink.value = "";
+        return;
+      }
+      const val = typingSink.value;
+      typingSink.value = "";
+      if (!val) return;
+      if (!ctrlPopup.hidden) closeCtrlPopup();
+      for (let i = 0; i < val.length; i++) {
+        if (TYPABLE_CHAR_RE.test(val[i])) {
+          handleTypedChar(val[i]);
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!popover.hidden) {
+          closePopover();
+        } else if (!ctrlPopup.hidden) {
+          closeCtrlPopup();
+        } else if (!drawer.hidden) {
+          closeDrawer();
+        }
+        return;
+      }
+
+      if (!drawer.hidden) {
+        if (e.key === "ArrowLeft" && activeKsIndex > 0) {
+          renderDrawerContent(activeKsIndex - 1, true);
+        } else if (e.key === "ArrowRight" && activeKsIndex < ksIds.length - 1) {
+          renderDrawerContent(activeKsIndex + 1, true);
+        }
+        return;
+      }
+
+      if (!isTypingMode) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const activeEl = document.activeElement;
+      if (
+        activeEl &&
+        activeEl !== typingSink &&
+        (activeEl.tagName === "INPUT" ||
+          activeEl.tagName === "TEXTAREA" ||
+          activeEl.tagName === "SELECT" ||
+          activeEl.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (!ctrlPopup.hidden) closeCtrlPopup();
+        stepTypingBackward();
+        return;
+      }
+
+      if (e.key === " ") {
+        if (activeEl && typingModeSwitch.contains(activeEl)) return;
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key.length === 1 && TYPABLE_CHAR_RE.test(e.key)) {
+        e.preventDefault();
+        if (!ctrlPopup.hidden) closeCtrlPopup();
+        handleTypedChar(e.key);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeTarget && !popover.hidden) positionPopover(activeTarget);
+    });
+
+    /* ==================== Chunk Separator Copy ==================== */
+    const copyToast = document.getElementById("copy-toast");
+    const copyToastPreview = document.getElementById("copy-toast-preview");
+    let copyToastTimer = null;
+    let copyToastHideTimer = null;
+    const sepResetTimers = new WeakMap();
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function showCopyToast(previewText) {
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      if (copyToastHideTimer) clearTimeout(copyToastHideTimer);
+
+      copyToastPreview.textContent = previewText;
+      copyToast.hidden = false;
+      requestAnimationFrame(() => copyToast.classList.add("is-visible"));
+
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove("is-visible");
+        copyToastHideTimer = setTimeout(() => {
+          copyToast.hidden = true;
+        }, 200);
+      }, 2200);
+    }
+
+    document.querySelectorAll(".story .sep").forEach((sepEl) => {
+      const chunkEl = sepEl.previousElementSibling;
+      if (!chunkEl || !chunkEl.classList.contains("chunk")) return;
+
+      chunkEl.dataset.enText = normalizeKw(chunkEl.textContent);
+
+      sepEl.setAttribute("role", "button");
+      sepEl.setAttribute("tabindex", "0");
+      sepEl.setAttribute("title", "Copy cụm trước đó kèm nghĩa tiếng Việt");
+      sepEl.setAttribute("aria-label", `Copy cụm: ${chunkEl.dataset.enText}`);
+
+      const setHover = (active) => chunkEl.classList.toggle("is-copy-hover", active);
+      sepEl.addEventListener("mouseenter", () => setHover(true));
+      sepEl.addEventListener("mouseleave", () => setHover(false));
+      sepEl.addEventListener("focus", () => setHover(true));
+      sepEl.addEventListener("blur", () => setHover(false));
+
+      const handleCopy = async (e) => {
+        e.stopPropagation();
+        closePopover();
+
+        const enText = chunkEl.dataset.enText || normalizeKw(chunkEl.textContent);
+        const viText = normalizeKw(chunkEl.dataset.vi || "");
+        const payload = renderCopyTemplate(currentCopyTemplate, enText, viText);
+
+        const copied = await copyTextToClipboard(payload);
+        if (!copied) return;
+
+        const existingTimer = sepResetTimers.get(sepEl);
+        if (existingTimer) clearTimeout(existingTimer);
+
+        sepEl.textContent = "✓";
+        sepEl.classList.add("is-copied");
+        chunkEl.classList.add("is-copied");
+
+        sepResetTimers.set(sepEl, setTimeout(() => {
+          sepEl.textContent = "·";
+          sepEl.classList.remove("is-copied");
+          chunkEl.classList.remove("is-copied");
+          sepResetTimers.delete(sepEl);
+        }, 1100));
+
+        showCopyToast(payload);
+      };
+
+      sepEl.addEventListener("click", handleCopy);
+      sepEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleCopy(e);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
