@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Reading → OpenAI TTS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      width: 316px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+    }
+
+    .header {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .container {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.ok {
+      background: #10a37f;
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.2);
+    }
+
+    .dot.warn {
+      background: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+    }
+
+    .mini-btn {
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover {
+      background: #10a37f;
+      border-color: #10a37f;
+      color: #ffffff;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .row-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: #0f172a;
+    }
+
+    .row-desc {
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: background 0.16s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.16s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+
+    .switch input:checked + .slider {
+      background: #10a37f;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .action-btn.primary {
+      background: #10a37f;
+      border-color: #10a37f;
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: #059669;
+    }
+
+    .action-btn:not(.primary):hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
+    .shortcuts {
+      background: #f1f5f9;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      color: #334155;
+    }
+
+    .shortcuts-title {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .sc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: #0f172a;
+    }
+
+    .feedback {
+      font-size: 11.5px;
+      min-height: 16px;
+      color: #047857;
+      font-weight: 500;
+    }
+
+    .feedback.err {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">🔊 Reading → OpenAI TTS</div>
+    <label class="switch" title="Bật / tắt toàn bộ cầu nối">
+      <input type="checkbox" id="opt-enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="container">
+    <div class="status-card">
+      <div class="status-info">
+        <span class="dot warn" id="status-dot"></span>
+        <span id="status-text">Đang kiểm tra tab OpenAI TTS...</span>
+      </div>
+      <button type="button" class="mini-btn" id="open-tts-btn">Mở OpenAI TTS</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-text">
+          <span class="row-title">Tự gửi khi bấm dấu ·</span>
+          <span class="row-desc">Bấm copy cụm là OpenAI TTS tự đọc luôn</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-copy-click">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <span class="row-title">Auto-read (Typing Mode)</span>
+          <span class="row-desc">Tự đọc khi chuyển sang cụm mới lúc gõ</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-auto-read">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <span class="row-title">Tự bấm Play sau khi tạo</span>
+          <span class="row-desc">Tự phát nếu OpenAI TTS không auto-play</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="opt-autoplay">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="action-btn primary" id="btn-speak">🔊 Đọc cụm hiện tại</button>
+      <button type="button" class="action-btn" id="btn-replay">🔁 Nghe lại</button>
+    </div>
+
+    <div class="shortcuts">
+      <div class="shortcuts-title">Phím tắt trên trang đọc</div>
+      <div class="sc-row"><span>Đọc cụm đang gõ / hiện tại</span><kbd>Alt + S</kbd></div>
+      <div class="sc-row"><span>Nghe lại tức thì</span><kbd>Alt + R</kbd></div>
+      <div class="sc-row"><span>Bật / tắt Auto-read</span><kbd>Alt + A</kbd></div>
+      <div class="sc-row"><span>Đọc cụm tiếp / cụm trước</span><span><kbd>Alt + N</kbd> / <kbd>Alt + P</kbd></span></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
