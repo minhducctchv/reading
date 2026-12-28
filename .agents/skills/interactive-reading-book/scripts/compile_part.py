@@ -400,7 +400,6 @@ def compile_one_part(part_meta, work_dir, out_dir, template_sections):
   <main>
     <header>
       <h1>{html.escape(part_meta["h1_title"])}</h1>
-      <p class="subtitle">Chia thành các cụm hơi (chunks) dễ tập đọc &amp; phát âm, in đậm âm tiết trọng âm, gạch chân từ khóa, giải thích câu trọng tâm &amp; nhấn dấu · cuối cụm để copy kèm nghĩa tiếng Việt</p>
     </header>
 
     <article class="story">
